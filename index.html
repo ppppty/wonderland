@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if (matchMedia("(max-width: 760px), (max-height: 520px)").matches) document.documentElement.classList.add("m");</script>
+<script>if (matchMedia("(max-width: 760px), (max-height: 520px)").matches) { document.documentElement.classList.add("m"); if (innerHeight > innerWidth) document.documentElement.classList.add("pt"); }</script>
 <title>Wonderland · Lily</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Lily · Wonderland：一张可以亲手拆开的 K-pop 专辑式个人网站。三段大厂实习（美团 / 小红书 / 得物）、AI 产品与 AI 自媒体。">
@@ -56,10 +56,10 @@ body.done .title{opacity:1}
 .pulse{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .piece{position:absolute;z-index:3;left:var(--x);top:var(--y);opacity:0;pointer-events:none}
-.piece>*{display:block;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 16px 16px rgba(120,60,80,.25));transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.piece>*{display:block;transform:translate(-50%,-50%) rotate(var(--r)) scale(var(--s,1));filter:drop-shadow(0 16px 16px rgba(120,60,80,.25));transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
 body.done .piece.in{cursor:pointer}
 body.done .piece.in>*{pointer-events:auto}
-body.done .piece.in:hover>*{transform:translate(-50%,-50%) translateY(-10px) rotate(calc(var(--r) + 1.5deg)) scale(1.03)}
+body.done .piece.in:hover>*{transform:translate(-50%,-50%) translateY(-10px) rotate(calc(var(--r) + 1.5deg)) scale(calc(var(--s,1) * 1.03))}
 .chip{position:absolute;z-index:6;left:720px;top:664px;transform:translate(-50%,0) scale(.8);opacity:0;padding:10px 26px;border-radius:26px;background:rgba(255,252,248,.94);box-shadow:0 10px 24px rgba(120,60,80,.18);text-align:center;white-space:nowrap;transition:.35s cubic-bezier(.2,1.4,.4,1)}
 .chip.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .chip i{display:block;font:italic 600 26px/1.1 "Cormorant Garamond",serif;color:var(--cap)}
@@ -524,12 +524,28 @@ body.modal .mus.playing .eq b{animation-play-state:running}
 
 /* =================== phone layout (html.m): a scrolling album booklet =================== */
 #mob,#mclose{display:none}
-html.m,html.m body{height:auto;overflow-x:hidden;overflow-y:auto}
-html.m body.modal{overflow:hidden}
-.m .stage{position:static;width:auto;height:auto;transform:none}
+/* phones: the same unboxing, on an upright 600×1300 stage (.pt); views open as full-screen sheets */
+.m .bclose{display:none!important}
 .m .bgfar{filter:blur(12px) brightness(1.06)}
-.m .bgimg,.m .veil,.m .title,.m .intro,.m .glow,.m .piece,.m .box,.m .pc,.m .lbls,.m .fx,.m .amb,.m .cue,.m .chip,.m .sleeve,.m .steps,.m #skip,.m .bclose{display:none!important}
-.m #mob{display:block;position:relative;z-index:2;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 34px) 20px calc(env(safe-area-inset-bottom) + 90px)}
+.m #skip{top:auto;right:auto;left:14px;bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.m body{position:fixed;inset:0;overflow:hidden}
+.pt .stage{width:600px;height:1300px}
+.pt .bgimg,.pt .veil{left:-900px;top:-296px;width:2400px;height:1600px}
+.pt .glow,.pt .box,.pt .sleeve,.pt .pc,.pt .fx{left:300px;top:600px}
+.pt .pc{scale:.74}
+.pt .chip{left:300px;top:812px}
+.pt .cue{top:818px}
+.pt body.opened .cue{top:150px}
+.pt body.opened .chip{top:138px}
+.pt .intro{top:96px}
+.pt .title{left:0;right:0;top:30px;text-align:center}
+.pt .title h1{margin:-4px 0 -2px;font-size:86px}
+.pt .kick{font-size:24px}
+.pt .line{font-size:19px;letter-spacing:.1em}
+.pt .title .tap{margin-top:12px;padding:6px 18px;font-size:18px}
+.pt .lbl{font-size:17px;padding:4px 13px 5px;gap:7px}
+.pt .lbl i{font-size:20px}
+#mob{display:none!important;position:relative;z-index:2;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 34px) 20px calc(env(safe-area-inset-bottom) + 90px)}
 .m #mob::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,248,250,.5),rgba(255,244,247,.25) 40%,rgba(255,248,250,.55))}
 .mh{text-align:center}
 .mh .mk{margin:0;font:italic 600 17px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--cap)}
@@ -563,6 +579,7 @@ html.m body.modal{overflow:hidden}
 /* close button for every view on phones */
 .m body.modal #mclose{display:inline-flex;position:fixed;z-index:60;top:calc(env(safe-area-inset-top) + 12px);right:12px;bottom:auto;background:rgba(255,255,255,.72)}
 .m .ctl.mus{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);right:14px}
+.m .ctl.mus .art{display:none}
 /* views become full-screen sheets */
 .m .bookv,.m .idv,.m .cdv,.m .pcv,.m .psv,.m .inv,.m .shotv,.m .spv{position:fixed;z-index:40;overflow:hidden}
 .m .shotv{z-index:45}
@@ -598,10 +615,10 @@ html.m body.modal{overflow:hidden}
 .m .vid .th{width:72px;height:50px}
 /* CD: disc on top, tracklist below */
 .m .cdbox{flex-direction:column;gap:22px;transform:none}
-.m .spbox{flex-direction:column;gap:26px;transform:none}
+.m .spbox{flex-direction:column;gap:26px;width:100%;transform:none}
 .m .spcov{width:min(72vw,300px);height:min(72vw,300px)}
 .m .spec{width:100%;max-width:560px;padding:20px 16px 10px}
-.m .spec h3{font-size:52px}
+.m .spec h3{flex-wrap:wrap;column-gap:10px;font-size:50px}
 .m .sph i{display:none}
 .m .spi{grid-template-columns:46px 1fr auto;gap:10px}
 .m .spi .th{width:46px;height:42px}
@@ -751,6 +768,7 @@ html.m body.modal{overflow:hidden}
 const $ = id => document.getElementById(id);
 const MOBILE = document.documentElement.classList.contains('m');
 matchMedia('(max-width: 760px), (max-height: 520px)').addEventListener('change', e => { if (e.matches !== MOBILE) location.reload(); });
+matchMedia('(orientation: portrait)').addEventListener('change', () => { if (MOBILE) location.reload(); });
 const stage = $('stage'), box = $('box'), cue = $('cue'), chip = $('chip');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = reduce ? 0.01 : 1;
@@ -759,7 +777,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms * T));
 const anim = (el, kf, opt) => el.animate(kf, { duration: (opt.d || 600) * T, easing: opt.e || 'cubic-bezier(.3,1.2,.4,1)', delay: (opt.delay || 0) * T, fill: 'forwards' }).finished.catch(() => new Promise(() => {}));
 let step = 0, busy = false, flipped = 0, skipped = false, queued = 0, stepAt = 0;
 
-function fit() { stage.style.setProperty('--k', Math.min(innerWidth / 1440, innerHeight / 900)); }
+const PT = document.documentElement.classList.contains('pt');   // upright phone: 600×1300 stage
+const CX = PT ? 300 : 720, CY = PT ? 600 : 440;                    // where the box sits
+function fit() { stage.style.setProperty('--k', PT ? Math.min(innerWidth / 600, innerHeight / 1300) : Math.min(innerWidth / 1440, innerHeight / 900)); }
+if (PT) {
+  // [x, y, rotate, scale] of every piece, and where each label sits, on the upright stage
+  const POS = { 'p-poster': [150, 298, -6, .72], 'p-book': [462, 310, 6, .56], 'p-post': [118, 1096, -5, .62], 'p-id': [300, 1112, 4, .66], 'p-cd': [484, 1090, -6, .56] };
+  for (const [id, [x, y, r, sc]] of Object.entries(POS)) { const el = $(id); el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px'); el.style.setProperty('--r', r + 'deg'); el.style.setProperty('--s', sc); }
+  const LBL = { lid: [300, 772], pc: [300, 1012], 'p-poster': [150, 360], 'p-book': [462, 408], 'p-post': [118, 1150], 'p-id': [300, 1166], 'p-cd': [484, 1150] };
+  for (const [k, [x, y]] of Object.entries(LBL)) { const l = document.querySelector(`.lbl[data-for="${k}"]`); if (l) { l.style.left = x + 'px'; l.style.top = y + 'px'; } }
+}
 fit(); addEventListener('resize', fit);
 
 function setStep(n) {
@@ -810,7 +837,7 @@ const ITEMS = [
 ];
 async function emerge(it) {
   const el = $(it.id), x = parseFloat(el.style.getPropertyValue('--x')), y = parseFloat(el.style.getPropertyValue('--y'));
-  const dx = 720 - x, dy = 450 - y;
+  const dx = CX - x, dy = CY + 10 - y;
   caption(it.en, it.zh);
   await anim(el, [{ transform: `translate(${dx}px,${dy + 40}px) scale(.2)`, opacity: 0 }, { transform: `translate(${dx}px,${dy - 170}px) scale(1.08)`, opacity: 1 }], { d: 460 });
   if (skipped) return;
@@ -844,8 +871,10 @@ async function openSleeve() {
   say('tear it open', '撕开小卡袋 · 三段实习'); busy = false;
 }
 // photocards fan out on the left; the cover then settles back into the box as the centrepiece
-const FAN = [[-560, 96, -9], [-418, 66, -1], [-276, 100, 8]];
-const LID_PARK = 'translate(-470px,80px) rotate(-8deg) scale(.76)', LID_HOME = 'translate(0px,18px) rotate(-3deg) scale(.86)';
+// (on the upright phone stage the cards sit in a row under the box; .pc is scaled .74 there, so offsets are divided by it)
+const PC_S = PT ? .74 : 1;
+const FAN = (PT ? [[-140, 312, -8], [0, 300, 0], [140, 312, 8]] : [[-560, 96, -9], [-418, 66, -1], [-276, 100, 8]]).map(([x, y, r]) => [x / PC_S, y / PC_S, r]);
+const LID_PARK = PT ? 'translate(0px,540px) rotate(-6deg) scale(.5)' : 'translate(-470px,80px) rotate(-8deg) scale(.76)', LID_HOME = 'translate(0px,18px) rotate(-3deg) scale(.86)';
 async function tear() {
   if (busy) return; busy = true; chip.classList.remove('on'); say('', '');
   const t = $('tear'); t.firstChild.classList.remove('pulse');
@@ -866,7 +895,7 @@ async function tear() {
   await anim($('sleeve'), [{ opacity: 1, transform: 'translateY(-20px)' }, { opacity: 0, transform: 'translateY(120px) scale(.9)' }], { d: 1000, delay: 1600, e: 'ease-in-out' });
   await sleep(500);
   $('sleeve').hidden = true; if (skipped) return;
-  say('flip your cards', '点击翻开 3 张小卡'); busy = false;
+  document.body.classList.add('carded'); say('flip your cards', '点击翻开 3 张小卡'); busy = false;
 }
 async function flip(c) {
   if (c.classList.contains('on')) return;
@@ -1076,11 +1105,6 @@ function openSpec(from) { spFrom = from; const v = $('spv'); clearTimeout(v._ht)
 function closeSpec(refocus = true) { const v = $('spv'); v.classList.remove('on'); v._ht = setTimeout(() => { if (!v.classList.contains('on')) v.hidden = true; }, 200 * T); if (refocus && spFrom) spFrom.focus({ preventScroll: true }); }
 function specGo(k) {
   const v = $('spv'); v.classList.remove('on'); clearTimeout(v._ht); v.hidden = true;   // hand over straight to the item
-  if (MOBILE) {
-    if (k === 'card') { const c = document.querySelector('.mpc'); c.scrollIntoView({ block: 'center' }); openIntern(0, c); return; }
-    const o = document.querySelector(`#mob [data-open="${k}"]`); if (o) o.scrollIntoView({ block: 'center' });
-    ({ poster: openPoster, book: openBook, cd: openCd, id: openId, post: openPc })[k](o); return;
-  }
   if (k === 'card') { openIntern(0, document.querySelector('.pc')); return; }
   usePiece($({ poster: 'p-poster', book: 'p-book', cd: 'p-cd', id: 'p-id', post: 'p-post' }[k]));
 }
@@ -1161,7 +1185,7 @@ function snapInFace(back) { inflip.style.transition = 'none'; setInFace(back); v
 // where the small card sits, in the enlarged card's own coordinates
 function fromPose(from, i) {
   const t = inwrap.getBoundingClientRect(), r = from.getBoundingClientRect(), k = t.width / inwrap.offsetWidth;
-  const kFrom = MOBILE ? 1 : k;   // desktop cards share the stage scale; phone cards are unscaled
+  const kFrom = MOBILE ? parseFloat(stage.style.getPropertyValue('--k')) * PC_S : k;   // phone views live outside the scaled stage
   const dx = (r.left + r.width / 2 - (t.left + t.width / 2)) / k, dy = (r.top + r.height / 2 - (t.top + t.height / 2)) / k;
   const rot = from.dataset.rot != null ? +from.dataset.rot : FAN[i][2];
   return `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${from.offsetWidth * kFrom / (inwrap.offsetWidth * k)})`;
@@ -1202,6 +1226,7 @@ $('inv').addEventListener('click', e => { if (e.target === $('inv')) closeIntern
 addEventListener('keydown', e => { if (!$('inv').hidden && e.key === 'Escape') closeIntern(); });
 /* ---- keep body.modal in sync with whichever view is open ---- */
 const VIEWS = ['bookv', 'idv', 'cdv', 'pcv', 'psv', 'inv', 'shotv', 'spv'].map($).filter(Boolean);
+if (MOBILE) VIEWS.forEach(v => document.body.appendChild(v));
 const syncModal = () => document.body.classList.toggle('modal', VIEWS.some(v => !v.hidden));
 new MutationObserver(syncModal).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 /* ---- decode the big images of every view ahead of time, so the first open does not stutter ---- */
