@@ -214,36 +214,40 @@ a.shotb::after{content:"↗";position:absolute;right:7px;bottom:7px;display:grid
 .shotbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
 .shotbox img{width:auto;height:auto;max-width:860px;max-height:663px;border-radius:26px;box-shadow:0 0 0 7px #fff,0 0 0 11px var(--ac,#f2a7ba),0 30px 60px rgba(40,10,25,.35)}
 /* ---- album cover: what's inside (components list) ---- */
-.spv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
+.spv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:22px;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
 .spv.on{opacity:1;pointer-events:auto}
-.spbox{position:relative;display:flex;align-items:center;gap:52px;transform:scale(.94) translateY(14px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
-.spv.on .spbox{transform:none}
-.spcov{flex:none;width:400px;height:400px;padding:0;border:0;background:none;cursor:zoom-in;transform:rotate(-3deg);transition:transform .3s}
-.spcov:hover{transform:rotate(-1deg) scale(1.02)}
-.spcov:focus-visible{outline:2px dashed var(--coral);outline-offset:8px}
-.spcov img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 34px 50px -6px rgba(120,60,80,.4)}
-.spec{width:500px;padding:28px 32px 18px;border-radius:20px;background:#fffaf5;box-shadow:0 0 0 1px #f4c9d5,0 30px 50px rgba(120,60,80,.22)}
-.spec .k{margin:0;font:italic 600 17px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.06em}
-.spec h3{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font:400 64px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:var(--coral)}
-.spec h3 span{font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.06em;white-space:nowrap}
-.sph{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid #f2cfd9}
-.sph span{font:italic 600 17px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.06em}
-.sph b{font:500 15px "Noto Serif SC",serif;letter-spacing:.12em}
-.sph i{margin-left:auto;font-style:normal;font-size:12px;color:#c08aa0;letter-spacing:.06em}
-.spec ol{margin:0;padding:0;list-style:none}
-.spi{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:14px;width:calc(100% + 20px);min-height:62px;margin:0 -10px;padding:6px 10px;border:0;border-top:1px dashed #f2cfd9;border-radius:12px;background:none;color:inherit;text-align:left;cursor:pointer;transition:background .2s}
-.spec li:first-child .spi{border-top-color:transparent}
-.spi:hover,.spi:focus-visible{background:#fdeef2;outline:none}
-.spi .th{display:grid;place-items:center;width:54px;height:48px}
-.spi .th img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(120,60,80,.22))}
-.spi b{display:block;font:500 16px/1.3 "Noto Serif SC",serif}
-.spi b i{margin-left:8px;font:italic 600 15px "Cormorant Garamond",serif;color:var(--cap)}
-.spi small{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;color:#a0587a}
-.spi .q{font:600 19px "Cormorant Garamond",serif;color:#d68aa1;white-space:nowrap}
-.spi .q small{display:inline;margin:0 1px 0 0;font:400 13px "Noto Sans SC";color:#d68aa1}
-.pcth{position:relative;display:block;height:48px;aspect-ratio:440/707}
+.spwrap{position:relative;width:560px;height:560px;perspective:1800px;transform:scale(.9);transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
+.spv.on .spwrap{transform:none}
+.spflip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.5,0,.25,1);cursor:pointer;outline:none}
+.spflip.back{transform:rotateY(180deg)}
+.spflip:focus-visible{outline:none}
+.spf,.spb{position:absolute;inset:0;border-radius:5px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 36px 56px -8px rgba(120,60,80,.42)}
+.spf img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5px}
+/* the back of the album: a components sheet (paper art can be swapped for a designed back-cover image) */
+.spb{transform:rotateY(180deg);container-type:inline-size;display:flex;flex-direction:column;padding:6.4cqw 6.6cqw 4.6cqw;cursor:default;
+ background:var(--spbg,radial-gradient(120% 90% at 50% 0%,#fffdfb 0,#fff6f1 55%,#fbe6e9 100%));
+ box-shadow:inset 0 0 0 2.4cqw #fffaf7,inset 0 0 0 calc(2.4cqw + 1px) rgba(214,170,120,.7),inset 0 0 0 calc(2.9cqw + 1px) #fffaf7,inset 0 0 0 calc(2.9cqw + 2px) rgba(224,86,111,.35),0 0 0 1px rgba(255,255,255,.8),0 36px 56px -8px rgba(120,60,80,.42)}
+.sbk{margin:0;text-align:center;font:600 5.4cqw/1 "Cormorant Garamond",serif;letter-spacing:.34em;text-indent:.34em;color:var(--cap)}
+.sbk span{display:block;margin-top:1.3cqw;font:italic 600 2.5cqw/1.2 "Cormorant Garamond",serif;letter-spacing:.12em;text-indent:0;color:#a0587a}
+.sbh{display:flex;align-items:center;justify-content:center;gap:2cqw;margin:3.4cqw 0 2.6cqw;font:500 2.8cqw "Noto Serif SC",serif;letter-spacing:.24em;color:var(--ink)}
+.sbh i{font:italic 600 3.2cqw "Cormorant Garamond",serif;letter-spacing:.08em;color:var(--cap)}
+.sbh::before,.sbh::after{content:"";width:9cqw;height:1px;background:linear-gradient(90deg,transparent,#d9a3b4)}
+.sbh::after{transform:scaleX(-1)}
+.sbg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:2.4cqw 2cqw;margin:0;padding:0;list-style:none}
+.spi{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.5cqw;width:100%;height:100%;padding:1.2cqw .8cqw 1.4cqw;border:0;border-radius:2.4cqw;background:none;color:inherit;cursor:pointer;transition:background .2s,transform .2s}
+.spi:hover,.spi:focus-visible{background:rgba(253,226,234,.7);outline:none;transform:translateY(-.5cqw)}
+.spi .th{flex:1;display:grid;place-items:center;width:100%;min-height:0;margin-bottom:1cqw}
+.spi .th>img{max-width:88%;max-height:15.5cqw;object-fit:contain;filter:drop-shadow(0 1.2cqw 1.2cqw rgba(120,60,80,.22))}
+.spi b{font:500 3.3cqw/1.2 "Noto Serif SC",serif;letter-spacing:.06em;color:var(--ink)}
+.spi b em{margin-left:.8cqw;font:italic 600 2.8cqw "Cormorant Garamond",serif;color:#d68aa1}
+.spi small{font-size:2.5cqw;line-height:1.3;letter-spacing:.12em;color:#a0587a}
+.pcth{position:relative;display:block;height:15.5cqw;aspect-ratio:440/707;filter:drop-shadow(0 1.2cqw 1.2cqw rgba(120,60,80,.22))}
 .pcth .w{position:absolute;left:17.8%;top:19.6%;right:18%;bottom:21%;overflow:hidden;background:#fdf3ef}
-.pcth .w img,.pcth>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 40%;filter:none}
+.pcth img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pcth .w img{object-fit:cover;object-position:44% 40%}
+.sbf{display:flex;align-items:flex-end;justify-content:space-between;gap:2cqw;margin-top:2.6cqw;font:600 1.9cqw/1.3 "Cormorant Garamond",serif;letter-spacing:.16em;color:#b07a8c}
+.sbf .bar{flex:none;width:13cqw;height:5cqw;background:repeating-linear-gradient(90deg,#5b2a3c 0 1px,transparent 1px 2.5px,#5b2a3c 2.5px 3px,transparent 3px 5px,#5b2a3c 5px 7px,transparent 7px 8px)}
+.sbf .hint{font:500 1.9cqw "Noto Sans SC",sans-serif;letter-spacing:.1em}
 .pcth>img{object-fit:contain;filter:drop-shadow(0 3px 5px rgba(120,60,80,.22))}
 .cdv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
 .cdv.on{opacity:1;pointer-events:auto}
@@ -583,7 +587,7 @@ body.modal .mus.playing .eq b{animation-play-state:running}
 /* views become full-screen sheets */
 .m .bookv,.m .idv,.m .cdv,.m .pcv,.m .psv,.m .inv,.m .shotv,.m .spv{position:fixed;z-index:40;overflow:hidden}
 .m .shotv{z-index:45}
-.m .bookv,.m .cdv,.m .psv,.m .spv{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 64px) 12px 48px}
+.m .bookv,.m .cdv,.m .psv{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 64px) 12px 48px}
 .m .shotbox img{max-width:90vw;max-height:72vh}
 /* ID card, postcard, photocard: same design, scaled to the phone */
 .m .idwrap{scale:var(--mzi,1);margin:calc((var(--mzi,1) - 1) * 200px) calc((var(--mzi,1) - 1) * 325px)}
@@ -615,13 +619,11 @@ body.modal .mus.playing .eq b{animation-play-state:running}
 .m .vid .th{width:72px;height:50px}
 /* CD: disc on top, tracklist below */
 .m .cdbox{flex-direction:column;gap:22px;transform:none}
-.m .spbox{flex-direction:column;gap:26px;width:100%;transform:none}
-.m .spcov{width:min(72vw,300px);height:min(72vw,300px)}
-.m .spec{width:100%;max-width:560px;padding:20px 16px 10px}
-.m .spec h3{flex-wrap:wrap;column-gap:10px;font-size:50px}
-.m .sph i{display:none}
-.m .spi{grid-template-columns:46px 1fr auto;gap:10px}
-.m .spi .th{width:46px;height:42px}
+.m .spwrap{width:min(94vw,440px);height:min(94vw,440px)}
+.m .spi b{font-size:3.9cqw}
+.m .spi b em{font-size:3.2cqw}
+.m .spi small{font-size:3.1cqw;letter-spacing:.06em}
+.m .sbf .hint{display:none}
 .m .disc{width:min(52vw,220px);height:min(52vw,220px)}
 .m .tracks{width:100%;max-width:560px;padding:20px 16px 10px}
 .m .trk{grid-template-columns:30px 1fr;gap:4px}
@@ -719,11 +721,15 @@ body.modal .mus.playing .eq b{animation-play-state:running}
 </div>
 <div class="shotv" id="shotv" role="dialog" aria-modal="true" aria-label="账号主页截图" hidden><div class="shotbox" id="shotbox"><button class="bclose" id="shotclose" type="button">返回写真书 ✕</button><img id="shotimg" src="assets/acct-xhs.webp" alt=""><a class="go-btn" id="shotgo" href="#" target="_blank" rel="noopener">去主页 →</a></div></div>
 <div class="spv" id="spv" role="dialog" aria-modal="true" aria-label="专辑配置 · Wonderland" hidden>
-<div class="spbox"><button class="bclose" id="spclose" type="button">收起 ✕</button>
-<button class="spcov" id="spcov" type="button" aria-label="专辑封面，点开看大图"><img src="assets/cover.webp" alt="专辑封面：Wonderland · Lily"></button>
-<div class="spec"><p class="k">Lily · The 1st Mini Album</p><h3>Wonderland<span>Rose ver.</span></h3>
-<p class="sph"><span>Components</span><b>专辑配置</b><i>点任意一项直接打开</i></p><ol id="splist"></ol></div>
+<div class="spwrap"><button class="bclose" id="spclose" type="button">收起 ✕</button>
+<div class="spflip" id="spflip" role="button" tabindex="0" aria-pressed="false" aria-label="专辑，点击翻面看专辑配置">
+<div class="spf"><img src="assets/cover.webp" alt="专辑封面：Wonderland · Lily"></div>
+<div class="spb"><p class="sbk">WONDERLAND<span>Lily · The 1st Mini Album · Rose ver.</span></p>
+<p class="sbh"><i>Components</i>专辑配置</p><ol class="sbg" id="splist"></ol>
+<div class="sbf"><span class="bar" aria-hidden="true"></span><span>LILY · WONDERLAND · 2026</span><span class="hint">点任意一项打开</span></div></div>
 </div></div>
+<p class="idhint" id="sphint">tap to flip<b>点封面背面看专辑配置 · 点任意一项打开</b></p>
+</div>
 <div class="cdv" id="cdv" role="dialog" aria-modal="true" aria-label="CD · AI 项目" hidden>
 <div class="cdbox"><button class="bclose" id="cdclose" type="button">收起 CD ✕</button>
 <div class="disc" aria-hidden="true"><span class="print"></span><span class="hole"></span></div>
@@ -855,7 +861,8 @@ async function lift() {
   await anim(lid, [{ transform: 'none' }, { transform: 'translateY(-8px) rotateX(-8deg)' }, { transform: 'translateY(-2px) rotateX(-3deg)' }, { transform: 'translateY(-10px) rotateX(-12deg)' }], { d: 650, e: 'ease-in-out' });
   anim(glow, [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)' }], { d: 900, e: 'ease-out' });
   burst(46, 520, 'petal');
-  await anim(lid, [{ transform: 'translateY(-10px) rotateX(-12deg)' }, { transform: 'translateY(-60px) rotateX(-80deg)', offset: .45 }, { transform: LID_PARK }], { d: 1300, e: 'cubic-bezier(.4,0,.2,1)' });
+  // the cover is lifted off, then set back down inside the open box, propped up as the centrepiece; it does not move again
+  await anim(lid, [{ transform: 'translateY(-10px) rotateX(-12deg)' }, { transform: 'translateY(-120px) rotateX(-16deg) scale(1.05)', offset: .42 }, { transform: 'translateY(-40px) rotate(-2deg) scale(.9)', offset: .75 }, { transform: LID_HOME }], { d: 1500, e: 'cubic-bezier(.45,0,.25,1)' });
   if (skipped) return;
   lid.style.zIndex = 0;
   anim(glow, [{ opacity: 1 }, { opacity: 0 }], { d: 2400, e: 'ease-in' });
@@ -870,11 +877,11 @@ async function openSleeve() {
   sl.style.pointerEvents = 'auto'; $('tear').firstChild.classList.add('pulse'); $('tear').focus({ preventScroll: true });
   say('tear it open', '撕开小卡袋 · 三段实习'); busy = false;
 }
-// photocards fan out on the left; the cover then settles back into the box as the centrepiece
+// photocards fan out on the left (in a row under the box on phones); the cover stays in the box as the centrepiece
 // (on the upright phone stage the cards sit in a row under the box; .pc is scaled .74 there, so offsets are divided by it)
 const PC_S = PT ? .74 : 1;
 const FAN = (PT ? [[-140, 312, -8], [0, 300, 0], [140, 312, 8]] : [[-560, 96, -9], [-418, 66, -1], [-276, 100, 8]]).map(([x, y, r]) => [x / PC_S, y / PC_S, r]);
-const LID_PARK = PT ? 'translate(0px,540px) rotate(-6deg) scale(.5)' : 'translate(-470px,80px) rotate(-8deg) scale(.76)', LID_HOME = 'translate(0px,18px) rotate(-3deg) scale(.86)';
+const LID_HOME = 'translate(0px,18px) rotate(-3deg) scale(.86)';
 async function tear() {
   if (busy) return; busy = true; chip.classList.remove('on'); say('', '');
   const t = $('tear'); t.firstChild.classList.remove('pulse');
@@ -891,7 +898,6 @@ async function tear() {
     { transform: 'translateY(-156px) scale(.96)', opacity: 1, offset: .56, easing: 'cubic-bezier(.45,0,.2,1)' },
     { transform: `translate(${FAN[i][0]}px,${FAN[i][1]}px) rotate(${FAN[i][2]}deg)`, opacity: 1 }
   ], { d: 1800, delay: i * 450, e: 'linear' }).then(() => { c._ready = true; }); });
-  anim($('lid'), [{ transform: LID_PARK }, { transform: 'translate(-250px,-30px) rotate(-6deg) scale(.82)', offset: .45 }, { transform: LID_HOME }], { d: 1300, delay: 1500, e: 'cubic-bezier(.35,.8,.3,1)' });
   await anim($('sleeve'), [{ opacity: 1, transform: 'translateY(-20px)' }, { opacity: 0, transform: 'translateY(120px) scale(.9)' }], { d: 1000, delay: 1600, e: 'ease-in-out' });
   await sleep(500);
   $('sleeve').hidden = true; if (skipped) return;
@@ -1092,24 +1098,32 @@ idflip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' 
 $('idclose').addEventListener('click', closeId);
 /* ---- album cover: components list ---- */
 const SPEC = [
-  { k: 'poster', en: 'Folded Poster', zh: '海报', d: '关于 Lily · ENTJ · 射手座', q: '× 1', th: 'poster' },
-  { k: 'card', en: 'Photocard', zh: '小卡', d: '三段实习 · 美团 / 小红书 / 得物', q: '× 3', th: 'card' },
-  { k: 'book', en: 'Photobook', zh: '写真书', d: '多重身份 · 万粉博主 / 小模特 / K-pop 舞蹈人', q: '× 1', th: 'photobook' },
-  { k: 'cd', en: 'CD + Tracklist', zh: 'AI 项目', d: '7 首 · Title track：AI 数字爱豆分身', q: '× 1', th: 'cd' },
-  { k: 'id', en: 'ID Card', zh: '身份卡', d: 'AI 自媒体 · 小红书 6.5k 粉丝', q: '× 1', th: 'idcard3' },
-  { k: 'post', en: 'Postcard', zh: '明信片', d: '联系我 · 合作 / AI 营销增长', q: '× 1', th: 'post-front2t' }
+  { k: 'poster', zh: '海报', d: '关于我', th: 'poster' },
+  { k: 'card', zh: '小卡', q: '×3', d: '三段实习', th: 'card' },
+  { k: 'book', zh: '写真书', d: '多重身份', th: 'photobook' },
+  { k: 'cd', zh: 'CD', d: 'AI 项目', th: 'cd' },
+  { k: 'id', zh: 'ID Card', d: 'AI 博主', th: 'idthumb' },
+  { k: 'post', zh: '明信片', d: '联系我', th: 'post-front2t' }
 ];
-$('splist').innerHTML = SPEC.map(it => `<li><button type="button" class="spi" data-k="${it.k}"><span class="th">${it.th === 'card' ? '<span class="pcth"><span class="w"><img src="assets/i3t.webp" alt=""></span><img src="assets/frame-b.webp" alt=""></span>' : `<img src="assets/${it.th}.webp" alt="" loading="lazy">`}</span><span><b>${it.zh}<i>${it.en}</i></b><small>${it.d}</small></span><span class="q"><small>×</small>${it.q.replace('× ', '')}</span></button></li>`).join('');
+$('splist').innerHTML = SPEC.map(it => `<li><button type="button" class="spi" data-k="${it.k}" aria-label="${it.zh}：${it.d}，点开"><span class="th">${it.th === 'card' ? '<span class="pcth"><span class="w"><img src="assets/i3t.webp" alt=""></span><img src="assets/frame-b.webp" alt=""></span>' : `<img src="assets/${it.th}.webp" alt="" loading="lazy">`}</span><b>${it.zh}${it.q ? `<em>${it.q}</em>` : ''}</b><small>${it.d}</small></button></li>`).join('');
 let spFrom = null;
-function openSpec(from) { spFrom = from; const v = $('spv'); clearTimeout(v._ht); v.hidden = false; requestAnimationFrame(() => v.classList.add('on')); $('spclose').focus({ preventScroll: true }); }
-function closeSpec(refocus = true) { const v = $('spv'); v.classList.remove('on'); v._ht = setTimeout(() => { if (!v.classList.contains('on')) v.hidden = true; }, 200 * T); if (refocus && spFrom) spFrom.focus({ preventScroll: true }); }
+const spflip = $('spflip');
+function setSpFace(back) { spflip.classList.toggle('back', back); spflip.setAttribute('aria-pressed', back ? 'true' : 'false'); $('sphint').lastChild.textContent = back ? '点空白处翻回封面 · 点任意一项打开' : '点封面翻到背面，看专辑配置'; }
+function openSpec(from) {
+  spFrom = from; const v = $('spv'); clearTimeout(v._ht); clearTimeout(spflip._ft);
+  spflip.style.transition = 'none'; setSpFace(false); void spflip.offsetWidth; spflip.style.transition = '';
+  v.hidden = false; requestAnimationFrame(() => v.classList.add('on'));
+  spflip._ft = setTimeout(() => setSpFace(true), reduce ? 0 : 380);   // pop up, then turn over to the components on the back
+  spflip.focus({ preventScroll: true });
+}
+function closeSpec(refocus = true) { clearTimeout(spflip._ft); const v = $('spv'); v.classList.remove('on'); v._ht = setTimeout(() => { if (!v.classList.contains('on')) v.hidden = true; }, 200 * T); if (refocus && spFrom) spFrom.focus({ preventScroll: true }); }
 function specGo(k) {
   const v = $('spv'); v.classList.remove('on'); clearTimeout(v._ht); v.hidden = true;   // hand over straight to the item
   if (k === 'card') { openIntern(0, document.querySelector('.pc')); return; }
   usePiece($({ poster: 'p-poster', book: 'p-book', cd: 'p-cd', id: 'p-id', post: 'p-post' }[k]));
 }
-$('splist').addEventListener('click', e => { const b = e.target.closest('.spi'); if (b) specGo(b.dataset.k); });
-$('spcov').addEventListener('click', () => openShot($('spcov'), 'assets/cover.webp', '专辑封面：Wonderland · Lily', '#f2a7ba'));
+spflip.addEventListener('click', e => { const b = e.target.closest('.spi'); if (b) { specGo(b.dataset.k); return; } setSpFace(!spflip.classList.contains('back')); });
+spflip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === spflip) { e.preventDefault(); setSpFace(!spflip.classList.contains('back')); } });
 $('spclose').addEventListener('click', () => closeSpec());
 $('spv').addEventListener('click', e => { if (e.target === $('spv')) closeSpec(); });
 addEventListener('keydown', e => { if (!$('spv').hidden && $('shotv').hidden && e.key === 'Escape') closeSpec(); });
