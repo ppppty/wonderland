@@ -160,7 +160,11 @@ a.acct:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(150,70,100,.
 a.acct:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
 .acct img.av{flex:none;width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fde6ec}
 .acct .tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:10px;font:500 12px "Noto Sans SC";vertical-align:2px}
-.tag.ai{background:#dff3ea;color:#2f6b55}.tag.look{background:#fde3ea;color:#b8334f}.tag.campus{background:#fdf0c8;color:#8a6417}
+/* identity tags: a little sewn ribbon with swallowtail ends */
+.tag.ai,.tag.look,.tag.campus{position:relative;display:inline-block;padding:4px 14px 4px 13px;border-radius:0;font:500 11.5px/1.25 "Noto Serif SC",serif;letter-spacing:.1em;vertical-align:3px;color:var(--tc);background:linear-gradient(180deg,var(--t1),var(--t2));clip-path:polygon(0 0,100% 0,calc(100% - 6px) 50%,100% 100%,0 100%,6px 50%);filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.tag.ai::before,.tag.look::before,.tag.campus::before{content:"";position:absolute;inset:2px 8px;border-top:1px dashed rgba(255,255,255,.85);border-bottom:1px dashed rgba(255,255,255,.85);pointer-events:none}
+.tag.ai::after,.tag.look::after,.tag.campus::after{content:"✦";margin-left:4px;font-size:8px;vertical-align:1px;opacity:.7}
+.tag.ai{--t1:#d9f1e5;--t2:#b9e1cd;--tc:#2c6650}.tag.look{--t1:#fde0e8;--t2:#f6c1cf;--tc:#a8304d}.tag.campus{--t1:#fdefc4;--t2:#f5da86;--tc:#7d5714}
 .acct small .n{font:600 19px "Cormorant Garamond",serif;color:var(--ink);margin-right:2px}
 a.acct{border-left:5px solid var(--ac)}
 .idc{position:relative;width:230px;height:139px}
@@ -197,16 +201,50 @@ a.acct{border-left:5px solid var(--ac)}
 .shot{margin:0;width:150px;transform:rotate(var(--rot))}
 .shotb{display:block;width:150px;height:254px;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ac),0 14px 24px rgba(120,60,80,.2);transition:transform .25s}
 .shotb:hover{transform:translateY(-4px) scale(1.04)}
+a.shotb{position:relative;cursor:pointer}
+a.shotb::after{content:"↗";position:absolute;right:7px;bottom:7px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font:600 13px/1 "Noto Sans SC";box-shadow:0 0 0 2px var(--ac),0 3px 8px rgba(120,60,80,.25)}
 .shotb:focus-visible{outline:2px dashed var(--coral);outline-offset:9px}
 .shotb img{display:block;width:100%;height:100%;object-fit:cover}
 .shot figcaption{margin-top:16px;text-align:center}
 .shot figcaption b{display:block;font:500 15px "Noto Serif SC",serif;white-space:nowrap}
-.shot figcaption .tag{margin-left:5px;padding:1px 7px;font-size:11px}
+.shot figcaption .tag{margin-left:6px}
 .shot figcaption small{display:block;margin-top:6px;font-size:12px;line-height:1.55;color:#a0587a}
 .shot .n{font:600 18px "Cormorant Garamond",serif;color:var(--ink);margin-right:2px}
 .shotv{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(70,35,50,.32);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .shotbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
 .shotbox img{width:auto;height:auto;max-width:860px;max-height:663px;border-radius:26px;box-shadow:0 0 0 7px #fff,0 0 0 11px var(--ac,#f2a7ba),0 30px 60px rgba(40,10,25,.35)}
+/* ---- album cover: what's inside (components list) ---- */
+.spv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
+.spv.on{opacity:1;pointer-events:auto}
+.spbox{position:relative;display:flex;align-items:center;gap:52px;transform:scale(.94) translateY(14px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.spv.on .spbox{transform:none}
+.spcov{flex:none;width:400px;height:400px;padding:0;border:0;background:none;cursor:zoom-in;transform:rotate(-3deg);transition:transform .3s}
+.spcov:hover{transform:rotate(-1deg) scale(1.02)}
+.spcov:focus-visible{outline:2px dashed var(--coral);outline-offset:8px}
+.spcov img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 34px 50px -6px rgba(120,60,80,.4)}
+.spec{width:500px;padding:28px 32px 18px;border-radius:20px;background:#fffaf5;box-shadow:0 0 0 1px #f4c9d5,0 30px 50px rgba(120,60,80,.22)}
+.spec .k{margin:0;font:italic 600 17px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.06em}
+.spec h3{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font:400 64px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:var(--coral)}
+.spec h3 span{font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.06em;white-space:nowrap}
+.sph{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid #f2cfd9}
+.sph span{font:italic 600 17px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.06em}
+.sph b{font:500 15px "Noto Serif SC",serif;letter-spacing:.12em}
+.sph i{margin-left:auto;font-style:normal;font-size:12px;color:#c08aa0;letter-spacing:.06em}
+.spec ol{margin:0;padding:0;list-style:none}
+.spi{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:14px;width:calc(100% + 20px);min-height:62px;margin:0 -10px;padding:6px 10px;border:0;border-top:1px dashed #f2cfd9;border-radius:12px;background:none;color:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.spec li:first-child .spi{border-top-color:transparent}
+.spi:hover,.spi:focus-visible{background:#fdeef2;outline:none}
+.spi .th{display:grid;place-items:center;width:54px;height:48px}
+.spi .th img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(120,60,80,.22))}
+.spi b{display:block;font:500 16px/1.3 "Noto Serif SC",serif}
+.spi b i{margin-left:8px;font:italic 600 15px "Cormorant Garamond",serif;color:var(--cap)}
+.spi small{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;color:#a0587a}
+.spi .q{font:600 19px "Cormorant Garamond",serif;color:#d68aa1;white-space:nowrap}
+.spi .q small{display:inline;margin:0 1px 0 0;font:400 13px "Noto Sans SC";color:#d68aa1}
+.pcth{position:relative;display:block;height:48px;aspect-ratio:440/707}
+.pcth .w{position:absolute;left:17.8%;top:19.6%;right:18%;bottom:21%;overflow:hidden;background:#fdf3ef}
+.pcth .w img,.pcth>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 40%;filter:none}
+.pcth>img{object-fit:contain;filter:drop-shadow(0 3px 5px rgba(120,60,80,.22))}
 .cdv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
 .cdv.on{opacity:1;pointer-events:auto}
 .cdbox{position:relative;display:flex;align-items:center;gap:56px;transform:scale(.94) translateY(14px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
@@ -312,9 +350,13 @@ a.vid:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
 .cid a.cphl:focus-visible{outline:2px dashed var(--coral);outline-offset:6px}
 .cid .cbadge{position:absolute;left:.8em;bottom:.8em;padding:.45em .9em;border-radius:1em;background:rgba(255,250,245,.93);font:600 1.15em/1 "Noto Sans SC",sans-serif;color:#b8334f;white-space:nowrap}
 .idb.sb{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 36px}
-.sbh{display:flex;align-items:flex-end;justify-content:space-between}
-.sbh h3{margin:2px 0 0;font:500 26px/1.2 "Noto Serif SC",serif}
-.sbh .ser{margin:0;text-align:right;line-height:1.5}
+.sbh{text-align:center}
+.sbh h3{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 4px;font:500 26px/1.2 "Noto Serif SC",serif;letter-spacing:.08em}
+.sbh h3::before,.sbh h3::after{content:"";width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--cap))}
+.sbh h3::after{transform:scaleX(-1)}
+.sbh .ser{margin:0;font-size:12.5px;letter-spacing:.14em;color:#a0587a}
+.sbh .ser i{margin:0 .7em;font-style:normal;opacity:.6}
+.sbh .ser b{margin-right:2px;font:600 17px/1 "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--ink)}
 .sbs{display:flex;gap:22px;justify-content:center}
 .sbt{width:158px;height:243px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px #f2b8c8,0 10px 18px rgba(120,60,80,.18);transform:rotate(var(--rot));transition:transform .25s}
 .sbt:hover{transform:rotate(0) scale(1.04)}
@@ -333,7 +375,7 @@ body.done .lbl:nth-child(2){transition-delay:.08s}body.done .lbl:nth-child(3){tr
 body.done .piece.in{animation:bobf var(--fd,6s) ease-in-out var(--fdl,0s) infinite}
 body.done .pc{animation:bobf 5.6s ease-in-out infinite}
 body.done .pc[data-i="1"]{animation-delay:-1.9s}body.done .pc[data-i="2"]{animation-delay:-3.7s}
-body.done #lid{animation:bobf 7s ease-in-out -2.5s infinite;cursor:zoom-in}
+body.done #lid{animation:bobf 7s ease-in-out -2.5s infinite;cursor:pointer}
 body.done .box{cursor:default}
 .bgimg,.veil{transition:filter 1.6s ease,translate .8s cubic-bezier(.2,.8,.3,1)}
 .title{transition:opacity 1.2s .3s,translate .8s cubic-bezier(.2,.8,.3,1)}
@@ -522,9 +564,9 @@ html.m body.modal{overflow:hidden}
 .m body.modal #mclose{display:inline-flex;position:fixed;z-index:60;top:calc(env(safe-area-inset-top) + 12px);right:12px;bottom:auto;background:rgba(255,255,255,.72)}
 .m .ctl.mus{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);right:14px}
 /* views become full-screen sheets */
-.m .bookv,.m .idv,.m .cdv,.m .pcv,.m .psv,.m .inv,.m .shotv{position:fixed;z-index:40;overflow:hidden}
+.m .bookv,.m .idv,.m .cdv,.m .pcv,.m .psv,.m .inv,.m .shotv,.m .spv{position:fixed;z-index:40;overflow:hidden}
 .m .shotv{z-index:45}
-.m .bookv,.m .cdv,.m .psv{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 64px) 12px 48px}
+.m .bookv,.m .cdv,.m .psv,.m .spv{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 64px) 12px 48px}
 .m .shotbox img{max-width:90vw;max-height:72vh}
 /* ID card, postcard, photocard: same design, scaled to the phone */
 .m .idwrap{scale:var(--mzi,1);margin:calc((var(--mzi,1) - 1) * 200px) calc((var(--mzi,1) - 1) * 325px)}
@@ -556,6 +598,13 @@ html.m body.modal{overflow:hidden}
 .m .vid .th{width:72px;height:50px}
 /* CD: disc on top, tracklist below */
 .m .cdbox{flex-direction:column;gap:22px;transform:none}
+.m .spbox{flex-direction:column;gap:26px;transform:none}
+.m .spcov{width:min(72vw,300px);height:min(72vw,300px)}
+.m .spec{width:100%;max-width:560px;padding:20px 16px 10px}
+.m .spec h3{font-size:52px}
+.m .sph i{display:none}
+.m .spi{grid-template-columns:46px 1fr auto;gap:10px}
+.m .spi .th{width:46px;height:42px}
 .m .disc{width:min(52vw,220px);height:min(52vw,220px)}
 .m .tracks{width:100%;max-width:560px;padding:20px 16px 10px}
 .m .trk{grid-template-columns:30px 1fr;gap:4px}
@@ -613,8 +662,8 @@ html.m body.modal{overflow:hidden}
 <button class="pc" type="button" hidden data-i="2" aria-label="翻开第 3 张小卡：得物"><span class="in"><span class="bk"></span><span class="fc"><span class="win" style="--wb:#e3f4ec;--l:18.15%;--t:19.40%;--r:18.15%;--b:21.06%;--rr:0;--op:56% 50%"><img src="assets/i1t.webp" alt="在得物实习"></span><img src="assets/frame-c.webp" alt=""><span class="cap" style="--cx:48.64%;--cy:88.75%"><em>Track 03</em>得物</span><span class="holo"></span></span></span></button>
 
 <div class="lbls" id="lbls" aria-hidden="true">
-<span class="lbl" data-for="lid" style="left:250px;top:690px"><i>Album</i>专辑封面</span>
-<span class="lbl" data-for="pc" style="left:720px;top:648px"><i>Photocards</i>三段实习</span>
+<span class="lbl" data-for="lid" style="left:720px;top:668px"><i>Album</i>专辑配置</span>
+<span class="lbl" data-for="pc" style="left:300px;top:688px"><i>Photocards</i>三段实习</span>
 <span class="lbl" data-for="p-book" style="left:1180px;top:506px"><i>Photobook</i>多重身份</span>
 <span class="lbl" data-for="p-cd" style="left:1130px;top:788px"><i>CD</i>AI 项目</span>
 <span class="lbl" data-for="p-poster" style="left:962px;top:236px"><i>Poster</i>关于 Lily</span>
@@ -627,7 +676,7 @@ html.m body.modal{overflow:hidden}
 <p class="cue" id="cue">peel the wrap<b>撕开塑封</b></p>
 <section id="mob" aria-label="Wonderland · Lily">
 <header class="mh"><p class="mk">Lily · The 1st Mini Album</p><h1>Wonderland</h1><p class="ml">我的人生是立体的，我的思想是流动的</p>
-<button class="mcover" type="button" data-open="cover" aria-label="专辑封面，点开看大图"><img src="assets/cover.webp" alt="专辑封面：Wonderland · Lily"></button>
+<button class="mcover" type="button" data-open="cover" aria-label="专辑封面，点开看专辑配置"><img src="assets/cover.webp" alt="专辑封面：Wonderland · Lily"></button>
 <p class="mhint">scroll to unbox<b>往下滑，拆开这张专辑</b></p></header>
 <div class="msec"><button class="mobj" type="button" data-open="poster" style="width:92%;--r:2deg" aria-label="海报：关于 Lily"><img src="assets/poster.webp" alt=""></button><p class="mlbl"><i>Poster</i>关于 Lily</p><p class="mdesc">我是谁、在做什么</p></div>
 <div class="msec"><div class="mcards" id="mcards"></div><p class="mlbl"><i>Photocards</i>三段实习</p><p class="mdesc">点开小卡，翻面看实习内容</p></div>
@@ -647,11 +696,17 @@ html.m body.modal{overflow:hidden}
 <div class="idwrap"><button class="bclose" id="idclose" type="button">收起 ID 卡 ✕</button>
 <div class="idflip" id="idflip" role="button" tabindex="0" aria-label="ID 卡，点击翻面" aria-pressed="false">
 <div class="idf"><div class="cidg"><img class="base" src="assets/idcard3.webp" alt="创作者 ID 卡：PPPPty Lily，AI 知识博主，文科生学 AI 系列，AI learn in public，小红书 6.5k 粉丝"><a class="cphl2" style="left:6.2%;top:18.4%;width:30.2%;height:60.3%" href="https://xhslink.cn/o/5mR5tVZBChU" target="_blank" rel="noopener" aria-label="打开爆款笔记：Obsidian + AI 搭建了我的粉萌课程知识库"><img src="assets/obs-cover.webp" alt=""><span class="cpeek">看爆款笔记 ↗</span></a></div></div>
-<div class="idb sb"><div class="sbh"><div><p class="k">Best of · 文科生学 AI</p><h3>我的代表作</h3></div><p class="ser">小红书 AI 博主 · 6.5k 粉丝<br>点开截图看大图</p></div><div class="sbs"><button type="button" class="sbt" data-src="s1" style="--rot:-2deg" aria-label="代表作截图 1，点开看大图"><img src="assets/s1t.webp" alt=""></button><button type="button" class="sbt" data-src="s2" style="--rot:1deg" aria-label="代表作截图 2，点开看大图"><img src="assets/s2t.webp" alt=""></button><button type="button" class="sbt" data-src="s3" style="--rot:-1deg" aria-label="代表作截图 3，点开看大图"><img src="assets/s3t.webp" alt=""></button></div></div>
+<div class="idb sb"><div class="sbh"><p class="k">Best of · 文科生学 AI</p><h3>我的代表作</h3><p class="ser">小红书 AI 博主<i>·</i><b>6.5k</b> 粉丝</p></div><div class="sbs"><button type="button" class="sbt" data-src="s1" style="--rot:-2deg" aria-label="代表作截图 1，点开看大图"><img src="assets/s1t.webp" alt=""></button><button type="button" class="sbt" data-src="s2" style="--rot:1deg" aria-label="代表作截图 2，点开看大图"><img src="assets/s2t.webp" alt=""></button><button type="button" class="sbt" data-src="s3" style="--rot:-1deg" aria-label="代表作截图 3，点开看大图"><img src="assets/s3t.webp" alt=""></button></div></div>
 </div></div>
 <p class="idhint">tap to flip<b>点照片看爆款 · 点卡片翻面看代表作</b></p>
 </div>
 <div class="shotv" id="shotv" role="dialog" aria-modal="true" aria-label="账号主页截图" hidden><div class="shotbox" id="shotbox"><button class="bclose" id="shotclose" type="button">返回写真书 ✕</button><img id="shotimg" src="assets/acct-xhs.webp" alt=""><a class="go-btn" id="shotgo" href="#" target="_blank" rel="noopener">去主页 →</a></div></div>
+<div class="spv" id="spv" role="dialog" aria-modal="true" aria-label="专辑配置 · Wonderland" hidden>
+<div class="spbox"><button class="bclose" id="spclose" type="button">收起 ✕</button>
+<button class="spcov" id="spcov" type="button" aria-label="专辑封面，点开看大图"><img src="assets/cover.webp" alt="专辑封面：Wonderland · Lily"></button>
+<div class="spec"><p class="k">Lily · The 1st Mini Album</p><h3>Wonderland<span>Rose ver.</span></h3>
+<p class="sph"><span>Components</span><b>专辑配置</b><i>点任意一项直接打开</i></p><ol id="splist"></ol></div>
+</div></div>
 <div class="cdv" id="cdv" role="dialog" aria-modal="true" aria-label="CD · AI 项目" hidden>
 <div class="cdbox"><button class="bclose" id="cdclose" type="button">收起 CD ✕</button>
 <div class="disc" aria-hidden="true"><span class="print"></span><span class="hole"></span></div>
@@ -773,7 +828,7 @@ async function lift() {
   await anim(lid, [{ transform: 'none' }, { transform: 'translateY(-8px) rotateX(-8deg)' }, { transform: 'translateY(-2px) rotateX(-3deg)' }, { transform: 'translateY(-10px) rotateX(-12deg)' }], { d: 650, e: 'ease-in-out' });
   anim(glow, [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)' }], { d: 900, e: 'ease-out' });
   burst(46, 520, 'petal');
-  await anim(lid, [{ transform: 'translateY(-10px) rotateX(-12deg)' }, { transform: 'translateY(-60px) rotateX(-80deg)', offset: .45 }, { transform: 'translate(-470px,80px) rotate(-8deg) scale(.76)' }], { d: 1300, e: 'cubic-bezier(.4,0,.2,1)' });
+  await anim(lid, [{ transform: 'translateY(-10px) rotateX(-12deg)' }, { transform: 'translateY(-60px) rotateX(-80deg)', offset: .45 }, { transform: LID_PARK }], { d: 1300, e: 'cubic-bezier(.4,0,.2,1)' });
   if (skipped) return;
   lid.style.zIndex = 0;
   anim(glow, [{ opacity: 1 }, { opacity: 0 }], { d: 2400, e: 'ease-in' });
@@ -788,7 +843,9 @@ async function openSleeve() {
   sl.style.pointerEvents = 'auto'; $('tear').firstChild.classList.add('pulse'); $('tear').focus({ preventScroll: true });
   say('tear it open', '撕开小卡袋 · 三段实习'); busy = false;
 }
-const FAN = [[-172, 14, -7], [0, -6, 0], [172, 14, 7]];
+// photocards fan out on the left; the cover then settles back into the box as the centrepiece
+const FAN = [[-560, 96, -9], [-418, 66, -1], [-276, 100, 8]];
+const LID_PARK = 'translate(-470px,80px) rotate(-8deg) scale(.76)', LID_HOME = 'translate(0px,18px) rotate(-3deg) scale(.86)';
 async function tear() {
   if (busy) return; busy = true; chip.classList.remove('on'); say('', '');
   const t = $('tear'); t.firstChild.classList.remove('pulse');
@@ -805,6 +862,7 @@ async function tear() {
     { transform: 'translateY(-156px) scale(.96)', opacity: 1, offset: .56, easing: 'cubic-bezier(.45,0,.2,1)' },
     { transform: `translate(${FAN[i][0]}px,${FAN[i][1]}px) rotate(${FAN[i][2]}deg)`, opacity: 1 }
   ], { d: 1800, delay: i * 450, e: 'linear' }).then(() => { c._ready = true; }); });
+  anim($('lid'), [{ transform: LID_PARK }, { transform: 'translate(-250px,-30px) rotate(-6deg) scale(.82)', offset: .45 }, { transform: LID_HOME }], { d: 1300, delay: 1500, e: 'cubic-bezier(.35,.8,.3,1)' });
   await anim($('sleeve'), [{ opacity: 1, transform: 'translateY(-20px)' }, { opacity: 0, transform: 'translateY(120px) scale(.9)' }], { d: 1000, delay: 1600, e: 'ease-in-out' });
   await sleep(500);
   $('sleeve').hidden = true; if (skipped) return;
@@ -871,7 +929,7 @@ function skipAll() {
   document.querySelectorAll('.pc').forEach(c => { c.getAnimations().forEach(a => a.cancel()); c.style.zIndex = ''; });
   $('fx').replaceChildren(); say('', '');
   ['wrap', 'bow', 'ribh', 'ribv', 'sleeve'].forEach(id => $(id).hidden = true);
-  $('lid').animate([{ transform: 'translate(-470px,80px) rotate(-8deg) scale(.76)' }], { duration: 1, fill: 'forwards' }); $('lid').style.zIndex = 0;
+  $('lid').animate([{ transform: LID_HOME }], { duration: 1, fill: 'forwards' }); $('lid').style.zIndex = 0;
   $('glow').style.opacity = 0; box.classList.remove('idle');
   ITEMS.forEach(it => { const el = $(it.id); el.animate([{ opacity: 1, transform: 'none' }], { duration: 1, fill: 'forwards' }); el.classList.add('in'); });
   document.querySelectorAll('.pc').forEach((c, i) => { c.hidden = false; c.classList.add('on'); c.animate([{ opacity: 1, transform: `translate(${FAN[i][0]}px,${FAN[i][1]}px) rotate(${FAN[i][2]}deg)` }], { duration: 1, fill: 'forwards' }); });
@@ -882,7 +940,7 @@ function nextStep() { if (step === 0) peel(); else if (step === 1) untie(); else
 // a click while a step is still animating is remembered (not dropped), unless it is just the second half of a double-click
 function stepDone() { busy = false; if (queued > 0 && !skipped && step < 3) { queued--; nextStep(); } }
 box.addEventListener('click', e => {
-  if (document.body.classList.contains('done')) { if (e.target.closest('#lid')) openShot($('lid'), 'assets/cover.webp', '专辑封面：Wonderland · Lily', '#f2a7ba'); return; }
+  if (document.body.classList.contains('done')) { if (e.target.closest('#lid')) openSpec($('lid')); return; }
   if (skipped || step > 2) return;
   const now = performance.now(), dbl = now - stepAt < 300; stepAt = now;
   if (busy) { if (!dbl) queued = Math.min(queued + 1, 2 - step); return; }
@@ -913,7 +971,7 @@ const VIDS = [
 ];
 const CHAPTERS = [
   { n: '01', zh: '万粉博主', en: 'Content Creator', note: '合计 1.9万 粉丝', img: 'c1', op: '50% 38%',
-    r: () => '<p class="rh">三个账号 · 点开看大图</p><div class="shots">' + ACCTS.map((a, i) => `<figure class="shot" style="--ac:${a.ac};--rot:${[-2.5, 1.5, -1.5][i]}deg"><button type="button" class="shotb" data-i="${i}" aria-label="${a.p}主页截图，点开看大图"><img src="assets/${a.img}" alt=""></button><figcaption><b>${a.p}<span class="tag ${a.k}">${a.tag}</span></b><small>${a.sub}</small></figcaption></figure>`).join('') + '</div>' },
+    r: () => '<p class="rh">三个账号 · 点击进入主页</p><div class="shots">' + ACCTS.map((a, i) => `<figure class="shot" style="--ac:${a.ac};--rot:${[-2.5, 1.5, -1.5][i]}deg"><a class="shotb" href="${a.url}" target="_blank" rel="noopener" aria-label="打开${a.p}主页（新窗口）"><img src="assets/${a.img}" alt="${a.p}主页截图"></a><figcaption><b>${a.p}<span class="tag ${a.k}">${a.tag}</span></b><small>${a.sub}</small></figcaption></figure>`).join('') + '</div>' },
   { n: '02', zh: '小模特', en: 'Model', note: '胶片 · 人像 · 花园', img: 'm4', op: '50% 22%',
     r: () => '<p class="rh">拍摄作品 · 点开看大图</p><div class="polas">' + SHOOTS.map((t, i) => `<button type="button" class="pola2" data-src="${t.f}" style="--rot:${[-4, 3, -2, 3, -3][i]}deg" aria-label="拍摄作品：${t.c}，点开看大图"><span class="tape"></span><img src="assets/${t.f}t.webp" alt=""><i>${t.c}</i></button>`).join('') + '</div>' },
   { n: '03', zh: 'K-pop 舞蹈人', en: 'K-pop Dancer', note: '翻跳 · 舞台 · 直拍', img: 'd5', op: '50% 18%',
@@ -952,16 +1010,34 @@ function closeBook() {
 }
 $('bclose').addEventListener('click', closeBook);
 /* ---- account screenshots: enlarge ---- */
-let shotFrom = null;
-function openShot(from, src, alt, ac, url, label) {
-  shotFrom = from; $('shotimg').src = src; $('shotimg').alt = alt;
+/* ---- image swaps: never paint the previous picture while the new one loads ---- */
+const _dec = new Map();
+function decoded(src) {   // load + decode once; later swaps to this src are then instant
+  if (!_dec.has(src)) {
+    const im = new Image(); im.src = src;
+    _dec.set(src, (im.decode ? im.decode() : new Promise((r, j) => { im.onload = r; im.onerror = j; })).catch(() => {}));
+  }
+  return _dec.get(src);
+}
+function swapImg(el, src) {
+  const tok = el._tok = (el._tok || 0) + 1;
+  el.src = src;
+  if (el.complete && el.currentSrc === el.src) { el.style.visibility = ''; return Promise.resolve(); }
+  el.style.visibility = 'hidden';   // still loading: hide it rather than show the old picture
+  return (el.decode ? el.decode() : new Promise(r => { el.onload = el.onerror = r; })).catch(() => {})
+    .then(() => { if (el._tok === tok) el.style.visibility = ''; });
+}
+let shotFrom = null, shotTok = 0;
+async function openShot(from, src, alt, ac, url, label) {
+  const tok = ++shotTok; shotFrom = from;
+  await Promise.race([decoded(src), sleep(600)]);
+  if (tok !== shotTok) return;   // another picture was clicked meanwhile
+  swapImg($('shotimg'), src); $('shotimg').alt = alt;
   $('shotbox').style.setProperty('--ac', ac);
   $('shotgo').hidden = !url; if (url) { $('shotgo').href = url; $('shotgo').textContent = label; }
   $('shotv').hidden = false; $('shotclose').focus({ preventScroll: true });
 }
 $('pr').addEventListener('click', e => {
-  const b = e.target.closest('.shotb');
-  if (b) { const a = ACCTS[+b.dataset.i]; openShot(b, 'assets/' + a.img, a.p + '主页截图', a.ac, a.url, '去' + a.p + '主页 →'); return; }
   const q = e.target.closest('.pola2, .frm');
   if (q) openShot(q, 'assets/' + q.dataset.src + '.webp', q.classList.contains('frm') ? '舞台直拍截图' : '照片', '#f2a7ba');
 });
@@ -985,6 +1061,34 @@ function closeId() {
 idflip.addEventListener('click', e => { const t = e.target.closest('.sbt'); if (t) { openShot(t, 'assets/' + t.dataset.src + '.webp', '代表作截图', '#f2a7ba'); return; } if (!e.target.closest('a, button')) flipId(); });
 idflip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === idflip) { e.preventDefault(); flipId(); } });
 $('idclose').addEventListener('click', closeId);
+/* ---- album cover: components list ---- */
+const SPEC = [
+  { k: 'poster', en: 'Folded Poster', zh: '海报', d: '关于 Lily · ENTJ · 射手座', q: '× 1', th: 'poster' },
+  { k: 'card', en: 'Photocard', zh: '小卡', d: '三段实习 · 美团 / 小红书 / 得物', q: '× 3', th: 'card' },
+  { k: 'book', en: 'Photobook', zh: '写真书', d: '多重身份 · 万粉博主 / 小模特 / K-pop 舞蹈人', q: '× 1', th: 'photobook' },
+  { k: 'cd', en: 'CD + Tracklist', zh: 'AI 项目', d: '7 首 · Title track：AI 数字爱豆分身', q: '× 1', th: 'cd' },
+  { k: 'id', en: 'ID Card', zh: '身份卡', d: 'AI 自媒体 · 小红书 6.5k 粉丝', q: '× 1', th: 'idcard3' },
+  { k: 'post', en: 'Postcard', zh: '明信片', d: '联系我 · 合作 / AI 营销增长', q: '× 1', th: 'post-front2t' }
+];
+$('splist').innerHTML = SPEC.map(it => `<li><button type="button" class="spi" data-k="${it.k}"><span class="th">${it.th === 'card' ? '<span class="pcth"><span class="w"><img src="assets/i3t.webp" alt=""></span><img src="assets/frame-b.webp" alt=""></span>' : `<img src="assets/${it.th}.webp" alt="" loading="lazy">`}</span><span><b>${it.zh}<i>${it.en}</i></b><small>${it.d}</small></span><span class="q"><small>×</small>${it.q.replace('× ', '')}</span></button></li>`).join('');
+let spFrom = null;
+function openSpec(from) { spFrom = from; const v = $('spv'); clearTimeout(v._ht); v.hidden = false; requestAnimationFrame(() => v.classList.add('on')); $('spclose').focus({ preventScroll: true }); }
+function closeSpec(refocus = true) { const v = $('spv'); v.classList.remove('on'); v._ht = setTimeout(() => { if (!v.classList.contains('on')) v.hidden = true; }, 200 * T); if (refocus && spFrom) spFrom.focus({ preventScroll: true }); }
+function specGo(k) {
+  const v = $('spv'); v.classList.remove('on'); clearTimeout(v._ht); v.hidden = true;   // hand over straight to the item
+  if (MOBILE) {
+    if (k === 'card') { const c = document.querySelector('.mpc'); c.scrollIntoView({ block: 'center' }); openIntern(0, c); return; }
+    const o = document.querySelector(`#mob [data-open="${k}"]`); if (o) o.scrollIntoView({ block: 'center' });
+    ({ poster: openPoster, book: openBook, cd: openCd, id: openId, post: openPc })[k](o); return;
+  }
+  if (k === 'card') { openIntern(0, document.querySelector('.pc')); return; }
+  usePiece($({ poster: 'p-poster', book: 'p-book', cd: 'p-cd', id: 'p-id', post: 'p-post' }[k]));
+}
+$('splist').addEventListener('click', e => { const b = e.target.closest('.spi'); if (b) specGo(b.dataset.k); });
+$('spcov').addEventListener('click', () => openShot($('spcov'), 'assets/cover.webp', '专辑封面：Wonderland · Lily', '#f2a7ba'));
+$('spclose').addEventListener('click', () => closeSpec());
+$('spv').addEventListener('click', e => { if (e.target === $('spv')) closeSpec(); });
+addEventListener('keydown', e => { if (!$('spv').hidden && $('shotv').hidden && e.key === 'Escape') closeSpec(); });
 /* ---- CD: AI projects tracklist ---- */
 let cdFrom = null;
 function openCd(from) { cdFrom = from; const v = $('cdv'); clearTimeout(v._ht); v.hidden = false; requestAnimationFrame(() => v.classList.add('on')); $('cdclose').focus({ preventScroll: true }); }
@@ -1039,8 +1143,8 @@ function renderIntern(i) {
   const w = $('inwin'); [['--l', 0], ['--t', 1], ['--r', 2], ['--b', 3]].forEach(([k, j]) => w.style.setProperty(k, d.win[j] + '%'));
   w.style.setProperty('--op', d.op);
   const f = inflip.querySelector('.inf'); f.style.setProperty('--cx', d.cap[0]); f.style.setProperty('--cy', d.cap[1]);
-  $('inimg').src = 'assets/' + d.img + '.webp'; $('inimg').alt = '在' + d.co + '实习的照片';
-  $('inframe').src = 'assets/' + d.frame + '.webp';
+  swapImg($('inimg'), 'assets/' + d.img + '.webp'); $('inimg').alt = '在' + d.co + '实习的照片';
+  swapImg($('inframe'), 'assets/' + d.frame + '.webp');
   $('intk').textContent = tk; $('inco2').textContent = d.co;
   $('inb').style.setProperty('--tint', d.tint);
   $('ink').textContent = tk + ' · Internship'; $('inco').textContent = d.co; $('inrole').textContent = d.role;
@@ -1064,6 +1168,8 @@ function fromPose(from, i) {
 }
 async function openIntern(i, from) {
   if (inBusy) return; inBusy = true; inFrom = from; inCloseAfter = false;
+  const d = INTERN[i];
+  await Promise.race([Promise.all([decoded('assets/' + d.img + '.webp'), decoded('assets/' + d.frame + '.webp')]), sleep(600)]);
   renderIntern(i); snapInFace(false);
   const v = $('inv'); v.hidden = false; void v.offsetWidth; v.classList.add('on');
   if (reduce || !from) { snapInFace(true); v.classList.add('settled'); inBusy = false; inflip.focus({ preventScroll: true }); return; }
@@ -1095,13 +1201,13 @@ $('inclose').addEventListener('click', closeIntern);
 $('inv').addEventListener('click', e => { if (e.target === $('inv')) closeIntern(); });
 addEventListener('keydown', e => { if (!$('inv').hidden && e.key === 'Escape') closeIntern(); });
 /* ---- keep body.modal in sync with whichever view is open ---- */
-const VIEWS = ['bookv', 'idv', 'cdv', 'pcv', 'psv', 'inv', 'shotv'].map($).filter(Boolean);
+const VIEWS = ['bookv', 'idv', 'cdv', 'pcv', 'psv', 'inv', 'shotv', 'spv'].map($).filter(Boolean);
 const syncModal = () => document.body.classList.toggle('modal', VIEWS.some(v => !v.hidden));
 new MutationObserver(syncModal).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 /* ---- decode the big images of every view ahead of time, so the first open does not stutter ---- */
 function predecode() {
   const list = ['poster-l', 'inner', 'post-front2', 'post-back2', 'idcard3', 'obs-cover', 'cover', 'i1', 'i2', 'i3', 'frame-a', 'frame-b', 'frame-c', 'c1', 'm4', 'd5', 'sticker'];
-  let k = 0; const next = () => { if (k >= list.length) return; const im = new Image(); im.src = 'assets/' + list[k++] + '.webp'; (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 30)); };
+  let k = 0; const next = () => { if (k >= list.length) return; decoded('assets/' + list[k++] + '.webp').then(() => setTimeout(next, 30)); };
   (window.requestIdleCallback || (f => setTimeout(f, 300)))(next);
 }
 /* ---- background music: starts with the first unboxing click (browsers block sound before any click) ---- */
@@ -1146,7 +1252,7 @@ if (MOBILE) {
   $('mcards').innerHTML = INTERN.map((d, i) => `<button class="mpc" type="button" data-i="${i}" data-rot="${ROT[i]}" style="--r:${ROT[i]}deg" aria-label="小卡：${d.co}，点开翻面看实习">` +
     `<span class="win" style="--l:${d.win[0]}%;--t:${d.win[1]}%;--r2:${d.win[2]}%;--b:${d.win[3]}%;--op:${d.op}"><img src="assets/${d.img}t.webp" alt=""></span>` +
     `<img src="assets/${d.frame}.webp" alt=""><span class="cap" style="--cx:${d.cap[0]};--cy:${d.cap[1]}"><em>Track 0${i + 1}</em>${d.co}</span></button>`).join('');
-  const OPEN = { cover: el => openShot(el, 'assets/cover.webp', '专辑封面：Wonderland · Lily', '#f2a7ba'), poster: openPoster, cd: openCd, id: openId, book: openBook, post: openPc };
+  const OPEN = { cover: openSpec, poster: openPoster, cd: openCd, id: openId, book: openBook, post: openPc };
   $('mob').addEventListener('click', e => {
     autoBgm();
     const c = e.target.closest('.mpc'); if (c) { openIntern(+c.dataset.i, c); return; }
