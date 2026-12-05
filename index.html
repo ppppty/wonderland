@@ -8,19 +8,20 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Lily · Wonderland：一张可以亲手拆开的 K-pop 专辑式个人网站。三段大厂实习（美团 / 小红书 / 得物）、AI 产品与 AI 自媒体。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌹</text></svg>">
-<!-- fonts load without blocking the page, so it still opens fast where Google Fonts is slow or unreachable -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400;500&display=swap"></noscript>
 <style>
 /* VOICE: sweet, grand, a little whimsical: an unboxing you take part in
    IDEA: unboxing a K-pop album whose concept is Alice's wonderland garden
    PICTURE: a sealed album in front of its concept garden; peel, untie, lift, pull the photocards
    COLOUR and TYPE: sky blue, hedge green, rose pink, blush satin ribbon, coral accent; Monsieur La Doulaise, Cormorant, Noto
    LAYOUT: one 1440x900 stage scaled to fit; step bar at the bottom */
+/* fonts ship with the site (no Google Fonts), so they also load where Google is unreachable; subset to the characters used here */
+@font-face{font-family:"Monsieur La Doulaise";src:url(assets/fonts/MonsieurLaDoulaise.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/CormorantGaramond.woff) format("woff");font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/CormorantGaramond-Italic.woff) format("woff");font-weight:500 600;font-style:italic;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:local("Noto Serif SC Medium"),local("NotoSerifSC-Medium"),url(assets/fonts/NotoSerifSC-Medium.woff) format("woff");font-weight:400 600;font-display:swap}
 :root{--ink:#7d2c48;--cap:#b8334f;--coral:#e0566f;--mint:#a8dcc5;--pink:#f7cfd9}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;background:#cfe8f5}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:16px/1.55 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;background:#cfe8f5}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 .bgfar{position:fixed;inset:-60px;background:#cfe8f5 url(assets/bg.webp) center 70%/cover no-repeat;filter:blur(26px) brightness(1.04)}
@@ -65,7 +66,7 @@ body.done .piece.in:hover>*{transform:translate(-50%,-50%) translateY(-10px) rot
 .chip i{display:block;font:italic 600 26px/1.1 "Cormorant Garamond",serif;color:var(--cap)}
 .chip b{font-weight:400;font-size:13px;letter-spacing:.12em}
 .cue{position:absolute;z-index:6;left:0;right:0;top:672px;margin:0;text-align:center;font:italic 600 24px "Cormorant Garamond",serif;color:var(--cap);text-shadow:0 1px 10px #fff;transition:opacity .3s}
-.cue b{display:block;font:500 14px "Noto Sans SC";letter-spacing:.24em;color:var(--ink)}
+.cue b{display:block;font:500 14px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.24em;color:var(--ink)}
 .steps{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:8px;padding:6px;border-radius:26px;background:rgba(255,252,248,.75);transition:opacity .6s}
 .steps span{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:18px;font-size:13px;color:#9a6a7c}
 .steps span.on{background:var(--coral);color:#fff}
@@ -81,7 +82,7 @@ body.done .steps{opacity:0;pointer-events:none}
 .sleeve .body{position:absolute;left:0;right:0;top:26px;bottom:0;background:url(assets/sleeve.webp) 0 -26px/100% auto no-repeat;filter:drop-shadow(0 18px 22px rgba(120,60,80,.2))}
 .tear{position:absolute;left:0;right:0;top:0;height:27px;padding:0;border:0;border-radius:0;background:url(assets/sleeve.webp) 0 0/100% auto no-repeat;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(120,60,80,.12))}
 .tear::before{content:"";position:absolute;inset:-14px -6px -10px}
-.tear span{position:absolute;right:-8px;top:-34px;display:flex;align-items:center;gap:5px;padding:5px 12px 6px;border-radius:14px;background:rgba(255,252,250,.62);-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);border:1px solid rgba(255,255,255,.8);box-shadow:0 4px 12px rgba(120,60,80,.14),inset 0 1px 0 rgba(255,255,255,.9);font:400 12px/1 "Noto Sans SC",sans-serif;letter-spacing:.12em;color:var(--ink);white-space:nowrap}
+.tear span{position:absolute;right:-8px;top:-34px;display:flex;align-items:center;gap:5px;padding:5px 12px 6px;border-radius:14px;background:rgba(255,252,250,.62);-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);border:1px solid rgba(255,255,255,.8);box-shadow:0 4px 12px rgba(120,60,80,.14),inset 0 1px 0 rgba(255,255,255,.9);font:400 12px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.12em;color:var(--ink);white-space:nowrap}
 .tear span i{font:italic 500 14px/1 "Cormorant Garamond",serif;letter-spacing:.04em;color:var(--cap)}
 .tear span.pulse{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(-3px)}}
@@ -122,7 +123,7 @@ body.done .piece.in:focus-visible>*{outline:2px dashed var(--coral);outline-offs
 .oval{width:230px;height:290px;margin:0 auto;border-radius:50%;border:6px solid #f0d49c;box-shadow:0 0 0 6px #fffaf5,0 0 0 8px #f2c4d0}
 .ph{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,#fde8ee 0 10px,#fbdde6 10px 20px);color:#b0607a;font-size:13px;letter-spacing:.08em}
 .note{margin:18px 0 0;text-align:center;font:500 15px "Noto Serif SC",serif;color:#a0587a}
-.rh{margin:0 0 18px;font:500 15px "Noto Sans SC";letter-spacing:.2em;color:var(--cap)}
+.rh{margin:0 0 18px;font:500 15px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.2em;color:var(--cap)}
 .acct{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding:16px 18px;border-radius:14px;background:#fff;box-shadow:0 6px 16px rgba(150,70,100,.1)}
 .acct .av{flex:none;width:62px;height:62px;border-radius:50%;font-size:11px}
 .acct b{display:block;font:500 17px "Noto Serif SC",serif}
@@ -140,7 +141,7 @@ body.done .piece.in:focus-visible>*{outline:2px dashed var(--coral);outline-offs
 .film .frm img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .film .frm:hover img{transform:scale(1.06)}
 .film .frm:focus-visible{outline:2px dashed #fff;outline-offset:-4px}
-.fcap{position:absolute;left:0;right:0;margin:0;text-align:center;font:500 13px "Noto Sans SC";letter-spacing:.12em;color:#a0587a}
+.fcap{position:absolute;left:0;right:0;margin:0;text-align:center;font:500 13px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.12em;color:#a0587a}
 .fcap i{font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.04em}
 .tix{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:4px;width:186px;min-height:96px;padding:12px 18px 12px 26px;border-radius:10px;background:linear-gradient(90deg,#fde3ea 0 14px,#fffaf5 14px);box-shadow:0 0 0 1px #f2c4d0,0 10px 18px rgba(120,60,80,.15);color:inherit;text-decoration:none;transform:rotate(3deg);transition:transform .25s}
 .tix:hover{transform:rotate(0) translateY(-3px)}
@@ -159,7 +160,7 @@ a.acct{color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2
 a.acct:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(150,70,100,.18)}
 a.acct:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
 .acct img.av{flex:none;width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fde6ec}
-.acct .tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:10px;font:500 12px "Noto Sans SC";vertical-align:2px}
+.acct .tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:10px;font:500 12px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;vertical-align:2px}
 /* identity tags: a little sewn ribbon with swallowtail ends */
 .tag.ai,.tag.look,.tag.campus{position:relative;display:inline-block;padding:4px 14px 4px 13px;border-radius:0;font:500 11.5px/1.25 "Noto Serif SC",serif;letter-spacing:.1em;vertical-align:3px;color:var(--tc);background:linear-gradient(180deg,var(--t1),var(--t2));clip-path:polygon(0 0,100% 0,calc(100% - 6px) 50%,100% 100%,0 100%,6px 50%);filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
 .tag.ai::before,.tag.look::before,.tag.campus::before{content:"";position:absolute;inset:2px 8px;border-top:1px dashed rgba(255,255,255,.85);border-bottom:1px dashed rgba(255,255,255,.85);pointer-events:none}
@@ -170,7 +171,7 @@ a.acct{border-left:5px solid var(--ac)}
 .idc{position:relative;width:230px;height:139px}
 .idc .base{display:block;width:100%;height:100%}
 .idc .av,.idf .av{position:absolute;left:8.4%;top:22.4%;width:31.1%;height:55.8%;object-fit:cover;border-radius:5px}
-.idc .tl{position:absolute;left:47.5%;font:500 8px/1 "Noto Sans SC";color:var(--ink);white-space:nowrap}
+.idc .tl{position:absolute;left:47.5%;font:500 8px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);white-space:nowrap}
 .idv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:18px;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
 .idv.on{opacity:1;pointer-events:auto}
 .idwrap{position:relative;width:650px;height:400px;perspective:1800px;transform:scale(.94) translateY(14px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
@@ -184,8 +185,8 @@ a.acct{border-left:5px solid var(--ac)}
 .idf .av{border-radius:12px}
 .idf .tl{position:absolute;left:47.5%;right:9%;color:var(--ink);white-space:nowrap}
 .idf .t1{top:44%;font:500 22px/1 "Noto Serif SC",serif}
-.idf .t2{top:55%;font:400 16px/1 "Noto Sans SC"}
-.idf .t3{top:63.6%;font:400 16px/1 "Noto Sans SC";color:var(--cap)}
+.idf .t2{top:55%;font:400 16px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.idf .t3{top:63.6%;font:400 16px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--cap)}
 .idb{transform:rotateY(180deg);display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;padding:30px 36px;border-radius:26px;border:7px solid transparent;background:linear-gradient(#fffaf5,#fffaf5) padding-box,linear-gradient(120deg,#ffd0e6,#cfeeff,#fff1bf,#e6d2ff,#ffd0e6) border-box}
 .idb img{width:220px;height:238px;object-fit:cover;border-radius:14px;box-shadow:0 10px 20px rgba(120,60,80,.18)}
 .idb .k{margin:0;font:italic 600 18px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.06em}
@@ -196,13 +197,13 @@ a.acct{border-left:5px solid var(--ac)}
 .go-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:22px;background:var(--coral);color:#fff;text-decoration:none;font-size:14px;letter-spacing:.08em}
 .go-btn:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
 .idhint{margin:0;font:italic 600 18px "Cormorant Garamond",serif;color:var(--cap);text-shadow:0 1px 8px #fff}
-.idhint b{font:500 13px "Noto Sans SC";letter-spacing:.2em;color:var(--ink);margin-left:8px}
+.idhint b{font:500 13px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.2em;color:var(--ink);margin-left:8px}
 .shots{display:flex;gap:18px;justify-content:center;margin:0 -20px}
 .shot{margin:0;width:150px;transform:rotate(var(--rot))}
 .shotb{display:block;width:150px;height:254px;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ac),0 14px 24px rgba(120,60,80,.2);transition:transform .25s}
 .shotb:hover{transform:translateY(-4px) scale(1.04)}
 a.shotb{position:relative;cursor:pointer}
-a.shotb::after{content:"↗";position:absolute;right:7px;bottom:7px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font:600 13px/1 "Noto Sans SC";box-shadow:0 0 0 2px var(--ac),0 3px 8px rgba(120,60,80,.25)}
+a.shotb::after{content:"↗";position:absolute;right:7px;bottom:7px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font:600 13px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;box-shadow:0 0 0 2px var(--ac),0 3px 8px rgba(120,60,80,.25)}
 .shotb:focus-visible{outline:2px dashed var(--coral);outline-offset:9px}
 .shotb img{display:block;width:100%;height:100%;object-fit:cover}
 .shot figcaption{margin-top:16px;text-align:center}
@@ -247,7 +248,7 @@ a.shotb::after{content:"↗";position:absolute;right:7px;bottom:7px;display:grid
 .pcth .w img{object-fit:cover;object-position:44% 40%}
 .sbf{display:flex;align-items:flex-end;justify-content:space-between;gap:2cqw;margin-top:2.6cqw;font:600 1.9cqw/1.3 "Cormorant Garamond",serif;letter-spacing:.16em;color:#b07a8c}
 .sbf .bar{flex:none;width:13cqw;height:5cqw;background:repeating-linear-gradient(90deg,#5b2a3c 0 1px,transparent 1px 2.5px,#5b2a3c 2.5px 3px,transparent 3px 5px,#5b2a3c 5px 7px,transparent 7px 8px)}
-.sbf .hint{font:500 1.9cqw "Noto Sans SC",sans-serif;letter-spacing:.1em}
+.sbf .hint{font:500 1.9cqw "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.1em}
 .pcth>img{object-fit:contain;filter:drop-shadow(0 3px 5px rgba(120,60,80,.22))}
 .cdv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
 .cdv.on{opacity:1;pointer-events:auto}
@@ -285,7 +286,7 @@ img.oval{display:block;object-fit:cover;object-position:50% 22%}
 .cid::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,0) 0 1.2em,rgba(255,255,255,.25) 1.2em 1.45em);pointer-events:none}
 .cid::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);pointer-events:none}
 .cid .ctop{position:absolute;left:3em;right:3em;top:2.3em;display:flex;align-items:center;justify-content:space-between;font:600 1.25em/1 "Cormorant Garamond",serif;letter-spacing:.28em;color:#b8334f;white-space:nowrap}
-.cid .cchip{padding:.4em .9em;border-radius:1em;background:#e0566f;color:#fff;letter-spacing:.1em;font:600 .9em/1 "Noto Sans SC",sans-serif}
+.cid .cchip{padding:.4em .9em;border-radius:1em;background:#e0566f;color:#fff;letter-spacing:.1em;font:600 .9em/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 .cid .cph{position:absolute;left:3em;top:5.6em;width:20em;height:26.7em;object-fit:cover;border-radius:1.4em;box-shadow:0 0 0 .45em #fff,0 1em 2em rgba(120,60,80,.18)}
 .cid .cnm{position:absolute;left:5.4em;top:1.08em;font:600 5em/1 "Cormorant Garamond",serif;color:#5b2a3c;white-space:nowrap}
 .cid .cnm em{font:400 .62em/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:#e0566f;margin-left:.3em}
@@ -347,12 +348,12 @@ a.vid:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
 .vid b{display:block;font:500 15px/1.35 "Noto Serif SC",serif}
 .vid small{display:block;margin-top:2px;font-size:12px;color:#a0587a}
 .vid .pv{text-align:right;font:600 20px/1 "Cormorant Garamond",serif;color:var(--ink);white-space:nowrap}
-.vid .pv small{margin-top:4px;font:400 11px "Noto Sans SC";color:#a0587a}
+.vid .pv small{margin-top:4px;font:400 11px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#a0587a}
 .cid .cphl{position:absolute;left:3em;top:5.6em;width:22em;height:24.6em;display:block;overflow:hidden;border-radius:1.4em;box-shadow:0 0 0 .45em #fff,0 1em 2em rgba(120,60,80,.18)}
 .cid .cphl .cph{position:static;display:block;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;transition:transform .3s}
 .cid a.cphl:hover .cph{transform:scale(1.05)}
 .cid a.cphl:focus-visible{outline:2px dashed var(--coral);outline-offset:6px}
-.cid .cbadge{position:absolute;left:.8em;bottom:.8em;padding:.45em .9em;border-radius:1em;background:rgba(255,250,245,.93);font:600 1.15em/1 "Noto Sans SC",sans-serif;color:#b8334f;white-space:nowrap}
+.cid .cbadge{position:absolute;left:.8em;bottom:.8em;padding:.45em .9em;border-radius:1em;background:rgba(255,250,245,.93);font:600 1.15em/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#b8334f;white-space:nowrap}
 .idb.sb{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 36px}
 .sbh{text-align:center}
 .sbh h3{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 4px;font:500 26px/1.2 "Noto Serif SC",serif;letter-spacing:.08em}
@@ -366,10 +367,10 @@ a.vid:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
 .sbt:hover{transform:rotate(0) scale(1.04)}
 .sbt:focus-visible{outline:2px dashed var(--coral);outline-offset:7px}
 .sbt img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.title .tap{margin:12px 0 0;display:inline-block;padding:5px 14px;border-radius:14px;background:rgba(255,250,245,.85);font:500 13px "Noto Sans SC",sans-serif;letter-spacing:.12em;color:var(--cap);text-shadow:none;animation:tapb 2.4s ease-in-out infinite}
+.title .tap{margin:12px 0 0;display:inline-block;padding:5px 14px;border-radius:14px;background:rgba(255,250,245,.85);font:500 13px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.12em;color:var(--cap);text-shadow:none;animation:tapb 2.4s ease-in-out infinite}
 @keyframes tapb{50%{opacity:.55}}
 .lbls{position:absolute;inset:0;z-index:7;pointer-events:none}
-.lbl{position:absolute;transform:translate(-50%,6px);display:flex;align-items:baseline;gap:6px;padding:4px 12px 5px;border-radius:14px;background:rgba(255,250,245,.92);box-shadow:0 4px 10px rgba(120,60,80,.16);font:500 12px/1.2 "Noto Sans SC",sans-serif;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .5s,transform .5s,background .25s,color .25s}
+.lbl{position:absolute;transform:translate(-50%,6px);display:flex;align-items:baseline;gap:6px;padding:4px 12px 5px;border-radius:14px;background:rgba(255,250,245,.92);box-shadow:0 4px 10px rgba(120,60,80,.16);font:500 12px/1.2 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .5s,transform .5s,background .25s,color .25s}
 .lbl i{font:italic 600 14px/1 "Cormorant Garamond",serif;color:var(--cap)}
 body.done .lbl{opacity:1;transform:translate(-50%,0)}
 body.done .lbl:nth-child(2){transition-delay:.08s}body.done .lbl:nth-child(3){transition-delay:.16s}body.done .lbl:nth-child(4){transition-delay:.24s}body.done .lbl:nth-child(5){transition-delay:.32s}body.done .lbl:nth-child(6){transition-delay:.4s}body.done .lbl:nth-child(7){transition-delay:.48s}
@@ -398,7 +399,7 @@ body.modal .piece.in,body.modal .pc,body.modal #lid,body.modal .title .tap{anima
 .cidg .cphl2 img{display:block;width:100%;height:100%;object-fit:cover;object-position:28% 50%;transition:transform .3s}
 .cidg a.cphl2:hover img{transform:scale(1.05)}
 .cidg a.cphl2:focus-visible{outline:2px dashed var(--coral);outline-offset:5px}
-.cpeek{position:absolute;left:0;right:0;bottom:0;padding:22px 0 9px;text-align:center;background:linear-gradient(rgba(60,20,35,0),rgba(60,20,35,.45));font:400 12px/1 "Noto Sans SC",sans-serif;letter-spacing:.14em;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.cpeek{position:absolute;left:0;right:0;bottom:0;padding:22px 0 9px;text-align:center;background:linear-gradient(rgba(60,20,35,0),rgba(60,20,35,.45));font:400 12px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.14em;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
 .cidg a.cphl2:hover .cpeek,.cidg a.cphl2:focus-visible .cpeek{opacity:1;transform:none}
 .phot{position:absolute;border-radius:10px;transition:background .2s,box-shadow .2s}
 .phot:hover{background:rgba(224,86,111,.07);box-shadow:inset 0 -2px 0 rgba(224,86,111,.55)}
@@ -409,7 +410,7 @@ body.opened .intro,body.done .intro{opacity:0;transform:translateY(-16px)}
 .intro .ik{margin:0;font:600 17px/1 "Cormorant Garamond",serif;letter-spacing:.42em;text-transform:uppercase;color:#b8334f}
 .intro .it{margin:2px 0 0;font:400 92px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:var(--coral)}
 .intro .is{margin:2px 0 0;font:500 15px/1.4 "Noto Serif SC",serif;letter-spacing:.24em;color:var(--ink)}
-.ctl{isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 15px 0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px) saturate(140%) brightness(1.1);backdrop-filter:blur(12px) saturate(140%) brightness(1.1);color:#6b3a4c;font:400 12px/1 "Noto Sans SC",sans-serif;letter-spacing:.16em;text-shadow:none;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3),0 6px 18px rgba(60,20,40,.14);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s,box-shadow .3s}
+.ctl{isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 15px 0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px) saturate(140%) brightness(1.1);backdrop-filter:blur(12px) saturate(140%) brightness(1.1);color:#6b3a4c;font:400 12px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.16em;text-shadow:none;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3),0 6px 18px rgba(60,20,40,.14);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s,box-shadow .3s}
 .ctl i{font:italic 500 17px/1 "Cormorant Garamond",serif;letter-spacing:.02em;color:#b8334f}
 .ctl::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(70px 22px at var(--gx,30%) 0%,rgba(255,255,255,.7),rgba(255,255,255,0) 75%)}
 .ctl::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(to top,rgba(255,255,255,.22),rgba(255,255,255,0) 40%)}
@@ -429,7 +430,7 @@ body.opened .intro,body.done .intro{opacity:0;transform:translateY(-16px)}
 .trk.lead b i{padding:0;border-radius:0;background:none;color:var(--cap);font-size:15px}
 .trk .tt{margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--coral);color:#fff;font:italic 600 12px/1.2 "Cormorant Garamond",serif;vertical-align:2px}
 .trk .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.trk .tags span{padding:2px 8px;border-radius:9px;background:#fdeef2;color:#b8334f;font:500 11px/1.4 "Noto Sans SC",sans-serif;letter-spacing:.02em}
+.trk .tags span{padding:2px 8px;border-radius:9px;background:#fdeef2;color:#b8334f;font:500 11px/1.4 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.02em}
 .trk.lead .tags span{background:#fff}
 /* ---- poster: about Lily ---- */
 .psv,.inv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:18px;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -449,9 +450,9 @@ body.opened .intro,body.done .intro{opacity:0;transform:translateY(-16px)}
 .pst .k{margin:0;font:600 11px "Cormorant Garamond",serif;letter-spacing:.32em;text-transform:uppercase;color:var(--cap)}
 .pst h2{display:flex;align-items:baseline;gap:12px;margin:8px 0 0 2px;font:400 54px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:var(--ink)}
 .pst h2 small{font:500 17px "Noto Serif SC",serif;letter-spacing:.24em;color:var(--cap)}
-.pst h2 .meta{display:inline-flex;align-items:center;gap:7px;margin-left:2px;padding-left:12px;border-left:1px solid rgba(196,164,112,.55);font:500 12.5px/1 "Noto Sans SC",sans-serif;font-style:normal;letter-spacing:.18em;color:#a86d82}
+.pst h2 .meta{display:inline-flex;align-items:center;gap:7px;margin-left:2px;padding-left:12px;border-left:1px solid rgba(196,164,112,.55);font:500 12.5px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-style:normal;letter-spacing:.18em;color:#a86d82}
 .pst h2 .meta i{font-style:normal;font-size:8px;letter-spacing:0;color:#d3a95f}
-.pst .tags span{padding:5px 11px 6px;border-radius:7px;background:#fbe1e8;font:600 11.5px/1 "Noto Sans SC",sans-serif;letter-spacing:.12em;color:var(--ink)}
+.pst .tags span{padding:5px 11px 6px;border-radius:7px;background:#fbe1e8;font:600 11.5px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.12em;color:var(--ink)}
 .pst .mt{margin:10px 0 0;padding:0 0 11px;border-bottom:1px solid rgba(196,164,112,.35);font:400 13.5px/1.7 "Noto Serif SC",serif;letter-spacing:.06em;color:var(--ink)}
 .pst .pf{display:grid;grid-template-columns:78px 1fr;row-gap:7px;margin:11px 0 0}
 .pst .pf dt{padding-top:2px;font:italic 600 13px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--cap)}
@@ -490,7 +491,7 @@ body.opened .intro,body.done .intro{opacity:0;transform:translateY(-16px)}
 .inpaper{position:absolute;inset:16px;display:flex;flex-direction:column;padding:36px 32px 22px;border-radius:14px;background:#fffaf5;box-shadow:inset 0 0 0 1px rgba(196,164,112,.6),inset 0 0 0 5px #fffaf5,inset 0 0 0 6px rgba(196,164,112,.32),0 2px 8px rgba(150,90,100,.12)}
 .inpaper .k{margin:0;font:italic 600 16px "Cormorant Garamond",serif;letter-spacing:.14em;color:var(--cap)}
 .inpaper h3{display:flex;align-items:center;gap:12px;margin:8px 0 10px;font:500 42px/1.15 "Noto Serif SC",serif;color:var(--ink)}
-.inpaper h3 span{padding:6px 12px 7px;border-radius:8px;background:var(--tint);font:500 13px/1 "Noto Sans SC",sans-serif;letter-spacing:.08em;color:var(--ink)}
+.inpaper h3 span{padding:6px 12px 7px;border-radius:8px;background:var(--tint);font:500 13px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.08em;color:var(--ink)}
 .inpaper .dept{margin:0;font-size:15px;letter-spacing:.08em;color:var(--ink)}
 .inpaper .time{margin:4px 0 0;font:italic 600 19px "Cormorant Garamond",serif;letter-spacing:.06em;color:#a8667c}
 .inpaper .orn{display:flex;align-items:center;gap:10px;margin:22px 0 18px;color:#d3a95f;font-size:11px}
@@ -498,9 +499,9 @@ body.opened .intro,body.done .intro{opacity:0;transform:translateY(-16px)}
 .inpaper .orn::after{background:linear-gradient(90deg,rgba(196,164,112,.7),rgba(196,164,112,0))}
 .inpaper .ov{margin:0;font-size:15px;line-height:1.95;color:#5e3b49;text-align:justify}
 .inpaper .inh{margin:26px 0 12px;font:italic 600 17px "Cormorant Garamond",serif;letter-spacing:.12em;color:var(--cap)}
-.inpaper .inh b{margin-left:8px;font:500 12px "Noto Sans SC",sans-serif;letter-spacing:.1em;color:#a8667c}
+.inpaper .inh b{margin-left:8px;font:500 12px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.1em;color:#a8667c}
 .pts{display:flex;flex-wrap:wrap;gap:8px}
-.pts span,.pts a{display:inline-flex;align-items:center;padding:8px 13px 9px;border-radius:8px;background:var(--tint);font:500 14px/1 "Noto Sans SC",sans-serif;letter-spacing:.04em;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.pts span,.pts a{display:inline-flex;align-items:center;padding:8px 13px 9px;border-radius:8px;background:var(--tint);font:500 14px/1 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.04em;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
 .pts span::before,.pts a::before{content:"#";margin-right:4px;font-weight:600;color:var(--cap)}
 .pts a:hover{filter:brightness(.96)}
 .inpaper .foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:14px}
@@ -558,7 +559,7 @@ body.modal .mus.playing .eq b{animation-play-state:running}
 .mcover{display:block;width:80%;margin:26px auto 0;padding:0;border:0;background:none;cursor:zoom-in;transform:rotate(-3deg);animation:bobf 6s ease-in-out infinite}
 .mcover img{display:block;width:100%;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 24px 40px rgba(120,60,80,.3)}
 .mhint{margin:26px 0 0;font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap)}
-.mhint b{display:block;margin-top:2px;font:500 12px "Noto Sans SC",sans-serif;letter-spacing:.2em;color:var(--ink)}
+.mhint b{display:block;margin-top:2px;font:500 12px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.2em;color:var(--ink)}
 .mhint::after{content:"↓";display:block;margin-top:6px;font-size:18px;animation:mdown 1.6s ease-in-out infinite}
 @keyframes mdown{50%{transform:translateY(6px);opacity:.5}}
 .msec{margin:64px 0 0;text-align:center;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
@@ -566,7 +567,7 @@ body.modal .mus.playing .eq b{animation-play-state:running}
 .mobj{display:block;position:relative;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;transform:rotate(var(--r,0deg));-webkit-tap-highlight-color:transparent}
 .mobj img{display:block;width:100%;filter:drop-shadow(0 16px 16px rgba(120,60,80,.25))}
 .mobj:active{transform:rotate(var(--r,0deg)) scale(.97)}
-.mlbl{display:inline-flex;align-items:baseline;gap:7px;margin:16px 0 0;padding:5px 14px 6px;border-radius:14px;background:rgba(255,250,245,.94);box-shadow:0 4px 10px rgba(120,60,80,.16);font:500 13px "Noto Sans SC",sans-serif;color:var(--ink)}
+.mlbl{display:inline-flex;align-items:baseline;gap:7px;margin:16px 0 0;padding:5px 14px 6px;border-radius:14px;background:rgba(255,250,245,.94);box-shadow:0 4px 10px rgba(120,60,80,.16);font:500 13px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink)}
 .mlbl i{font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap)}
 .mdesc{margin:9px 0 0;font-size:13px;line-height:1.6;color:#6d4a57;text-shadow:0 1px 8px #fff}
 .mcards{display:flex;justify-content:center;gap:3%;padding:0 2%}
