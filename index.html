@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if (matchMedia("(max-width: 760px), (max-height: 520px)").matches) document.documentElement.classList.add("m");</script>
+<title>Wonderland · Lily</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Lily · Wonderland：一张可以亲手拆开的 K-pop 专辑式个人网站。三段大厂实习（美团 / 小红书 / 得物）、AI 产品与 AI 自媒体。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌹</text></svg>">
+<!-- fonts load without blocking the page, so it still opens fast where Google Fonts is slow or unreachable -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400;500&display=swap"></noscript>
+<style>
+/* VOICE: sweet, grand, a little whimsical: an unboxing you take part in
+   IDEA: unboxing a K-pop album whose concept is Alice's wonderland garden
+   PICTURE: a sealed album in front of its concept garden; peel, untie, lift, pull the photocards
+   COLOUR and TYPE: sky blue, hedge green, rose pink, blush satin ribbon, coral accent; Monsieur La Doulaise, Cormorant, Noto
+   LAYOUT: one 1440x900 stage scaled to fit; step bar at the bottom */
+:root{--ink:#7d2c48;--cap:#b8334f;--coral:#e0566f;--mint:#a8dcc5;--pink:#f7cfd9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;background:#cfe8f5}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.bgfar{position:fixed;inset:-60px;background:#cfe8f5 url(assets/bg.webp) center 70%/cover no-repeat;filter:blur(26px) brightness(1.04)}
+.bgimg{position:absolute;left:-180px;top:-232px;width:1800px;height:1200px;max-width:none;filter:blur(5px) brightness(1.03);transition:filter 1.6s ease;pointer-events:none}
+body.done .bgimg{filter:blur(0) brightness(1)}
+.veil{position:absolute;left:-180px;top:-232px;width:1800px;height:1200px;background:radial-gradient(ellipse at 50% 56%,rgba(255,250,245,0) 30%,rgba(255,244,247,.28) 75%);pointer-events:none}
+.stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1))}
+.title{position:absolute;left:64px;top:34px;opacity:0;transition:opacity 1.2s .3s;text-shadow:0 2px 14px rgba(255,255,255,.9)}
+body.done .title{opacity:1}
+.kick{margin:0;font:italic 600 21px/1.2 "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.05em}
+.title h1{margin:-8px 0 -6px;font:400 116px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:var(--coral)}
+.line{margin:0;font:500 16px/1.6 "Noto Serif SC",serif;letter-spacing:.14em}
+.glow{position:absolute;left:720px;top:440px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,rgba(255,255,240,.95) 0,rgba(255,236,242,.6) 18%,rgba(255,255,255,0) 52%)}
+.rays{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 4deg,transparent 4deg 16deg);mask:radial-gradient(circle,#000 0,transparent 60%);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);animation:turn 24s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.box{position:absolute;z-index:2;left:720px;top:440px;width:380px;height:380px;margin:-190px 0 0 -190px;perspective:1300px;cursor:pointer}
+.box.idle{animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(.6deg)}}
+.tray{position:absolute;inset:0;background:url(assets/tray.webp) center/100% 100% no-repeat;filter:drop-shadow(0 26px 22px rgba(90,60,50,.35))}
+.lid{position:absolute;inset:0;border-radius:4px;transform-origin:50% 0;box-shadow:0 26px 34px rgba(90,60,50,.35)}
+.lid img{display:block;width:100%;height:100%;border-radius:4px}
+.rib{position:absolute;background:linear-gradient(90deg,#e8b2bc,#fbe4e8 45%,#e6adb8);box-shadow:0 2px 4px rgba(150,70,90,.22)}
+.rib.v{left:74%;top:-4px;bottom:-4px;width:30px;margin-left:-15px}
+.rib.h{left:-4px;right:-4px;top:80%;height:30px;margin-top:-15px;background:linear-gradient(180deg,#e8b2bc,#fbe4e8 45%,#e6adb8)}
+.bow{position:absolute;left:74%;top:80%;width:150px;height:150px;margin:-45px 0 0 -75px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 6px 6px rgba(150,70,90,.28))}
+.bow img{position:absolute;inset:0;width:100%;height:100%}
+.bow .bl{clip-path:inset(0 50% 0 0)}.bow .br{clip-path:inset(0 0 0 50%)}
+.wst{position:absolute;right:10px;top:100px;width:96px;height:96px;border-radius:50%;background:url(assets/sticker.webp) center/100% 100% no-repeat;box-shadow:0 3px 8px rgba(120,60,80,.22);transform:rotate(8deg)}
+.wrap{position:absolute;inset:-7px;border-radius:12px;transform-origin:0 100%;border:1px solid rgba(255,255,255,.85);
+ background:linear-gradient(118deg,rgba(255,255,255,.42),rgba(255,255,255,.04) 28%,rgba(255,255,255,.5) 40%,rgba(255,255,255,.06) 52%,rgba(255,255,255,0) 70%,rgba(255,255,255,.36));box-shadow:inset 0 0 26px rgba(255,255,255,.5)}
+.tab{position:absolute;right:-10px;top:26px;min-height:38px;padding:0 16px;border:1px solid rgba(255,255,255,.9);border-radius:20px;background:linear-gradient(180deg,#fdebf0,#f3c3d0);color:#9c3c5a;font:italic 600 17px "Cormorant Garamond",serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 14px rgba(160,70,100,.22),inset 0 1px 0 rgba(255,255,255,.95)}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.piece{position:absolute;z-index:3;left:var(--x);top:var(--y);opacity:0;pointer-events:none}
+.piece>*{display:block;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 16px 16px rgba(120,60,80,.25));transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+body.done .piece.in{cursor:pointer}
+body.done .piece.in>*{pointer-events:auto}
+body.done .piece.in:hover>*{transform:translate(-50%,-50%) translateY(-10px) rotate(calc(var(--r) + 1.5deg)) scale(1.03)}
+.chip{position:absolute;z-index:6;left:720px;top:664px;transform:translate(-50%,0) scale(.8);opacity:0;padding:10px 26px;border-radius:26px;background:rgba(255,252,248,.94);box-shadow:0 10px 24px rgba(120,60,80,.18);text-align:center;white-space:nowrap;transition:.35s cubic-bezier(.2,1.4,.4,1)}
+.chip.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.chip i{display:block;font:italic 600 26px/1.1 "Cormorant Garamond",serif;color:var(--cap)}
+.chip b{font-weight:400;font-size:13px;letter-spacing:.12em}
+.cue{position:absolute;z-index:6;left:0;right:0;top:672px;margin:0;text-align:center;font:italic 600 24px "Cormorant Garamond",serif;color:var(--cap);text-shadow:0 1px 10px #fff;transition:opacity .3s}
+.cue b{display:block;font:500 14px "Noto Sans SC";letter-spacing:.24em;color:var(--ink)}
+.steps{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:8px;padding:6px;border-radius:26px;background:rgba(255,252,248,.75);transition:opacity .6s}
+.steps span{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:18px;font-size:13px;color:#9a6a7c}
+.steps span.on{background:var(--coral);color:#fff}
+.steps span.ok{color:var(--cap)}.steps span.ok::before{content:"✓"}
+body.done .steps{opacity:0;pointer-events:none}
+.ctl{position:fixed;right:max(3vw,16px);bottom:max(3vh,16px);z-index:5;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid #fff;background:rgba(255,252,248,.85);cursor:pointer}
+.ctl:hover{background:#fff}
+.ctl:focus-visible,.tab:focus-visible,.bow:focus-visible,.pc:focus-visible,.tear:focus-visible{outline:2px dashed var(--coral);outline-offset:4px}
+.fx{position:absolute;z-index:7;left:720px;top:440px;pointer-events:none}
+.fx span{position:absolute;left:0;top:0;width:14px;height:10px;border-radius:70% 0 70% 0}
+.fx i{position:absolute;left:0;top:0;color:#fff;font-style:normal;font-size:18px;text-shadow:0 0 8px #fff}
+.sleeve{position:absolute;z-index:4;left:720px;top:440px;width:210px;height:346px;margin:-173px 0 0 -105px;opacity:0;pointer-events:none}
+.sleeve .body{position:absolute;left:0;right:0;top:26px;bottom:0;background:url(assets/sleeve.webp) 0 -26px/100% auto no-repeat;filter:drop-shadow(0 18px 22px rgba(120,60,80,.2))}
+.tear{position:absolute;left:0;right:0;top:0;height:27px;padding:0;border:0;border-radius:0;background:url(assets/sleeve.webp) 0 0/100% auto no-repeat;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(120,60,80,.12))}
+.tear::before{content:"";position:absolute;inset:-14px -6px -10px}
+.tear span{position:absolute;right:-8px;top:-34px;display:flex;align-items:center;gap:5px;padding:5px 12px 6px;border-radius:14px;background:rgba(255,252,250,.62);-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);border:1px solid rgba(255,255,255,.8);box-shadow:0 4px 12px rgba(120,60,80,.14),inset 0 1px 0 rgba(255,255,255,.9);font:400 12px/1 "Noto Sans SC",sans-serif;letter-spacing:.12em;color:var(--ink);white-space:nowrap}
+.tear span i{font:italic 500 14px/1 "Cormorant Garamond",serif;letter-spacing:.04em;color:var(--cap)}
+.tear span.pulse{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-3px)}}
+.pc{position:absolute;z-index:5;left:720px;top:440px;width:170px;height:270px;margin:-135px 0 0 -85px;padding:0;border:0;background:none;perspective:900px;opacity:0;cursor:pointer}
+.pc .in{position:relative;display:block;width:100%;height:100%;transition:transform .95s cubic-bezier(.25,.8,.3,1);transform-style:preserve-3d}
+.pc.on .in{transform:rotateY(180deg)}
+.bk,.fc{position:absolute;inset:0;border-radius:var(--cr,5px);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 22px -4px rgba(120,60,80,.3)}
+.bk{--cr:10px;background:url(assets/card-back.webp) center/100% 100% no-repeat}
+.bk::after{content:"Wonderland";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;font:400 24px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:#c0607e}
+.fc{transform:rotateY(180deg)}
+.fc img{position:absolute;inset:0;width:100%;height:100%}
+.win{position:absolute;left:var(--l);top:var(--t);right:var(--r);bottom:var(--b);border-radius:var(--rr,0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--wb);text-align:center;overflow:hidden}
+.win strong{font:500 22px/1.2 "Noto Serif SC",serif;color:var(--ink)}
+.win em{font:italic 600 14px "Cormorant Garamond",serif;color:var(--cap)}
+.win small{font-size:11px;color:#a0587a}
+.fc .win img{object-fit:cover;object-position:var(--op,50% 50%)}
+.fc .cap{position:absolute;left:var(--cx,50%);top:var(--cy,89%);width:27%;height:9.6%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;white-space:nowrap;font:500 10.5px/1 "Noto Serif SC",serif;color:var(--ink)}
+.fc .cap em{font:italic 600 8.5px/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--cap)}
+.holo{position:absolute;inset:0;border-radius:10px;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%);background-size:300% 100%}
+.pc.on .holo{animation:holo 1.4s .35s ease-out}
+@keyframes holo{0%{opacity:.9;background-position:100% 0}100%{opacity:0;background-position:0 0}}
+.toast{position:fixed;left:50%;bottom:90px;z-index:6;transform:translate(-50%,10px);opacity:0;padding:10px 20px;border-radius:20px;background:#fffaf5;border:1px solid #f2b3c3;font-size:14px;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+body.done .piece.in:focus-visible{outline:none}
+body.done .piece.in:focus-visible>*{outline:2px dashed var(--coral);outline-offset:6px}
+.bookv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
+.bookv.on{opacity:1;pointer-events:auto}
+.spread{position:relative;width:1100px;height:650px;display:grid;grid-template-columns:1fr 1fr;perspective:2400px;transform:scale(.94) translateY(14px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.bookv.on .spread{transform:none}
+.spread::before{content:"";position:absolute;inset:-14px -14px -16px;z-index:-1;border-radius:20px;background:linear-gradient(160deg,#f9d3dd,#f3bccb);box-shadow:0 40px 70px rgba(120,60,80,.3)}
+.page{position:relative;overflow:hidden;padding:52px 50px 44px;background:#fffaf5}
+.page.l{border-radius:12px 0 0 12px;background:linear-gradient(90deg,#fffaf5 82%,#f1e3db)}
+.page.r{border-radius:0 12px 12px 0;background:#fcf1ee url(assets/inner.webp) center/100% 100% no-repeat}
+.turn{position:absolute;top:0;bottom:0;width:50%;background:#fcf1ee url(assets/inner.webp) center/100% 100% no-repeat;box-shadow:0 0 30px rgba(120,60,80,.18);backface-visibility:visible;pointer-events:none}
+.ch{margin:0;font:italic 600 18px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.08em}
+.page h2{margin:2px 0 0;font:500 46px/1.15 "Noto Serif SC",serif;letter-spacing:.06em}
+.en{margin:0 0 18px;font:italic 500 24px "Cormorant Garamond",serif;color:#c0738b}
+.oval{width:230px;height:290px;margin:0 auto;border-radius:50%;border:6px solid #f0d49c;box-shadow:0 0 0 6px #fffaf5,0 0 0 8px #f2c4d0}
+.ph{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,#fde8ee 0 10px,#fbdde6 10px 20px);color:#b0607a;font-size:13px;letter-spacing:.08em}
+.note{margin:18px 0 0;text-align:center;font:500 15px "Noto Serif SC",serif;color:#a0587a}
+.rh{margin:0 0 18px;font:500 15px "Noto Sans SC";letter-spacing:.2em;color:var(--cap)}
+.acct{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding:16px 18px;border-radius:14px;background:#fff;box-shadow:0 6px 16px rgba(150,70,100,.1)}
+.acct .av{flex:none;width:62px;height:62px;border-radius:50%;font-size:11px}
+.acct b{display:block;font:500 17px "Noto Serif SC",serif}
+.acct small{display:block;font-size:13px;color:#a0587a}
+.acct .go{margin-left:auto;font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap)}
+.pola{position:absolute;padding:10px 10px 34px;background:#fff;box-shadow:0 10px 20px rgba(120,60,80,.18)}
+.pola .ph{width:100%;height:100%}
+.pola i{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:italic 600 15px "Cormorant Garamond",serif;color:var(--cap)}
+.tape{position:absolute;left:50%;top:-10px;width:70px;height:22px;margin-left:-35px;background:rgba(198,236,220,.85);transform:rotate(-4deg)}
+.film{position:absolute;left:-10px;right:-10px;display:flex;gap:12px;padding:22px 20px;background:#3b2a33;transform:rotate(-3deg)}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#fffaf5 0 10px,transparent 10px 22px);opacity:.8}
+.film::before{top:7px}.film::after{bottom:7px}
+.film .ph{flex:1;height:150px;font-size:12px}
+.film .frm{flex:1;height:150px;padding:0;border:0;background:#222;cursor:zoom-in;overflow:hidden}
+.film .frm img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.film .frm:hover img{transform:scale(1.06)}
+.film .frm:focus-visible{outline:2px dashed #fff;outline-offset:-4px}
+.fcap{position:absolute;left:0;right:0;margin:0;text-align:center;font:500 13px "Noto Sans SC";letter-spacing:.12em;color:#a0587a}
+.fcap i{font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.04em}
+.tix{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:4px;width:186px;min-height:96px;padding:12px 18px 12px 26px;border-radius:10px;background:linear-gradient(90deg,#fde3ea 0 14px,#fffaf5 14px);box-shadow:0 0 0 1px #f2c4d0,0 10px 18px rgba(120,60,80,.15);color:inherit;text-decoration:none;transform:rotate(3deg);transition:transform .25s}
+.tix:hover{transform:rotate(0) translateY(-3px)}
+.tix::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;border-left:2px dashed #f2b3c3}
+.tix i{font:italic 600 20px/1 "Cormorant Garamond",serif;color:var(--coral)}
+.tix b{font:500 14px "Noto Serif SC",serif}
+.tix small{font-size:12px;color:#a0587a}
+.tix:focus-visible{outline:2px dashed var(--coral);outline-offset:4px}
+.btabs{position:absolute;right:-58px;top:60px;display:flex;flex-direction:column;gap:12px}
+.btabs button{width:58px;min-height:112px;padding:12px 0 12px 8px;border:0;border-radius:0 14px 14px 0;writing-mode:vertical-rl;font:500 15px "Noto Serif SC",serif;letter-spacing:.16em;cursor:pointer;box-shadow:4px 4px 10px rgba(120,60,80,.15);transform:translateX(-10px);transition:transform .25s}
+.btabs button:nth-child(1){background:#f7cfd9}.btabs button:nth-child(2){background:#c6ecdc}.btabs button:nth-child(3){background:#f6dfae}
+.btabs button[aria-pressed=true],.btabs button:hover{transform:none}
+.btabs button:focus-visible,.bclose:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
+.bclose{position:absolute;right:0;top:-62px;min-height:44px;padding:0 20px;border:1px solid #fff;border-radius:22px;background:rgba(255,252,248,.9);cursor:pointer;font-size:14px}
+a.acct{color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+a.acct:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(150,70,100,.18)}
+a.acct:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
+.acct img.av{flex:none;width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fde6ec}
+.acct .tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:10px;font:500 12px "Noto Sans SC";vertical-align:2px}
+.tag.ai{background:#dff3ea;color:#2f6b55}.tag.look{background:#fde3ea;color:#b8334f}.tag.campus{background:#fdf0c8;color:#8a6417}
+.acct small .n{font:600 19px "Cormorant Garamond",serif;color:var(--ink);margin-right:2px}
+a.acct{border-left:5px solid var(--ac)}
+.idc{position:relative;width:230px;height:139px}
+.idc .base{display:block;width:100%;height:100%}
+.idc .av,.idf .av{position:absolute;left:8.4%;top:22.4%;width:31.1%;height:55.8%;object-fit:cover;border-radius:5px}
+.idc .tl{position:absolute;left:47.5%;font:500 8px/1 "Noto Sans SC";color:var(--ink);white-space:nowrap}
+.idv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:18px;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
+.idv.on{opacity:1;pointer-events:auto}
+.idwrap{position:relative;width:650px;height:400px;perspective:1800px;transform:scale(.94) translateY(14px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.idv.on .idwrap{transform:none}
+.idflip{position:relative;width:100%;height:100%;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.2,.5,1)}
+.idflip.back{transform:rotateY(180deg)}
+.idflip:focus-visible{outline:2px dashed var(--coral);outline-offset:8px;border-radius:24px}
+.idf,.idb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 50px -8px rgba(120,60,80,.3)}
+.idf{border-radius:41px}
+.idf .base{display:block;width:100%;height:100%}
+.idf .av{border-radius:12px}
+.idf .tl{position:absolute;left:47.5%;right:9%;color:var(--ink);white-space:nowrap}
+.idf .t1{top:44%;font:500 22px/1 "Noto Serif SC",serif}
+.idf .t2{top:55%;font:400 16px/1 "Noto Sans SC"}
+.idf .t3{top:63.6%;font:400 16px/1 "Noto Sans SC";color:var(--cap)}
+.idb{transform:rotateY(180deg);display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;padding:30px 36px;border-radius:26px;border:7px solid transparent;background:linear-gradient(#fffaf5,#fffaf5) padding-box,linear-gradient(120deg,#ffd0e6,#cfeeff,#fff1bf,#e6d2ff,#ffd0e6) border-box}
+.idb img{width:220px;height:238px;object-fit:cover;border-radius:14px;box-shadow:0 10px 20px rgba(120,60,80,.18)}
+.idb .k{margin:0;font:italic 600 18px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.06em}
+.idb h3{margin:6px 0 10px;font:500 24px/1.35 "Noto Serif SC",serif}
+.idb .st{display:flex;gap:18px;margin:0 0 6px;font-size:15px;color:#a0587a}
+.idb .st b{font:600 22px "Cormorant Garamond",serif;color:var(--ink);margin-right:3px}
+.idb .ser{margin:0 0 18px;font-size:13px;color:#a0587a;letter-spacing:.06em}
+.go-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:22px;background:var(--coral);color:#fff;text-decoration:none;font-size:14px;letter-spacing:.08em}
+.go-btn:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.idhint{margin:0;font:italic 600 18px "Cormorant Garamond",serif;color:var(--cap);text-shadow:0 1px 8px #fff}
+.idhint b{font:500 13px "Noto Sans SC";letter-spacing:.2em;color:var(--ink);margin-left:8px}
+.shots{display:flex;gap:18px;justify-content:center;margin:0 -20px}
+.shot{margin:0;width:150px;transform:rotate(var(--rot))}
+.shotb{display:block;width:150px;height:254px;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ac),0 14px 24px rgba(120,60,80,.2);transition:transform .25s}
+.shotb:hover{transform:translateY(-4px) scale(1.04)}
+.shotb:focus-visible{outline:2px dashed var(--coral);outline-offset:9px}
+.shotb img{display:block;width:100%;height:100%;object-fit:cover}
+.shot figcaption{margin-top:16px;text-align:center}
+.shot figcaption b{display:block;font:500 15px "Noto Serif SC",serif;white-space:nowrap}
+.shot figcaption .tag{margin-left:5px;padding:1px 7px;font-size:11px}
+.shot figcaption small{display:block;margin-top:6px;font-size:12px;line-height:1.55;color:#a0587a}
+.shot .n{font:600 18px "Cormorant Garamond",serif;color:var(--ink);margin-right:2px}
+.shotv{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(70,35,50,.32);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.shotbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+.shotbox img{width:auto;height:auto;max-width:860px;max-height:663px;border-radius:26px;box-shadow:0 0 0 7px #fff,0 0 0 11px var(--ac,#f2a7ba),0 30px 60px rgba(40,10,25,.35)}
+.cdv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
+.cdv.on{opacity:1;pointer-events:auto}
+.cdbox{position:relative;display:flex;align-items:center;gap:56px;transform:scale(.94) translateY(14px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.cdv.on .cdbox{transform:none}
+.disc{position:relative;flex:none;width:350px;height:350px;border-radius:50%;background:conic-gradient(from 20deg,#ffd6e8,#d4f0ff,#fff2c2,#e7d6ff,#d6ffe9,#ffd6e8,#d4f0ff,#fff2c2,#ffd6e8);box-shadow:0 0 0 2px #fff inset,0 30px 50px rgba(120,60,80,.3);animation:turn 9s linear infinite}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.18) 0 1px,transparent 1px 4px)}
+.disc .print{position:absolute;inset:17%;border-radius:50%;background:url(assets/cover.webp) center/cover;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+.disc .hole{position:absolute;left:50%;top:50%;width:15%;height:15%;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:#fbe9ef;box-shadow:0 0 0 6px rgba(255,255,255,.85),inset 0 2px 6px rgba(120,60,80,.3)}
+.tracks{width:540px;padding:30px 34px 26px;border-radius:20px;background:#fffaf5;box-shadow:0 0 0 1px #f4c9d5,0 30px 50px rgba(120,60,80,.22)}
+.tracks .k{margin:0;font:italic 600 18px "Cormorant Garamond",serif;color:var(--cap);letter-spacing:.06em}
+.tracks h3{margin:2px 0 14px;font:500 30px/1.2 "Noto Serif SC",serif}
+.tracks ol{margin:0;padding:0;list-style:none}
+.trk{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px;min-height:68px;padding:8px 12px;margin:0 -12px;border-radius:12px;border-top:1px dashed #f2cfd9;color:inherit;text-decoration:none;transition:background .2s}
+.tracks li:first-child .trk{border-top:0}
+.trk:hover,.trk:focus-visible{background:#fdeef2;outline:none}
+.trk .no{font:italic 600 24px "Cormorant Garamond",serif;color:#d68aa1}
+.trk b{display:block;font:500 17px/1.35 "Noto Serif SC",serif}
+.trk b i{margin-left:8px;font:italic 600 15px "Cormorant Garamond",serif;color:var(--cap)}
+.trk small{display:block;font-size:13px;line-height:1.5;color:#a0587a}
+.trk .go{font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap);white-space:nowrap}
+.trk.lead{background:linear-gradient(90deg,#fde3ea,rgba(253,227,234,0))}
+.trk.lead b i{padding:1px 8px;border-radius:10px;background:var(--coral);color:#fff;font-size:13px}
+.tracks .trk{min-height:62px}
+img.oval{display:block;object-fit:cover;object-position:50% 22%}
+.polas{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 18px;margin:0 -20px}
+.pola2{position:relative;width:146px;padding:8px 8px 30px;border:0;background:#fff;cursor:zoom-in;box-shadow:0 10px 18px rgba(120,60,80,.18);transform:rotate(var(--rot));transition:transform .25s,box-shadow .25s}
+.pola2:hover{transform:rotate(0) scale(1.06);z-index:2;box-shadow:0 16px 28px rgba(120,60,80,.25)}
+.pola2:focus-visible{outline:2px dashed var(--coral);outline-offset:5px}
+.pola2 img{display:block;width:130px;height:176px;object-fit:cover}
+.pola2 i{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:italic 600 14px "Cormorant Garamond",serif;color:var(--cap)}
+.pola2 .tape{width:54px;height:18px;margin-left:-27px;top:-9px}
+.cid{position:relative;display:block;width:66em;height:40em;border-radius:2.4em;overflow:hidden;color:#5b2a3c;font-size:10px;background:linear-gradient(125deg,#ffe3ef 0%,#e2f3ff 32%,#fff6d8 58%,#efe2ff 82%,#ffe3ef 100%);box-shadow:inset 0 0 0 .55em rgba(255,255,255,.9),inset 0 0 0 .75em rgba(224,86,111,.22)}
+.cid.mini{font-size:3.5px}
+.cid::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,0) 0 1.2em,rgba(255,255,255,.25) 1.2em 1.45em);pointer-events:none}
+.cid::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);pointer-events:none}
+.cid .ctop{position:absolute;left:3em;right:3em;top:2.3em;display:flex;align-items:center;justify-content:space-between;font:600 1.25em/1 "Cormorant Garamond",serif;letter-spacing:.28em;color:#b8334f;white-space:nowrap}
+.cid .cchip{padding:.4em .9em;border-radius:1em;background:#e0566f;color:#fff;letter-spacing:.1em;font:600 .9em/1 "Noto Sans SC",sans-serif}
+.cid .cph{position:absolute;left:3em;top:5.6em;width:20em;height:26.7em;object-fit:cover;border-radius:1.4em;box-shadow:0 0 0 .45em #fff,0 1em 2em rgba(120,60,80,.18)}
+.cid .cnm{position:absolute;left:5.4em;top:1.08em;font:600 5em/1 "Cormorant Garamond",serif;color:#5b2a3c;white-space:nowrap}
+.cid .cnm em{font:400 .62em/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:#e0566f;margin-left:.3em}
+.cid .cdl{position:absolute;left:27em;right:3em;top:12.8em;display:grid;grid-template-columns:8.5em 1fr;row-gap:1.1em;align-items:baseline}
+.cid .k{font:600 1.15em/1 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:#d0607e}
+.cid .v{padding-bottom:.3em;border-bottom:1px solid rgba(224,86,111,.25);font:500 1.85em/1.1 "Noto Serif SC",serif;color:#5b2a3c;white-space:nowrap}
+.cid.mini .v{border-bottom-width:.5px}
+.cid .cbar{position:absolute;right:3em;bottom:2.4em;display:flex;align-items:center;gap:1em}
+.cid .cbar i{display:block;width:13em;height:2.6em;opacity:.7;background:repeating-linear-gradient(90deg,#5b2a3c 0 .25em,transparent .25em .55em,#5b2a3c .55em .7em,transparent .7em 1em,#5b2a3c 1em 1.5em,transparent 1.5em 1.75em)}
+.cid .cbar b{font:600 1.2em/1 "Cormorant Garamond",serif;letter-spacing:.15em;color:#b8334f}
+.pcm{position:relative;width:230px;height:153px}
+.pcm img{display:block;width:100%;height:100%}
+.pct{position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);text-align:center;white-space:nowrap;font:italic 700 34px/1 "Cormorant Garamond",serif;color:#fff;-webkit-text-stroke:1px #e0566f;text-shadow:0 2px 0 #e0566f,0 4px 14px rgba(120,40,60,.45)}
+.pcv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:18px;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
+.pcv.on{opacity:1;pointer-events:auto}
+.pcwrap{position:relative;width:720px;height:480px;perspective:1800px;transform:scale(.94) translateY(14px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.pcv.on .pcwrap{transform:none}
+.pcflip{position:relative;width:100%;height:100%;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.2,.5,1)}
+.pcflip.back{transform:rotateY(180deg)}
+.pcflip:focus-visible{outline:2px dashed var(--coral);outline-offset:8px}
+.pcf,.pcb{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 50px -8px rgba(120,60,80,.3)}
+.pcb{transform:rotateY(180deg)}
+.pcf img,.pcb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.pcf .pct{font-size:110px;-webkit-text-stroke:2px #e0566f;text-shadow:0 4px 0 #e0566f,0 10px 30px rgba(120,40,60,.45)}
+.pcf .pcs{position:absolute;left:0;right:0;bottom:9%;text-align:center;font:600 16px "Cormorant Garamond",serif;letter-spacing:.4em;color:#fff;text-shadow:0 1px 6px rgba(80,30,40,.6)}
+.pdear{position:absolute;left:8%;top:22%;font:400 46px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:#e0566f}
+.pnote{position:absolute;left:8%;top:42%;font:500 18px/1.9 "Noto Serif SC",serif;letter-spacing:.08em;color:#6b3a4c}
+.psign{position:absolute;left:8%;top:68%;font:italic 600 22px "Cormorant Garamond",serif;color:var(--cap)}
+.pline{position:absolute;left:56%;right:8%;display:flex;align-items:baseline;gap:12px;font:italic 600 21px/1 "Cormorant Garamond","Noto Serif SC",serif;letter-spacing:.02em;color:#5b2a3c;text-decoration:none;white-space:nowrap}
+a.pline:hover{color:var(--coral)}
+a.pline:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
+.pline i{flex:none;width:58px;font:600 11px/1 "Cormorant Garamond",serif;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:#d0607e}
+.page.l{padding:0;background:#2a1a20}
+.lp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page.l::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(40,15,25,0) 48%,rgba(40,15,25,.62)),linear-gradient(90deg,rgba(0,0,0,0) 90%,rgba(60,30,40,.22))}
+.lcap{position:absolute;left:42px;right:42px;bottom:46px;z-index:1;color:#fff}
+.lcap .ch{color:#ffe0ea;letter-spacing:.1em}
+.lcap h2{margin:4px 0 2px;color:#fff;font:500 50px/1.1 "Noto Serif SC",serif;letter-spacing:.06em;text-shadow:0 2px 14px rgba(60,20,30,.45)}
+.lcap .en{margin:0;color:#ffd6e2;font-size:24px}
+.lcap .note{display:inline-block;margin:14px 0 0;padding:6px 14px;border-radius:16px;background:rgba(255,250,245,.9);text-align:left;font:500 14px "Noto Serif SC",serif;color:var(--ink)}
+.pno{position:absolute;bottom:16px;z-index:1;font:italic 600 14px "Cormorant Garamond",serif;letter-spacing:.1em}
+.pno.l{left:24px;color:rgba(255,255,255,.85)}.pno.r{right:28px;color:#c98fa3}
+.phd{position:absolute;left:0;right:0;top:20px;text-align:center;font:600 12px "Cormorant Garamond",serif;letter-spacing:.38em;color:#d39aac;text-transform:uppercase}
+.rin{position:absolute;inset:52px 46px 46px;display:flex;flex-direction:column;justify-content:center}
+.rin .rh{margin:0 0 22px;text-align:center}
+.rin .rh::before,.rin .rh::after{content:"";display:inline-block;width:34px;height:1px;margin:0 12px;vertical-align:middle;background:#e9b3c3}
+.rin .film{position:relative;left:auto;right:auto;margin:0 -60px;transform:rotate(-2deg)}
+.rin .fcap{position:static;margin:16px 0 0}
+.row3{display:flex;justify-content:center;align-items:center;gap:36px;margin-top:24px}
+.row3 .tix{position:relative}
+.rin .rh.vh{margin:26px 0 14px}
+.vids{display:flex;flex-direction:column;gap:12px}
+a.vid{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:16px;padding:8px 18px 8px 8px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #f2cfd9,0 6px 14px rgba(120,60,80,.1);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+a.vid:hover{transform:translateX(4px);box-shadow:0 0 0 1px #eeb2c4,0 10px 20px rgba(120,60,80,.16)}
+a.vid:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
+.vid .th{position:relative;display:block;width:92px;height:62px;border-radius:8px;overflow:hidden}
+.vid .th img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.vid .th::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;background:rgba(60,20,35,.25)}
+.vid b{display:block;font:500 15px/1.35 "Noto Serif SC",serif}
+.vid small{display:block;margin-top:2px;font-size:12px;color:#a0587a}
+.vid .pv{text-align:right;font:600 20px/1 "Cormorant Garamond",serif;color:var(--ink);white-space:nowrap}
+.vid .pv small{margin-top:4px;font:400 11px "Noto Sans SC";color:#a0587a}
+.cid .cphl{position:absolute;left:3em;top:5.6em;width:22em;height:24.6em;display:block;overflow:hidden;border-radius:1.4em;box-shadow:0 0 0 .45em #fff,0 1em 2em rgba(120,60,80,.18)}
+.cid .cphl .cph{position:static;display:block;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;transition:transform .3s}
+.cid a.cphl:hover .cph{transform:scale(1.05)}
+.cid a.cphl:focus-visible{outline:2px dashed var(--coral);outline-offset:6px}
+.cid .cbadge{position:absolute;left:.8em;bottom:.8em;padding:.45em .9em;border-radius:1em;background:rgba(255,250,245,.93);font:600 1.15em/1 "Noto Sans SC",sans-serif;color:#b8334f;white-space:nowrap}
+.idb.sb{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 36px}
+.sbh{display:flex;align-items:flex-end;justify-content:space-between}
+.sbh h3{margin:2px 0 0;font:500 26px/1.2 "Noto Serif SC",serif}
+.sbh .ser{margin:0;text-align:right;line-height:1.5}
+.sbs{display:flex;gap:22px;justify-content:center}
+.sbt{width:158px;height:243px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px #f2b8c8,0 10px 18px rgba(120,60,80,.18);transform:rotate(var(--rot));transition:transform .25s}
+.sbt:hover{transform:rotate(0) scale(1.04)}
+.sbt:focus-visible{outline:2px dashed var(--coral);outline-offset:7px}
+.sbt img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.title .tap{margin:12px 0 0;display:inline-block;padding:5px 14px;border-radius:14px;background:rgba(255,250,245,.85);font:500 13px "Noto Sans SC",sans-serif;letter-spacing:.12em;color:var(--cap);text-shadow:none;animation:tapb 2.4s ease-in-out infinite}
+@keyframes tapb{50%{opacity:.55}}
+.lbls{position:absolute;inset:0;z-index:7;pointer-events:none}
+.lbl{position:absolute;transform:translate(-50%,6px);display:flex;align-items:baseline;gap:6px;padding:4px 12px 5px;border-radius:14px;background:rgba(255,250,245,.92);box-shadow:0 4px 10px rgba(120,60,80,.16);font:500 12px/1.2 "Noto Sans SC",sans-serif;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .5s,transform .5s,background .25s,color .25s}
+.lbl i{font:italic 600 14px/1 "Cormorant Garamond",serif;color:var(--cap)}
+body.done .lbl{opacity:1;transform:translate(-50%,0)}
+body.done .lbl:nth-child(2){transition-delay:.08s}body.done .lbl:nth-child(3){transition-delay:.16s}body.done .lbl:nth-child(4){transition-delay:.24s}body.done .lbl:nth-child(5){transition-delay:.32s}body.done .lbl:nth-child(6){transition-delay:.4s}body.done .lbl:nth-child(7){transition-delay:.48s}
+.lbl.hl{background:var(--coral);color:#fff;transform:translate(-50%,-3px)!important;transition-delay:0s!important}
+.lbl.hl i{color:#fff}
+@keyframes bobf{0%,100%{translate:0 0}50%{translate:0 -7px}}
+body.done .piece.in{animation:bobf var(--fd,6s) ease-in-out var(--fdl,0s) infinite}
+body.done .pc{animation:bobf 5.6s ease-in-out infinite}
+body.done .pc[data-i="1"]{animation-delay:-1.9s}body.done .pc[data-i="2"]{animation-delay:-3.7s}
+body.done #lid{animation:bobf 7s ease-in-out -2.5s infinite;cursor:zoom-in}
+body.done .box{cursor:default}
+.bgimg,.veil{transition:filter 1.6s ease,translate .8s cubic-bezier(.2,.8,.3,1)}
+.title{transition:opacity 1.2s .3s,translate .8s cubic-bezier(.2,.8,.3,1)}
+/* while a view is open, freeze the scene behind it so the frosted backdrop is not re-blurred every frame */
+body.modal .amb{visibility:hidden}
+body.modal .piece.in,body.modal .pc,body.modal #lid,body.modal .title .tap{animation-play-state:paused}
+.inwrap,.inflip{will-change:transform}
+.amb{position:absolute;inset:0;z-index:8;overflow:hidden;pointer-events:none}
+.amb .ap{position:absolute;top:0;border-radius:70% 0 70% 0;opacity:0}
+.amb .tw{position:absolute;font-style:normal;font-size:18px;color:#fff;text-shadow:0 0 8px #fff,0 0 16px #ffc8d8;opacity:0}
+@media(prefers-reduced-motion:reduce){body.done .piece.in,body.done .pc,body.done #lid,.title .tap{animation:none}.bgimg,.veil,.title{translate:none}}
+.cidg{position:relative;display:block;width:650px;height:400px}
+.cidg.mini{width:230px;height:142px}
+.cidg .base{display:block;width:100%;height:100%}
+.cidg .cphl2{position:absolute;display:block;overflow:hidden;border-radius:9%/6.5%}
+.cidg .cphl2 img{display:block;width:100%;height:100%;object-fit:cover;object-position:28% 50%;transition:transform .3s}
+.cidg a.cphl2:hover img{transform:scale(1.05)}
+.cidg a.cphl2:focus-visible{outline:2px dashed var(--coral);outline-offset:5px}
+.cpeek{position:absolute;left:0;right:0;bottom:0;padding:22px 0 9px;text-align:center;background:linear-gradient(rgba(60,20,35,0),rgba(60,20,35,.45));font:400 12px/1 "Noto Sans SC",sans-serif;letter-spacing:.14em;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.cidg a.cphl2:hover .cpeek,.cidg a.cphl2:focus-visible .cpeek{opacity:1;transform:none}
+.phot{position:absolute;border-radius:10px;transition:background .2s,box-shadow .2s}
+.phot:hover{background:rgba(224,86,111,.07);box-shadow:inset 0 -2px 0 rgba(224,86,111,.55)}
+.phot:focus-visible{outline:2px dashed var(--coral);outline-offset:2px}
+.steps{display:none!important}
+.intro{position:absolute;left:0;right:0;top:34px;z-index:6;text-align:center;pointer-events:none;transition:opacity .9s,transform .9s;text-shadow:0 2px 14px rgba(255,255,255,.9)}
+body.opened .intro,body.done .intro{opacity:0;transform:translateY(-16px)}
+.intro .ik{margin:0;font:600 17px/1 "Cormorant Garamond",serif;letter-spacing:.42em;text-transform:uppercase;color:#b8334f}
+.intro .it{margin:2px 0 0;font:400 92px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:var(--coral)}
+.intro .is{margin:2px 0 0;font:500 15px/1.4 "Noto Serif SC",serif;letter-spacing:.24em;color:var(--ink)}
+.ctl{isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 15px 0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px) saturate(140%) brightness(1.1);backdrop-filter:blur(12px) saturate(140%) brightness(1.1);color:#6b3a4c;font:400 12px/1 "Noto Sans SC",sans-serif;letter-spacing:.16em;text-shadow:none;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3),0 6px 18px rgba(60,20,40,.14);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s,box-shadow .3s}
+.ctl i{font:italic 500 17px/1 "Cormorant Garamond",serif;letter-spacing:.02em;color:#b8334f}
+.ctl::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(70px 22px at var(--gx,30%) 0%,rgba(255,255,255,.7),rgba(255,255,255,0) 75%)}
+.ctl::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(to top,rgba(255,255,255,.22),rgba(255,255,255,0) 40%)}
+.ctl:hover{background:rgba(255,255,255,.32);transform:scale(1.04);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.85),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4),0 8px 22px rgba(60,20,40,.18)}
+.ctl:hover::before{opacity:1}
+.ctl:active{transform:scale(.96)}
+.ctl:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
+.tracks{width:600px}
+.trk{grid-template-columns:40px 1fr auto;align-items:start;padding:10px 12px}
+/* 7 tracks: keep the whole list inside the 900px stage */
+.tracks{padding:22px 32px 16px}
+.tracks h3{margin:0 0 6px;font-size:26px}
+.trk{min-height:0;padding:7px 12px}
+.trk .no{padding-top:2px}
+.trk .go{padding-top:4px}
+.trk small{margin-top:3px;line-height:1.55}
+.trk.lead b i{padding:0;border-radius:0;background:none;color:var(--cap);font-size:15px}
+.trk .tt{margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--coral);color:#fff;font:italic 600 12px/1.2 "Cormorant Garamond",serif;vertical-align:2px}
+.trk .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.trk .tags span{padding:2px 8px;border-radius:9px;background:#fdeef2;color:#b8334f;font:500 11px/1.4 "Noto Sans SC",sans-serif;letter-spacing:.02em}
+.trk.lead .tags span{background:#fff}
+/* ---- poster: about Lily ---- */
+.psv,.inv{position:absolute;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:18px;background:rgba(255,238,243,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
+.psv.on,.inv.on{opacity:1;pointer-events:auto}
+.pswrap{position:relative;width:960px;height:632px;perspective:2400px;transform:scale(.94) translateY(14px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.psv.on .pswrap{transform:none}
+.psp{position:absolute;inset:0;filter:drop-shadow(0 30px 40px rgba(120,60,80,.28))}
+.psh{position:absolute;top:0;bottom:0;width:50%}
+.psh.l{left:0;background:url(assets/poster-l.webp) 0 0/960px 632px no-repeat;border-radius:4px 0 0 4px}
+.psh.r{left:50%;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(-176deg);transition:transform .7s cubic-bezier(.35,.9,.3,1) .05s}
+.psv.on .psh.r{transform:none}
+.psf,.psbk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.psf{background:url(assets/poster-l.webp) -480px 0/960px 632px no-repeat;border-radius:0 4px 4px 0}
+.psbk{transform:rotateY(180deg);background:linear-gradient(90deg,#eadcd6,#fbf4f0 60%);border-radius:4px 0 0 4px}
+.pst{position:absolute;left:30px;top:26px;bottom:54px;width:440px;display:flex;flex-direction:column;justify-content:center;padding:20px 28px 18px 30px;border-radius:16px;background:rgba(255,251,250,.86);box-shadow:inset 0 0 0 1px rgba(196,164,112,.5),inset 0 0 0 5px rgba(255,251,250,.6),inset 0 0 0 6px rgba(196,164,112,.25),0 18px 40px rgba(120,60,80,.16);opacity:0;transform:translateY(10px);transition:opacity .35s .5s,transform .35s .5s}
+.psv.on .pst{opacity:1;transform:none}
+.pst .k{margin:0;font:600 11px "Cormorant Garamond",serif;letter-spacing:.32em;text-transform:uppercase;color:var(--cap)}
+.pst h2{display:flex;align-items:baseline;gap:12px;margin:8px 0 0 2px;font:400 54px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:var(--ink)}
+.pst h2 small{font:500 17px "Noto Serif SC",serif;letter-spacing:.24em;color:var(--cap)}
+.pst h2 .meta{display:inline-flex;align-items:center;gap:7px;margin-left:2px;padding-left:12px;border-left:1px solid rgba(196,164,112,.55);font:500 12.5px/1 "Noto Sans SC",sans-serif;font-style:normal;letter-spacing:.18em;color:#a86d82}
+.pst h2 .meta i{font-style:normal;font-size:8px;letter-spacing:0;color:#d3a95f}
+.pst .tags span{padding:5px 11px 6px;border-radius:7px;background:#fbe1e8;font:600 11.5px/1 "Noto Sans SC",sans-serif;letter-spacing:.12em;color:var(--ink)}
+.pst .mt{margin:10px 0 0;padding:0 0 11px;border-bottom:1px solid rgba(196,164,112,.35);font:400 13.5px/1.7 "Noto Serif SC",serif;letter-spacing:.06em;color:var(--ink)}
+.pst .pf{display:grid;grid-template-columns:78px 1fr;row-gap:7px;margin:11px 0 0}
+.pst .pf dt{padding-top:2px;font:italic 600 13px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--cap)}
+.pst .pf dd{margin:0;line-height:1.45}
+.pst .pf b{display:block;font-weight:500;font-size:13.5px;color:var(--ink)}
+.pst .pf span{display:block;font-size:12px;color:#8a6271}
+.pst .wh{margin:11px 0 6px;padding-top:10px;border-top:1px solid rgba(196,164,112,.35);font:italic 600 14px "Cormorant Garamond",serif;letter-spacing:.14em;color:var(--cap)}
+.pst .wd{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pst .wd li{display:grid;grid-template-columns:24px 1fr;column-gap:6px;align-items:baseline}
+.pst .wd i{grid-row:span 2;font:italic 600 17px/1 "Cormorant Garamond",serif;color:#d3a0b0}
+.pst .wd b{font-weight:500;font-size:14px;color:var(--ink)}
+.pst .wd span{grid-column:2;margin-top:2px;font-size:12px;line-height:1.6;color:#7f5a68;text-align:justify}
+/* ---- photocard detail: internships (enlarge, tap to flip) ---- */
+.inv{opacity:1;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:none}
+.inv::before,.inv::after,.psv::before,.psv::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s}
+.inv::before,.psv::before{background:rgba(255,238,243,.55)}
+.inv::after,.psv::after{background:rgba(255,238,243,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.inv.on::before,.psv.on::before,.inv.settled::after,.psv.settled::after{opacity:1}
+.inv>*,.psv>*{position:relative;z-index:1}
+.psv{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.inv .bclose,.inv .idhint{opacity:0;transition:opacity .25s}
+.inv.on .bclose,.inv.on .idhint{opacity:1;transition-delay:.35s}
+.inwrap{position:relative;width:400px;height:635px;perspective:1800px}
+.inwrap .bclose{top:-56px;right:-70px}
+.inflip{position:relative;width:100%;height:100%;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.2,.5,1)}
+.inflip.back{transform:rotateY(180deg)}
+.inflip:focus-visible{outline:2px dashed var(--coral);outline-offset:8px;border-radius:24px}
+.inf,.inb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 28px 44px -6px rgba(120,60,80,.32)}
+.inf{border-radius:10px}
+.inf .win{position:absolute;left:var(--l);top:var(--t);right:var(--r);bottom:var(--b);overflow:hidden;background:#fdf3ef}
+.inf .win img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+.inf>img{position:absolute;inset:0;width:100%;height:100%}
+.inf .cap{position:absolute;left:var(--cx,50%);top:var(--cy,89%);width:27%;height:9.6%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap;font:500 23px/1 "Noto Serif SC",serif;color:var(--ink)}
+.inf .cap em{font:italic 600 18px/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--cap)}
+.inb{transform:rotateY(180deg);border-radius:20px;background:linear-gradient(155deg,var(--tint),#fffaf6 46%,var(--tint));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 2px 10px rgba(255,255,255,.7)}
+.inpaper{position:absolute;inset:16px;display:flex;flex-direction:column;padding:36px 32px 22px;border-radius:14px;background:#fffaf5;box-shadow:inset 0 0 0 1px rgba(196,164,112,.6),inset 0 0 0 5px #fffaf5,inset 0 0 0 6px rgba(196,164,112,.32),0 2px 8px rgba(150,90,100,.12)}
+.inpaper .k{margin:0;font:italic 600 16px "Cormorant Garamond",serif;letter-spacing:.14em;color:var(--cap)}
+.inpaper h3{display:flex;align-items:center;gap:12px;margin:8px 0 10px;font:500 42px/1.15 "Noto Serif SC",serif;color:var(--ink)}
+.inpaper h3 span{padding:6px 12px 7px;border-radius:8px;background:var(--tint);font:500 13px/1 "Noto Sans SC",sans-serif;letter-spacing:.08em;color:var(--ink)}
+.inpaper .dept{margin:0;font-size:15px;letter-spacing:.08em;color:var(--ink)}
+.inpaper .time{margin:4px 0 0;font:italic 600 19px "Cormorant Garamond",serif;letter-spacing:.06em;color:#a8667c}
+.inpaper .orn{display:flex;align-items:center;gap:10px;margin:22px 0 18px;color:#d3a95f;font-size:11px}
+.inpaper .orn::before,.inpaper .orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(196,164,112,0),rgba(196,164,112,.7))}
+.inpaper .orn::after{background:linear-gradient(90deg,rgba(196,164,112,.7),rgba(196,164,112,0))}
+.inpaper .ov{margin:0;font-size:15px;line-height:1.95;color:#5e3b49;text-align:justify}
+.inpaper .inh{margin:26px 0 12px;font:italic 600 17px "Cormorant Garamond",serif;letter-spacing:.12em;color:var(--cap)}
+.inpaper .inh b{margin-left:8px;font:500 12px "Noto Sans SC",sans-serif;letter-spacing:.1em;color:#a8667c}
+.pts{display:flex;flex-wrap:wrap;gap:8px}
+.pts span,.pts a{display:inline-flex;align-items:center;padding:8px 13px 9px;border-radius:8px;background:var(--tint);font:500 14px/1 "Noto Sans SC",sans-serif;letter-spacing:.04em;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.pts span::before,.pts a::before{content:"#";margin-right:4px;font-weight:600;color:var(--cap)}
+.pts a:hover{filter:brightness(.96)}
+.inpaper .foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:14px}
+.inpaper .foot span{font:italic 600 13px "Cormorant Garamond",serif;letter-spacing:.16em;color:#c79aa9}
+.inpaper .sig{margin:0 2px -2px 0;font:400 40px/1 "Monsieur La Doulaise","Cormorant Garamond",serif;color:#c46a86}
+.innav{display:flex;gap:8px;width:400px}
+.innav button{flex:1;min-height:38px;border:1px solid rgba(255,255,255,.9);border-radius:19px;background:rgba(255,252,250,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;font-size:13px;color:#8a5a6b;box-shadow:0 4px 12px rgba(120,60,80,.12)}
+.innav button i{margin-right:5px;font:italic 600 14px "Cormorant Garamond",serif;color:var(--cap)}
+.innav button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.innav button[aria-pressed="true"] i{color:#ffd3df}
+.innav button:focus-visible{outline:2px dashed var(--coral);outline-offset:3px}
+/* ---- background music pill (top-right, outside the stage) ---- */
+.ctl.mus{top:max(3vh,16px);bottom:auto;gap:9px;padding:0 16px 0 14px}
+.ctl.mus[hidden]{display:none}
+.mus .eq{display:inline-flex;align-items:flex-end;gap:2px;width:13px;height:13px}
+.mus .eq b{flex:1;height:100%;border-radius:1px;background:#b8334f;transform-origin:50% 100%;transform:scaleY(.25);transition:transform .3s}
+.mus.playing .eq b{animation:eqb .9s ease-in-out infinite}
+.mus.playing .eq b:nth-child(2){animation-delay:-.3s;animation-duration:.75s}
+.mus.playing .eq b:nth-child(3){animation-delay:-.55s;animation-duration:1.05s}
+@keyframes eqb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.mus i{font-size:16px}
+.mus .art{font-size:11px;letter-spacing:.12em;opacity:.75}
+body.modal .mus.playing .eq b{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.mus.playing .eq b{animation:none;transform:scaleY(.7)}}
+
+/* =================== phone layout (html.m): a scrolling album booklet =================== */
+#mob,#mclose{display:none}
+html.m,html.m body{height:auto;overflow-x:hidden;overflow-y:auto}
+html.m body.modal{overflow:hidden}
+.m .stage{position:static;width:auto;height:auto;transform:none}
+.m .bgfar{filter:blur(12px) brightness(1.06)}
+.m .bgimg,.m .veil,.m .title,.m .intro,.m .glow,.m .piece,.m .box,.m .pc,.m .lbls,.m .fx,.m .amb,.m .cue,.m .chip,.m .sleeve,.m .steps,.m #skip,.m .bclose{display:none!important}
+.m #mob{display:block;position:relative;z-index:2;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 34px) 20px calc(env(safe-area-inset-bottom) + 90px)}
+.m #mob::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,248,250,.5),rgba(255,244,247,.25) 40%,rgba(255,248,250,.55))}
+.mh{text-align:center}
+.mh .mk{margin:0;font:italic 600 17px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--cap)}
+.mh h1{margin:2px 0 0;white-space:nowrap;font:400 clamp(52px,15.5vw,84px)/1.05 "Monsieur La Doulaise","Cormorant Garamond",serif;color:var(--coral);text-shadow:0 2px 14px rgba(255,255,255,.9)}
+.mh .ml{margin:6px 0 0;font:500 14px/1.7 "Noto Serif SC",serif;letter-spacing:.08em;color:var(--ink);text-shadow:0 1px 10px #fff}
+.mcover{display:block;width:80%;margin:26px auto 0;padding:0;border:0;background:none;cursor:zoom-in;transform:rotate(-3deg);animation:bobf 6s ease-in-out infinite}
+.mcover img{display:block;width:100%;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 24px 40px rgba(120,60,80,.3)}
+.mhint{margin:26px 0 0;font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap)}
+.mhint b{display:block;margin-top:2px;font:500 12px "Noto Sans SC",sans-serif;letter-spacing:.2em;color:var(--ink)}
+.mhint::after{content:"↓";display:block;margin-top:6px;font-size:18px;animation:mdown 1.6s ease-in-out infinite}
+@keyframes mdown{50%{transform:translateY(6px);opacity:.5}}
+.msec{margin:64px 0 0;text-align:center;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.msec.vis{opacity:1;transform:none}
+.mobj{display:block;position:relative;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;transform:rotate(var(--r,0deg));-webkit-tap-highlight-color:transparent}
+.mobj img{display:block;width:100%;filter:drop-shadow(0 16px 16px rgba(120,60,80,.25))}
+.mobj:active{transform:rotate(var(--r,0deg)) scale(.97)}
+.mlbl{display:inline-flex;align-items:baseline;gap:7px;margin:16px 0 0;padding:5px 14px 6px;border-radius:14px;background:rgba(255,250,245,.94);box-shadow:0 4px 10px rgba(120,60,80,.16);font:500 13px "Noto Sans SC",sans-serif;color:var(--ink)}
+.mlbl i{font:italic 600 16px "Cormorant Garamond",serif;color:var(--cap)}
+.mdesc{margin:9px 0 0;font-size:13px;line-height:1.6;color:#6d4a57;text-shadow:0 1px 8px #fff}
+.mcards{display:flex;justify-content:center;gap:3%;padding:0 2%}
+.mpc{position:relative;flex:0 0 30%;aspect-ratio:170/270;padding:0;border:0;background:none;cursor:pointer;container-type:inline-size;transform:rotate(var(--r,0deg));-webkit-tap-highlight-color:transparent}
+.mpc:nth-child(2){margin-top:-10px}
+.mpc .win{position:absolute;left:var(--l);top:var(--t);right:var(--r2);bottom:var(--b);overflow:hidden;background:#fdf3ef}
+.mpc .win img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+.mpc>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 10px rgba(120,60,80,.25))}
+.mpc .cap{position:absolute;left:var(--cx);top:var(--cy);width:27%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;font:500 6.4cqw/1 "Noto Serif SC",serif;color:var(--ink)}
+.mpc .cap em{font:italic 600 5.2cqw/1 "Cormorant Garamond",serif;color:var(--cap)}
+.mobj .cidg.mob{width:100%;height:auto;aspect-ratio:1200/738;filter:drop-shadow(0 16px 16px rgba(120,60,80,.25))}
+.mobj .cidg.mob img{filter:none}
+.mfoot{margin:72px 0 0;text-align:center;font:italic 600 14px "Cormorant Garamond",serif;letter-spacing:.2em;color:#b07a8c}
+/* close button for every view on phones */
+.m body.modal #mclose{display:inline-flex;position:fixed;z-index:60;top:calc(env(safe-area-inset-top) + 12px);right:12px;bottom:auto;background:rgba(255,255,255,.72)}
+.m .ctl.mus{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);right:14px}
+/* views become full-screen sheets */
+.m .bookv,.m .idv,.m .cdv,.m .pcv,.m .psv,.m .inv,.m .shotv{position:fixed;z-index:40;overflow:hidden}
+.m .shotv{z-index:45}
+.m .bookv,.m .cdv,.m .psv{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 64px) 12px 48px}
+.m .shotbox img{max-width:90vw;max-height:72vh}
+/* ID card, postcard, photocard: same design, scaled to the phone */
+.m .idwrap{scale:var(--mzi,1);margin:calc((var(--mzi,1) - 1) * 200px) calc((var(--mzi,1) - 1) * 325px)}
+.m .pcwrap{scale:var(--mzp,1);margin:calc((var(--mzp,1) - 1) * 240px) calc((var(--mzp,1) - 1) * 360px)}
+.m .inwrap{scale:var(--msi,1);margin:calc((var(--msi,1) - 1) * 317.5px) calc((var(--msi,1) - 1) * 200px)}
+.m .idhint,.m .inv .idhint{font-size:16px;text-align:center;padding:0 16px}
+/* photobook: pages stacked, tabs on top */
+.m .spread{width:100%;max-width:560px;height:auto;margin:0 auto;grid-template-columns:1fr;perspective:none;transform:none}
+.m .spread::before{inset:-6px}
+.m .btabs{position:static;grid-row:1;flex-direction:row;justify-content:center;gap:8px;margin:0 0 12px}
+.m .btabs button{writing-mode:horizontal-tb;width:auto;min-height:38px;padding:0 16px;border-radius:19px;font-size:14px;letter-spacing:.08em;transform:none}
+.m .page.l{height:min(112vw,560px);border-radius:12px 12px 0 0}
+.m .page.r{border-radius:0 0 12px 12px;padding:0;background:linear-gradient(180deg,#fffaf6,#fcefee);box-shadow:inset 0 0 0 10px #fffaf6,inset 0 0 0 11px rgba(196,164,112,.45)}
+.m .rin{position:relative;inset:auto;padding:52px 20px 48px}
+.m .phd{top:24px}
+.m .lcap{left:22px;right:22px;bottom:28px}
+.m .lcap h2{font-size:38px}
+.m .lcap .en{font-size:20px}
+.m .shots{gap:10px;margin:0}
+.m .shot{flex:1;width:auto}
+.m .shot figcaption b{white-space:normal}
+.m .shotb{width:100%;height:auto;aspect-ratio:150/254}
+.m .polas{gap:16px 12px;margin:0}
+.m .pola2{width:44%}
+.m .pola2 img{width:100%;height:auto;aspect-ratio:130/176}
+.m .rin .film{margin:0 -20px}
+.m .film .frm{height:92px}
+.m .vid{gap:10px}
+.m .vid .th{width:72px;height:50px}
+/* CD: disc on top, tracklist below */
+.m .cdbox{flex-direction:column;gap:22px;transform:none}
+.m .disc{width:min(52vw,220px);height:min(52vw,220px)}
+.m .tracks{width:100%;max-width:560px;padding:20px 16px 10px}
+.m .trk{grid-template-columns:30px 1fr;gap:4px}
+.m .trk .go{display:none}
+.m .trk b i{display:block;margin:2px 0 0}
+.m .trk.lead b i{display:inline;margin-left:6px}
+/* poster: picture first, profile card below */
+.m .pswrap{width:100%;max-width:560px;height:auto;margin:0 auto;perspective:none;transform:none}
+.m .psp{position:relative;inset:auto;filter:none}
+.m .psh{display:none}
+.m .psp::before{content:"";display:block;aspect-ratio:1500/988;border-radius:8px;background:url(assets/poster-l.webp) 70% center/cover;box-shadow:0 20px 40px rgba(120,60,80,.25)}
+.m .pst{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:-26px 8px 0;padding:22px 20px 20px;opacity:1;transform:none}
+.m .pst h2{flex-wrap:wrap;font-size:50px}
+.m .pst .pf{grid-template-columns:82px 1fr}
+#cue,#chip,.toast{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.disc{animation:none}}
+@media(prefers-reduced-motion:reduce){.box.idle,.pulse,.rays,.tear span.pulse{animation:none}}
+@media(prefers-reduced-motion:reduce){.psh.r,.pst{transition:none}}
+</style>
+</head>
+<body>
+<div class="bgfar" aria-hidden="true"></div>
+
+<main class="stage" id="stage">
+<img class="bgimg" src="assets/bg.webp" alt="" aria-hidden="true"><div class="veil"></div>
+<header class="title">
+<p class="kick">Lily · 1st mini album</p>
+<h1>Wonderland</h1>
+<p class="line">我的人生是立体的，我的思想是流动的</p>
+<p class="tap">✦ 点击任意物件打开</p>
+</header>
+
+<header class="intro" id="intro"><p class="ik">Lily · The 1st Mini Album</p><p class="it">about me</p><p class="is">拆开这张专辑，认识我 ✦</p></header>
+<div class="glow" id="glow"></div>
+
+<div class="piece" id="p-poster" style="--x:962px;--y:140px;--r:4deg" data-n="Poster · 关于 Lily"><img src="assets/poster.webp" width="250" height="165" alt=""></div>
+
+<div class="piece" id="p-book" style="--x:1180px;--y:330px;--r:5deg" data-n="Photobook · 多重身份"><img src="assets/photobook.webp" width="240" height="326" alt=""></div>
+<div class="piece" id="p-cd" style="--x:1130px;--y:680px;--r:-6deg" data-n="CD · AI 项目"><img src="assets/cd.webp" width="300" height="190" alt=""></div>
+<div class="piece" id="p-id" style="--x:455px;--y:806px;--r:6deg" data-n="ID Card · AI 自媒体"><div class="cidg mini"><img class="base" src="assets/idcard3.webp" alt=""><span class="cphl2" style="left:6.2%;top:18.4%;width:30.2%;height:60.3%"><img src="assets/obs-cover.webp" alt=""></span></div></div>
+<div class="piece" id="p-post" style="--x:215px;--y:782px;--r:-5deg" data-n="Postcard · 联系我"><div class="pcm"><img src="assets/post-front2t.webp" alt=""></div></div>
+
+<div class="box idle" id="box" role="button" tabindex="0" aria-label="专辑：先撕开塑封">
+<div class="tray"></div>
+<div class="lid" id="lid"><img src="assets/cover.webp" alt="专辑封面：Wonderland · Lily"></div>
+<div class="rib v" id="ribv"></div><div class="rib h" id="ribh"></div>
+<button class="bow" id="bow" type="button" tabindex="-1" aria-label="解开缎带"><img class="bl" id="bowL" src="assets/bow.webp" alt=""><img class="br" id="bowR" src="assets/bow.webp" alt=""></button>
+<div class="wrap" id="wrap"><span class="wst" aria-hidden="true"></span><button class="tab pulse" id="tab" type="button" tabindex="-1">pull ✦</button></div>
+</div>
+
+<div class="sleeve" id="sleeve" hidden><div class="body"></div><button class="tear" id="tear" type="button" aria-label="撕开小卡袋"><span><i>tear</i>撕开这里</span></button></div>
+
+<button class="pc" type="button" hidden data-i="0" aria-label="翻开第 1 张小卡：美团"><span class="in"><span class="bk"></span><span class="fc"><span class="win" style="--wb:#fdf3d8;--l:18.76%;--t:19.52%;--r:17.95%;--b:21.06%;--rr:0;--op:40% 50%"><img src="assets/i2t.webp" alt="在美团实习"></span><img src="assets/frame-a.webp" alt=""><span class="cap" style="--cx:51.59%;--cy:89.11%"><em>Track 01</em>美团</span><span class="holo"></span></span></span></button>
+<button class="pc" type="button" hidden data-i="1" aria-label="翻开第 2 张小卡：小红书"><span class="in"><span class="bk"></span><span class="fc"><span class="win" style="--wb:#fde6ec;--l:17.81%;--t:19.55%;--r:18.02%;--b:20.97%;--rr:0;--op:44% 40%"><img src="assets/i3t.webp" alt="在小红书实习"></span><img src="assets/frame-b.webp" alt=""><span class="cap" style="--cx:50.11%;--cy:88.97%"><em>Track 02</em>小红书</span><span class="holo"></span></span></span></button>
+<button class="pc" type="button" hidden data-i="2" aria-label="翻开第 3 张小卡：得物"><span class="in"><span class="bk"></span><span class="fc"><span class="win" style="--wb:#e3f4ec;--l:18.15%;--t:19.40%;--r:18.15%;--b:21.06%;--rr:0;--op:56% 50%"><img src="assets/i1t.webp" alt="在得物实习"></span><img src="assets/frame-c.webp" alt=""><span class="cap" style="--cx:48.64%;--cy:88.75%"><em>Track 03</em>得物</span><span class="holo"></span></span></span></button>
+
+<div class="lbls" id="lbls" aria-hidden="true">
+<span class="lbl" data-for="lid" style="left:250px;top:690px"><i>Album</i>专辑封面</span>
+<span class="lbl" data-for="pc" style="left:720px;top:648px"><i>Photocards</i>三段实习</span>
+<span class="lbl" data-for="p-book" style="left:1180px;top:506px"><i>Photobook</i>多重身份</span>
+<span class="lbl" data-for="p-cd" style="left:1130px;top:788px"><i>CD</i>AI 项目</span>
+<span class="lbl" data-for="p-poster" style="left:962px;top:236px"><i>Poster</i>关于 Lily</span>
+<span class="lbl" data-for="p-id" style="left:652px;top:800px"><i>ID Card</i>AI 自媒体</span>
+<span class="lbl" data-for="p-post" style="left:224px;top:866px"><i>Postcard</i>联系我</span>
+</div>
+<div class="amb" id="amb" aria-hidden="true"></div>
+<div class="fx" id="fx"></div>
+<div class="chip" id="chip"><i id="chipI"></i><b id="chipB"></b></div>
+<p class="cue" id="cue">peel the wrap<b>撕开塑封</b></p>
+<section id="mob" aria-label="Wonderland · Lily">
+<header class="mh"><p class="mk">Lily · The 1st Mini Album</p><h1>Wonderland</h1><p class="ml">我的人生是立体的，我的思想是流动的</p>
+<button class="mcover" type="button" data-open="cover" aria-label="专辑封面，点开看大图"><img src="assets/cover.webp" alt="专辑封面：Wonderland · Lily"></button>
+<p class="mhint">scroll to unbox<b>往下滑，拆开这张专辑</b></p></header>
+<div class="msec"><button class="mobj" type="button" data-open="poster" style="width:92%;--r:2deg" aria-label="海报：关于 Lily"><img src="assets/poster.webp" alt=""></button><p class="mlbl"><i>Poster</i>关于 Lily</p><p class="mdesc">我是谁、在做什么</p></div>
+<div class="msec"><div class="mcards" id="mcards"></div><p class="mlbl"><i>Photocards</i>三段实习</p><p class="mdesc">点开小卡，翻面看实习内容</p></div>
+<div class="msec"><button class="mobj" type="button" data-open="cd" style="width:86%;--r:-3deg" aria-label="CD：AI 项目"><img src="assets/cd.webp" alt=""></button><p class="mlbl"><i>CD</i>AI 项目</p><p class="mdesc">7 首 AI 作品，点开逐首试听</p></div>
+<div class="msec"><button class="mobj" type="button" data-open="id" style="width:84%;--r:3deg" aria-label="ID 卡：AI 自媒体"><span class="cidg mob"><img class="base" src="assets/idcard3.webp" alt=""><span class="cphl2" style="left:6.2%;top:18.4%;width:30.2%;height:60.3%"><img src="assets/obs-cover.webp" alt=""></span></span></button><p class="mlbl"><i>ID Card</i>AI 自媒体</p><p class="mdesc">文科生学 AI · 小红书 6.5k 粉丝</p></div>
+<div class="msec"><button class="mobj" type="button" data-open="book" style="width:62%;--r:-3deg" aria-label="写真书：多重身份"><img src="assets/photobook.webp" alt=""></button><p class="mlbl"><i>Photobook</i>多重身份</p><p class="mdesc">万粉博主 · 小模特 · K-pop 舞蹈人</p></div>
+<div class="msec"><button class="mobj" type="button" data-open="post" style="width:86%;--r:-2deg" aria-label="明信片：联系我"><img src="assets/post-front2t.webp" alt=""></button><p class="mlbl"><i>Postcard</i>联系我</p><p class="mdesc">翻到背面，留下你的消息</p></div>
+<p class="mfoot">Wonderland · Lily</p>
+</section>
+<div class="bookv" id="bookv" role="dialog" aria-modal="true" aria-label="写真书 · 多重身份" hidden>
+<div class="spread" id="spread">
+<button class="bclose" id="bclose" type="button">合上写真书 ✕</button>
+<div class="page l" id="pl"></div><div class="page r" id="pr"></div>
+<div class="btabs" id="btabs"><button type="button" aria-pressed="true">01 博主</button><button type="button" aria-pressed="false">02 模特</button><button type="button" aria-pressed="false">03 舞者</button></div>
+</div></div>
+<div class="idv" id="idv" role="dialog" aria-modal="true" aria-label="ID 卡 · AI 自媒体" hidden>
+<div class="idwrap"><button class="bclose" id="idclose" type="button">收起 ID 卡 ✕</button>
+<div class="idflip" id="idflip" role="button" tabindex="0" aria-label="ID 卡，点击翻面" aria-pressed="false">
+<div class="idf"><div class="cidg"><img class="base" src="assets/idcard3.webp" alt="创作者 ID 卡：PPPPty Lily，AI 知识博主，文科生学 AI 系列，AI learn in public，小红书 6.5k 粉丝"><a class="cphl2" style="left:6.2%;top:18.4%;width:30.2%;height:60.3%" href="https://xhslink.cn/o/5mR5tVZBChU" target="_blank" rel="noopener" aria-label="打开爆款笔记：Obsidian + AI 搭建了我的粉萌课程知识库"><img src="assets/obs-cover.webp" alt=""><span class="cpeek">看爆款笔记 ↗</span></a></div></div>
+<div class="idb sb"><div class="sbh"><div><p class="k">Best of · 文科生学 AI</p><h3>我的代表作</h3></div><p class="ser">小红书 AI 博主 · 6.5k 粉丝<br>点开截图看大图</p></div><div class="sbs"><button type="button" class="sbt" data-src="s1" style="--rot:-2deg" aria-label="代表作截图 1，点开看大图"><img src="assets/s1t.webp" alt=""></button><button type="button" class="sbt" data-src="s2" style="--rot:1deg" aria-label="代表作截图 2，点开看大图"><img src="assets/s2t.webp" alt=""></button><button type="button" class="sbt" data-src="s3" style="--rot:-1deg" aria-label="代表作截图 3，点开看大图"><img src="assets/s3t.webp" alt=""></button></div></div>
+</div></div>
+<p class="idhint">tap to flip<b>点照片看爆款 · 点卡片翻面看代表作</b></p>
+</div>
+<div class="shotv" id="shotv" role="dialog" aria-modal="true" aria-label="账号主页截图" hidden><div class="shotbox" id="shotbox"><button class="bclose" id="shotclose" type="button">返回写真书 ✕</button><img id="shotimg" src="assets/acct-xhs.webp" alt=""><a class="go-btn" id="shotgo" href="#" target="_blank" rel="noopener">去主页 →</a></div></div>
+<div class="cdv" id="cdv" role="dialog" aria-modal="true" aria-label="CD · AI 项目" hidden>
+<div class="cdbox"><button class="bclose" id="cdclose" type="button">收起 CD ✕</button>
+<div class="disc" aria-hidden="true"><span class="print"></span><span class="hole"></span></div>
+<div class="tracks"><p class="k">Wonderland · Tracklist</p><h3>AI 项目</h3><ol><li><a class="trk lead" href="echou/index.html" target="_blank" rel="noopener"><span class="no">01</span><span><b>AI 数字爱豆分身<i>EchoU</i><em class="tt">Title track</em></b><small>以分层 Context 建模（偶像 5 层 × 用户 4 层）驱动统一对话引擎，配合受约束的自主演进机制，让每一位 TA 都像本人。</small><span class="tags"><span>Context Engineering</span><span>Constrained Self-Evolution</span><span>LLM-as-Judge</span></span></span><span class="go">play →</span></a></li><li><a class="trk" href="https://roseverse-portfolio-demo.yepin0395.chatgpt.site/" target="_blank" rel="noopener"><span class="no">02</span><span><b>玫瑰宇宙<i>A Rose in Orbit</i></b><small>轻触微光，点亮玫瑰与星海；风景、文字与信件都能换成你们的故事。</small><span class="tags"><span>沉浸式交互</span><span>可定制模板</span></span></span><span class="go">play →</span></a></li><li><a class="trk" href="https://manmanshuo-public-demo.yepin0395.chatgpt.site" target="_blank" rel="noopener"><span class="no">03</span><span><b>慢慢说 · 口语练习<i>Slow Talk</i></b><small>按雅思 Part 1 / 2 / 3 拆解题库，沉淀答案与高分表达，数据只存本地。</small><span class="tags"><span>Vibe coding</span><span>Local-first</span></span></span><span class="go">play →</span></a></li><li><a class="trk" href="https://zhichuang-canal-platform.vercel.app/" target="_blank" rel="noopener"><span class="no">04</span><span><b>运河支队日记<i>Canal Diary</i></b><small>AI 互动影视游戏：5 章分支叙事、多结局，内置 AI 智囊做史料问答。</small><span class="tags"><span>交互叙事</span><span>AI 智囊</span></span></span><span class="go">play →</span></a></li><li><a class="trk" href="https://california-travel-public-20261203.yepin0395.chatgpt.site" target="_blank" rel="noopener"><span class="no">05</span><span><b>旅行攻略账本<i>Trip Ledger</i></b><small>加州 10 日旅行攻略 + 记账：按天的路线图、行程与花销一本记清。</small><span class="tags"><span>行程规划</span><span>旅行记账</span></span></span><span class="go">play →</span></a></li><li><a class="trk" href="https://washington-travel-journal.yepin0395.chatgpt.site" target="_blank" rel="noopener"><span class="no">06</span><span><b>立体旅行手账<i>3D Journal</i></b><small>华盛顿两日：可旋转、翻页的 3D 相册，7 站 · 29 个瞬间。</small><span class="tags"><span>3D 交互</span><span>图片叙事</span></span></span><span class="go">play →</span></a></li><li><a class="trk" href="https://cream-kitchen-demo.yepin0395.chatgpt.site" target="_blank" rel="noopener"><span class="no">07</span><span><b>DIY 家庭厨房手账<i>Cream Kitchen</i></b><small>库存、一周菜单、我的菜谱一页管理；AI 菜谱按手边食材给出做法灵感。</small><span class="tags"><span>AI 菜谱</span><span>Local-first</span></span></span><span class="go">play →</span></a></li></ol></div>
+</div></div>
+<div class="pcv" id="pcv" role="dialog" aria-modal="true" aria-label="明信片 · 联系我" hidden>
+<div class="pcwrap"><button class="bclose" id="pcclose" type="button">收起明信片 ✕</button>
+<div class="pcflip" id="pcflip" role="button" tabindex="0" aria-label="明信片，点击翻面" aria-pressed="false">
+<div class="pcf"><img src="assets/post-front2.webp" alt="明信片正面：Contact me"></div>
+<div class="pcb"><img src="assets/post-back2.webp" alt="明信片背面：合作机会、AI 营销增长，都可以聊聊。Email yepin0395@gmail.com，GitHub github.com/ppppty，From Lily"><a class="phot" style="left:52.5%;top:39%;width:44%;height:9%" href="mailto:yepin0395@gmail.com" aria-label="发邮件到 yepin0395@gmail.com"></a><a class="phot" style="left:52.5%;top:51.5%;width:44%;height:9%" href="https://github.com/ppppty" target="_blank" rel="noopener" aria-label="打开 GitHub：github.com/ppppty"></a></div>
+</div></div>
+<p class="idhint">tap to flip<b>点击明信片翻面</b></p>
+</div>
+<div class="psv" id="psv" role="dialog" aria-modal="true" aria-label="海报 · 关于 Lily" hidden>
+<div class="pswrap"><button class="bclose" id="psclose" type="button">收起海报 ✕</button>
+<div class="psp"><div class="psh l"></div><div class="psh r"><div class="psf"></div><div class="psbk"></div></div>
+<div class="pst"><p class="k">About Lily · 关于我</p>
+<h2>Lily<em class="meta">ENTJ<i>✦</i>射手座</em></h2>
+<p class="mt">我的人生是立体的，我的思想是流动的</p>
+<dl class="pf"><dt>School</dt><dd><b>华东师范大学</b><span>政治学与行政学 · 2024 – 2028</span></dd><dt>Exchange</dt><dd><b>University of Virginia</b><span>Public Policy · 2026 秋</span></dd></dl>
+<p class="wh">What I do</p>
+<ol class="wd"><li><i>01</i><b>增长营销与商业化</b><span>三段大厂实习（得物 / 美团 / 小红书），完整走过“内容供给 → 增长营销 → 商业化种草”全链路，具备从用户洞察、策略制定到数据驱动增长的闭环操盘能力。</span></li><li><i>02</i><b>AI 产品</b><span>从业务场景出发做 AI 产品，覆盖 AI 洞察、Agent Skill、AI 工作流与 AI 陪伴等方向，能把业务需求快速转化为可落地、可复用的 AI 解决方案，擅长 AI Coding 0-1 验证。</span></li><li><i>03</i><b>自媒体运营</b><span>全网万粉 AI 博主，小红书 6.5k 粉丝，深耕 AI 赛道，具备选题策划、内容创作到内容商业化的完整能力，对 AI 产品与用户需求有一线感知。</span></li></ol></div></div>
+</div></div>
+<div class="inv" id="inv" role="dialog" aria-modal="true" aria-label="实习小卡" hidden>
+<div class="inwrap" id="inwrap"><button class="bclose" id="inclose" type="button">收起小卡 ✕</button>
+<div class="inflip" id="inflip" role="button" tabindex="0" aria-pressed="false" aria-label="小卡，点击翻面看实习内容">
+<div class="inf"><span class="win" id="inwin"><img id="inimg" src="assets/i2.webp" alt=""></span><img id="inframe" src="assets/frame-a.webp" alt=""><span class="cap"><em id="intk">Track 01</em><span id="inco2">美团</span></span></div>
+<div class="inb" id="inb"><div class="inpaper"><p class="k" id="ink">Track 01 · Internship</p><h3><b id="inco">美团</b><span id="inrole">产品运营</span></h3><p class="dept" id="indept"></p><p class="time" id="intime"></p><p class="orn" aria-hidden="true"><span>✦</span></p><p class="ov" id="inov"></p><p class="inh">Key works<b>做了什么</b></p><div class="pts" id="inpts"></div><div class="foot"><span>Wonderland · Photocard</span><p class="sig">Lily</p></div></div></div>
+</div></div>
+<p class="idhint" id="inhint">tap to flip<b id="inhintb">点击小卡翻回正面</b></p>
+</div>
+<div class="steps" id="steps"><span class="on">撕塑封</span><span>解缎带</span><span>开盒</span><span>拆小卡</span></div>
+</main>
+<button class="ctl" id="skip" type="button"><i>skip</i>跳过开箱</button>
+<button class="ctl" id="mclose" type="button" aria-label="关闭"><i>close</i>关闭</button>
+<button class="ctl mus" id="bgmBtn" type="button" hidden aria-pressed="false" aria-label="背景音乐《Wonderland Waltz》：点击播放"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><i>Wonderland Waltz</i><span class="art">Original</span></button>
+<audio id="bgm" loop preload="metadata" src="assets/bgm.mp3"></audio>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const MOBILE = document.documentElement.classList.contains('m');
+matchMedia('(max-width: 760px), (max-height: 520px)').addEventListener('change', e => { if (e.matches !== MOBILE) location.reload(); });
+const stage = $('stage'), box = $('box'), cue = $('cue'), chip = $('chip');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T = reduce ? 0.01 : 1;
+const sleep = ms => new Promise(r => setTimeout(r, ms * T));
+// a cancelled animation (e.g. on skip) simply stops the sequence that was waiting on it
+const anim = (el, kf, opt) => el.animate(kf, { duration: (opt.d || 600) * T, easing: opt.e || 'cubic-bezier(.3,1.2,.4,1)', delay: (opt.delay || 0) * T, fill: 'forwards' }).finished.catch(() => new Promise(() => {}));
+let step = 0, busy = false, flipped = 0, skipped = false, queued = 0, stepAt = 0;
+
+function fit() { stage.style.setProperty('--k', Math.min(innerWidth / 1440, innerHeight / 900)); }
+fit(); addEventListener('resize', fit);
+
+function setStep(n) {
+  step = n;
+  [...$('steps').children].forEach((s, i) => { s.className = i < n ? 'ok' : i === n ? 'on' : ''; });
+}
+function say(en, zh) { if (skipped && en) return; if (en) chip.classList.remove('on'); cue.style.opacity = en ? 1 : 0; if (en) cue.innerHTML = en + '<b>' + zh + '</b>'; }
+function caption(en, zh) { if (skipped) return; cue.style.opacity = 0; $('chipI').textContent = en; $('chipB').textContent = zh; chip.classList.add('on'); }
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2000); }
+
+function burst(n, spread, kinds) {
+  const fx = $('fx');
+  for (let i = 0; i < n; i++) {
+    const petal = kinds === 'spark' ? Math.random() < .3 : Math.random() < .75;
+    const el = document.createElement(petal ? 'span' : 'i');
+    if (petal) el.style.background = ['#f7b8c9', '#fff', '#fbd6df', '#c6ecdc', '#f4a9bd'][i % 5]; else el.textContent = Math.random() < .5 ? '✦' : '✧';
+    fx.appendChild(el);
+    const a = Math.random() * Math.PI * 2, d = spread * (0.35 + Math.random() * 0.65);
+    const x = Math.cos(a) * d, y = Math.sin(a) * d * 0.75 - 60;
+    el.animate([{ transform: 'translate(0,0) rotate(0) scale(.4)', opacity: 1 }, { transform: `translate(${x}px,${y + 120}px) rotate(${Math.random() * 540}deg) scale(1)`, opacity: 0 }],
+      { duration: (1400 + Math.random() * 1200) * T, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' }).finished.then(() => el.remove());
+  }
+}
+
+async function peel() {
+  busy = true; box.classList.remove('idle'); $('tab').classList.remove('pulse');
+  const w = $('wrap');
+  await anim(w, [{ transform: 'none' }, { transform: 'skewX(-4deg) translate(8px,-6px) rotate(1.5deg)' }], { d: 260, e: 'ease-out' });
+  await anim(w, [{ transform: 'skewX(-4deg) translate(8px,-6px) rotate(1.5deg)', opacity: 1 }, { transform: 'translate(520px,-460px) rotate(38deg) scale(.85)', opacity: 0 }], { d: 750, e: 'cubic-bezier(.5,0,.7,.4)' });
+  w.hidden = true; burst(10, 220, 'spark');
+  setStep(1); say('untie the ribbon', '解开缎带'); $('bow').classList.add('pulse'); box.setAttribute('aria-label', '专辑：解开缎带'); stepDone();
+}
+async function untie() {
+  busy = true; const bow = $('bow'); bow.classList.remove('pulse');
+  await anim(bow, [{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(-6deg)' }, { transform: 'scale(1.1) rotate(5deg)' }], { d: 420, e: 'ease-in-out' });
+  anim($('bowL'), [{ transform: 'none', opacity: 1 }, { transform: 'translate(-110px,-30px) rotate(-55deg) scale(.6)', opacity: 0 }], { d: 750, e: 'cubic-bezier(.5,0,.7,.4)' });
+  await anim($('bowR'), [{ transform: 'none', opacity: 1 }, { transform: 'translate(110px,40px) rotate(60deg) scale(.6)', opacity: 0 }], { d: 750, delay: 60, e: 'cubic-bezier(.5,0,.7,.4)' });
+  anim($('ribh'), [{ transform: 'none', opacity: 1 }, { transform: 'translateX(130%)', opacity: 0 }], { d: 700, e: 'cubic-bezier(.6,0,.8,.5)' });
+  await anim($('ribv'), [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-130%)', opacity: 0 }], { d: 700, delay: 120, e: 'cubic-bezier(.6,0,.8,.5)' });
+  bow.hidden = true; setStep(2); say('lift the lid', '打开盒盖'); box.setAttribute('aria-label', '专辑：打开盒盖'); stepDone();
+}
+const ITEMS = [
+  { id: 'p-book', en: 'Photobook', zh: '写真书 · 多重身份' },
+  { id: 'p-id', en: 'ID Card', zh: '身份卡 · AI 自媒体' },
+  { id: 'p-cd', en: 'CD + Tracklist', zh: 'AI 项目' },
+  { id: 'p-poster', en: 'Folded Poster', zh: '关于 Lily' },
+  { id: 'p-post', en: 'Postcard', zh: '联系我' }
+];
+async function emerge(it) {
+  const el = $(it.id), x = parseFloat(el.style.getPropertyValue('--x')), y = parseFloat(el.style.getPropertyValue('--y'));
+  const dx = 720 - x, dy = 450 - y;
+  caption(it.en, it.zh);
+  await anim(el, [{ transform: `translate(${dx}px,${dy + 40}px) scale(.2)`, opacity: 0 }, { transform: `translate(${dx}px,${dy - 170}px) scale(1.08)`, opacity: 1 }], { d: 460 });
+  if (skipped) return;
+  burst(8, 160, 'spark');
+  await sleep(340);
+  chip.classList.remove('on');
+  if (skipped) return;
+  // land in the background so the next item can already rise
+  anim(el, [{ transform: `translate(${dx}px,${dy - 170}px) scale(1.08)`, opacity: 1 }, { transform: 'translate(0,0) scale(1)', opacity: 1 }], { d: 560, e: 'cubic-bezier(.3,1.15,.4,1)' }).then(() => el.classList.add('in'));
+  await sleep(160);
+}
+async function lift() {
+  busy = true; say('', ''); document.body.classList.add('opened');
+  const lid = $('lid'), glow = $('glow');
+  await anim(lid, [{ transform: 'none' }, { transform: 'translateY(-8px) rotateX(-8deg)' }, { transform: 'translateY(-2px) rotateX(-3deg)' }, { transform: 'translateY(-10px) rotateX(-12deg)' }], { d: 650, e: 'ease-in-out' });
+  anim(glow, [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)' }], { d: 900, e: 'ease-out' });
+  burst(46, 520, 'petal');
+  await anim(lid, [{ transform: 'translateY(-10px) rotateX(-12deg)' }, { transform: 'translateY(-60px) rotateX(-80deg)', offset: .45 }, { transform: 'translate(-470px,80px) rotate(-8deg) scale(.76)' }], { d: 1300, e: 'cubic-bezier(.4,0,.2,1)' });
+  if (skipped) return;
+  lid.style.zIndex = 0;
+  anim(glow, [{ opacity: 1 }, { opacity: 0 }], { d: 2400, e: 'ease-in' });
+  for (const it of ITEMS) { if (skipped) return; await emerge(it); }
+  await openSleeve();
+}
+async function openSleeve() {
+  if (skipped) return;
+  setStep(3);
+  const sl = $('sleeve'); sl.hidden = false;
+  await anim(sl, [{ transform: 'translateY(60px) scale(.5)', opacity: 0 }, { transform: 'translateY(-20px) scale(1)', opacity: 1 }], { d: 950, e: 'cubic-bezier(.25,.8,.3,1)' });
+  sl.style.pointerEvents = 'auto'; $('tear').firstChild.classList.add('pulse'); $('tear').focus({ preventScroll: true });
+  say('tear it open', '撕开小卡袋 · 三段实习'); busy = false;
+}
+const FAN = [[-172, 14, -7], [0, -6, 0], [172, 14, 7]];
+async function tear() {
+  if (busy) return; busy = true; chip.classList.remove('on'); say('', '');
+  const t = $('tear'); t.firstChild.classList.remove('pulse');
+  anim(t.firstChild, [{ opacity: 1 }, { opacity: 0 }], { d: 250, e: 'ease-out' });
+  await anim(t, [{ transform: 'none', opacity: 1 }, { transform: 'translate(160px,-120px) rotate(28deg)', opacity: 0 }], { d: 600, e: 'cubic-bezier(.5,0,.7,.4)' });
+  burst(12, 200, 'spark');
+  const cards = [...document.querySelectorAll('.pc')];
+  cards.forEach(c => { c.hidden = false; c.style.zIndex = 3; });
+  sleep(1700).then(() => cards.forEach(c => c.style.zIndex = ''));
+  const soft = 'cubic-bezier(.25,.8,.3,1)';
+  cards.forEach((c, i) => { c._ready = false; anim(c, [
+    { transform: 'translateY(40px) scale(.86)', opacity: 0, easing: soft },
+    { transform: 'translateY(-150px) scale(.96)', opacity: 1, offset: .42 },
+    { transform: 'translateY(-156px) scale(.96)', opacity: 1, offset: .56, easing: 'cubic-bezier(.45,0,.2,1)' },
+    { transform: `translate(${FAN[i][0]}px,${FAN[i][1]}px) rotate(${FAN[i][2]}deg)`, opacity: 1 }
+  ], { d: 1800, delay: i * 450, e: 'linear' }).then(() => { c._ready = true; }); });
+  await anim($('sleeve'), [{ opacity: 1, transform: 'translateY(-20px)' }, { opacity: 0, transform: 'translateY(120px) scale(.9)' }], { d: 1000, delay: 1600, e: 'ease-in-out' });
+  await sleep(500);
+  $('sleeve').hidden = true; if (skipped) return;
+  say('flip your cards', '点击翻开 3 张小卡'); busy = false;
+}
+async function flip(c) {
+  if (c.classList.contains('on')) return;
+  c.classList.add('on'); flipped++; burst(10, 160, 'spark');
+  if (flipped === 3) {
+    say('', ''); await sleep(1100);
+    caption('Complete ✦', '集齐 3 张 · 美团 · 小红书 · 得物');
+    await sleep(1600); chip.classList.remove('on');
+    if (!skipped) finish();
+  }
+}
+function finish() {
+  setStep(4); say('', ''); document.body.classList.add('done');
+  $('skip').innerHTML = '<i>replay</i>重新开箱';
+  document.querySelectorAll('.piece').forEach((p, i) => { p.tabIndex = 0; p.setAttribute('role', 'button'); p.setAttribute('aria-label', p.dataset.n); p.style.setProperty('--fd', (5.2 + i * .7) + 's'); p.style.setProperty('--fdl', (-i * 1.3) + 's'); });
+  startAmbient(); predecode();
+}
+/* ---- labels follow hover ---- */
+const lblFor = k => document.querySelector(`.lbl[data-for="${k}"]`);
+function hl(k, on) { const l = lblFor(k); if (l) l.classList.toggle('hl', on); }
+document.querySelectorAll('.piece').forEach(p => { p.addEventListener('pointerenter', () => hl(p.id, true)); p.addEventListener('pointerleave', () => hl(p.id, false)); p.addEventListener('focus', () => hl(p.id, true)); p.addEventListener('blur', () => hl(p.id, false)); });
+document.querySelectorAll('.pc').forEach(c => { c.addEventListener('pointerenter', () => hl('pc', true)); c.addEventListener('pointerleave', () => hl('pc', false)); });
+$('lid').addEventListener('pointerenter', () => document.body.classList.contains('done') && hl('lid', true));
+$('lid').addEventListener('pointerleave', () => hl('lid', false));
+/* ---- parallax ---- */
+let pmx = 0, pmy = 0, pRaf = 0;
+const PAR = [[document.querySelector('.bgimg'), -28, -16], [document.querySelector('.veil'), -28, -16], [document.querySelector('.title'), 10, 6]];
+stage.addEventListener('pointermove', e => {
+  if (reduce || !document.body.classList.contains('done') || document.body.classList.contains('modal')) return;
+  const r = stage.getBoundingClientRect(); pmx = (e.clientX - r.left) / r.width - .5; pmy = (e.clientY - r.top) / r.height - .5;
+  if (!pRaf) pRaf = requestAnimationFrame(() => { pRaf = 0; PAR.forEach(([el, ax, ay]) => { if (el) el.style.translate = `${(pmx * ax).toFixed(1)}px ${(pmy * ay).toFixed(1)}px`; }); });
+});
+/* ---- ambient petals + twinkles ---- */
+let ambT = null;
+const PETAL = ['#f7b8c9', '#fbd6df', '#fff', '#f4a9bd', '#ffe3ea'];
+function spawnPetal() {
+  const el = document.createElement('span'), sc = .6 + Math.random() * .8, dx = (Math.random() - .5) * 280;
+  el.className = 'ap'; el.style.left = (Math.random() * 1440) + 'px'; el.style.width = 13 * sc + 'px'; el.style.height = 10 * sc + 'px';
+  el.style.background = PETAL[Math.floor(Math.random() * PETAL.length)];
+  $('amb').appendChild(el);
+  el.animate([{ transform: 'translate(0,-30px) rotate(0deg)', opacity: 0 }, { opacity: .9, offset: .08 }, { transform: `translate(${dx}px,${700 + Math.random() * 120}px) rotate(${200 + Math.random() * 300}deg)`, opacity: .85, offset: .85 }, { transform: `translate(${dx * 1.1}px,940px) rotate(${400 + Math.random() * 200}deg)`, opacity: 0 }],
+    { duration: 9000 + Math.random() * 7000, easing: 'linear' }).finished.then(() => el.remove());
+}
+const SPOTS = [[298, 530, 150], [720, 440, 220], [1180, 330, 110], [1130, 680, 140], [962, 140, 120], [455, 806, 110], [215, 795, 110]];
+function twinkle() {
+  const [x, y, r] = SPOTS[Math.floor(Math.random() * SPOTS.length)], a = Math.random() * Math.PI * 2;
+  const el = document.createElement('i'); el.className = 'tw'; el.textContent = Math.random() < .5 ? '✦' : '✧';
+  el.style.left = (x + Math.cos(a) * r) + 'px'; el.style.top = (y + Math.sin(a) * r * .7) + 'px';
+  $('amb').appendChild(el);
+  el.animate([{ transform: 'scale(.2) rotate(0)', opacity: 0 }, { transform: 'scale(1.1) rotate(45deg)', opacity: 1, offset: .45 }, { transform: 'scale(.2) rotate(90deg)', opacity: 0 }], { duration: 1500, easing: 'ease-in-out' }).finished.then(() => el.remove());
+}
+function startAmbient() {
+  if (reduce || ambT) return;
+  for (let i = 0; i < 5; i++) setTimeout(spawnPetal, i * 400);
+  ambT = setInterval(() => { if (document.hidden || document.body.classList.contains('modal')) return; spawnPetal(); if (Math.random() < .6) twinkle(); }, 1000);
+}
+function skipAll() {
+  skipped = true; document.body.classList.add('opened');
+  ['lid', 'glow', 'wrap', 'bow', 'bowL', 'bowR', 'ribh', 'ribv', 'sleeve', 'tear', ...ITEMS.map(it => it.id)].forEach(id => { const el = $(id); if (el) el.getAnimations().forEach(a => a.cancel()); });
+  document.querySelectorAll('.pc').forEach(c => { c.getAnimations().forEach(a => a.cancel()); c.style.zIndex = ''; });
+  $('fx').replaceChildren(); say('', '');
+  ['wrap', 'bow', 'ribh', 'ribv', 'sleeve'].forEach(id => $(id).hidden = true);
+  $('lid').animate([{ transform: 'translate(-470px,80px) rotate(-8deg) scale(.76)' }], { duration: 1, fill: 'forwards' }); $('lid').style.zIndex = 0;
+  $('glow').style.opacity = 0; box.classList.remove('idle');
+  ITEMS.forEach(it => { const el = $(it.id); el.animate([{ opacity: 1, transform: 'none' }], { duration: 1, fill: 'forwards' }); el.classList.add('in'); });
+  document.querySelectorAll('.pc').forEach((c, i) => { c.hidden = false; c.classList.add('on'); c.animate([{ opacity: 1, transform: `translate(${FAN[i][0]}px,${FAN[i][1]}px) rotate(${FAN[i][2]}deg)` }], { duration: 1, fill: 'forwards' }); });
+  chip.classList.remove('on'); finish();
+}
+
+function nextStep() { if (step === 0) peel(); else if (step === 1) untie(); else if (step === 2) lift(); }
+// a click while a step is still animating is remembered (not dropped), unless it is just the second half of a double-click
+function stepDone() { busy = false; if (queued > 0 && !skipped && step < 3) { queued--; nextStep(); } }
+box.addEventListener('click', e => {
+  if (document.body.classList.contains('done')) { if (e.target.closest('#lid')) openShot($('lid'), 'assets/cover.webp', '专辑封面：Wonderland · Lily', '#f2a7ba'); return; }
+  if (skipped || step > 2) return;
+  const now = performance.now(), dbl = now - stepAt < 300; stepAt = now;
+  if (busy) { if (!dbl) queued = Math.min(queued + 1, 2 - step); return; }
+  nextStep();
+});
+box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); box.click(); } });
+$('tear').addEventListener('click', tear);
+document.querySelectorAll('.pc').forEach(c => c.addEventListener('click', () => {
+  if (document.body.classList.contains('done')) { openIntern(+c.dataset.i, c); return; }
+  if (c._ready || skipped) flip(c);   // each card can be flipped as soon as it has landed
+}));
+function usePiece(p) { if (p.id === 'p-book') openBook(p); else if (p.id === 'p-id') openId(p); else if (p.id === 'p-cd') openCd(p); else if (p.id === 'p-post') openPc(p); else if (p.id === 'p-poster') openPoster(p); else toast('「' + p.dataset.n + '」内容页制作中'); }
+stage.addEventListener('click', e => { const p = e.target.closest('.piece.in'); if (p && document.body.classList.contains('done')) usePiece(p); });
+stage.addEventListener('keydown', e => { const p = e.target.closest && e.target.closest('.piece.in'); if (p && document.body.classList.contains('done') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); usePiece(p); } });
+
+/* ---- photobook: three identities ---- */
+const ph = (t, st) => `<div class="ph" style="${st || ''}">[ ${t} ]</div>`;
+const ACCTS = [
+  { p: '小红书', tag: 'AI 博主', k: 'ai', ac: '#8fd0b4', img: 'acct-xhs.webp', sub: '<span class="n">6.5k</span> 粉丝', url: 'https://xhslink.cn/o/AT7Fn5A7wxL' },
+  { p: '抖音', tag: '颜值博主', k: 'look', ac: '#f2a7ba', img: 'acct-douyin.webp', sub: '<span class="n">2.6k</span> 粉丝', url: 'https://v.douyin.com/MtFKJBHdxOA/' },
+  { p: 'B站', tag: '校园博主', k: 'campus', ac: '#ecc96a', img: 'acct-bili.webp', sub: '<span class="n">9.9k</span> 粉丝', url: 'https://b23.tv/thr2nVM' }
+];
+const SHOOTS = [{ f: 'm1', c: 'Sunlit' }, { f: 'm2', c: 'Sakura night' }, { f: 'm3', c: 'Red veil' }, { f: 'm5', c: 'Rose' }, { f: 'm6', c: 'Pink room' }];
+const VIDS = [
+  { t: '不会轻易破碎的玻璃珠', s: '第一支横版直拍', pv: '3.1万', img: 'd2t', url: 'https://www.bilibili.com/video/BV1STjF6xEqP/' },
+  { t: '我也是有自己的年末舞台了', s: 'FOCUS', pv: '1.3万', img: 'd5t', url: 'https://www.bilibili.com/video/BV15oBzBwEj9/' },
+  { t: '期末暂停 我先来当爱豆了', s: '舞台直拍', pv: '7269', img: 'd4t', url: 'https://www.bilibili.com/video/BV169TizqEpq/' }
+];
+const CHAPTERS = [
+  { n: '01', zh: '万粉博主', en: 'Content Creator', note: '合计 1.9万 粉丝', img: 'c1', op: '50% 38%',
+    r: () => '<p class="rh">三个账号 · 点开看大图</p><div class="shots">' + ACCTS.map((a, i) => `<figure class="shot" style="--ac:${a.ac};--rot:${[-2.5, 1.5, -1.5][i]}deg"><button type="button" class="shotb" data-i="${i}" aria-label="${a.p}主页截图，点开看大图"><img src="assets/${a.img}" alt=""></button><figcaption><b>${a.p}<span class="tag ${a.k}">${a.tag}</span></b><small>${a.sub}</small></figcaption></figure>`).join('') + '</div>' },
+  { n: '02', zh: '小模特', en: 'Model', note: '胶片 · 人像 · 花园', img: 'm4', op: '50% 22%',
+    r: () => '<p class="rh">拍摄作品 · 点开看大图</p><div class="polas">' + SHOOTS.map((t, i) => `<button type="button" class="pola2" data-src="${t.f}" style="--rot:${[-4, 3, -2, 3, -3][i]}deg" aria-label="拍摄作品：${t.c}，点开看大图"><span class="tape"></span><img src="assets/${t.f}t.webp" alt=""><i>${t.c}</i></button>`).join('') + '</div>' },
+  { n: '03', zh: 'K-pop 舞蹈人', en: 'K-pop Dancer', note: '翻跳 · 舞台 · 直拍', img: 'd5', op: '50% 18%',
+    r: () => '<p class="rh">跳舞照片 · 点开看大图</p>' +
+      `<div class="film">${[1, 2, 3].map(i => `<button type="button" class="frm" data-src="d${i}" aria-label="舞台直拍截图 ${i}，点开看大图"><img src="assets/d${i}t.webp" alt=""></button>`).join('')}</div>` +
+      '<p class="rh vh">舞台直拍 · 点击观看</p><div class="vids">' + VIDS.map(v => `<a class="vid" href="${v.url}" target="_blank" rel="noopener"><span class="th"><img src="assets/${v.img}.webp" alt=""></span><span><b>${v.t}</b><small>${v.s}</small></span><span class="pv">▶ ${v.pv}<small>播放</small></span></a>`).join('') + '</div>' }
+];
+let chap = 0, bookFrom = null, turning = false;
+function renderChap(i) {
+  const c = CHAPTERS[i];
+  $('pl').innerHTML = `<img class="lp" src="assets/${c.img}.webp" alt="" style="object-position:${c.op}"><div class="lcap"><p class="ch">Chapter ${c.n} · 多重身份</p><h2>${c.zh}</h2><p class="en">${c.en}</p><p class="note">${c.note}</p></div><span class="pno l">P.${String(i * 2 + 1).padStart(2, '0')}</span>`;
+  $('pr').innerHTML = `<span class="phd">Wonderland · Photobook</span><div class="rin">${c.r()}</div><span class="pno r">P.${String(i * 2 + 2).padStart(2, '0')}</span>`;
+  [...$('btabs').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+}
+async function goChap(i) {
+  if (i === chap || turning) return;
+  if (MOBILE) { chap = i; renderChap(i); $('bookv').scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  turning = true;
+  const fwd = i > chap, t = document.createElement('div');
+  t.className = 'turn'; t.style.left = fwd ? '50%' : '0'; t.style.transformOrigin = fwd ? 'left center' : 'right center';
+  $('spread').appendChild(t);
+  const a = t.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${fwd ? -180 : 180}deg)` }], { duration: 760 * T, easing: 'cubic-bezier(.4,0,.2,1)' });
+  await sleep(380); chap = i; renderChap(i);
+  await a.finished; t.remove(); turning = false;
+}
+[...$('btabs').children].forEach((b, i) => b.addEventListener('click', () => goChap(i)));
+function openBook(from) {
+  bookFrom = from; chap = 0; renderChap(0);
+  const v = $('bookv'); clearTimeout(v._ht); v.hidden = false; requestAnimationFrame(() => v.classList.add('on'));
+  $('bclose').focus({ preventScroll: true });
+}
+function closeBook() {
+  const v = $('bookv'); v.classList.remove('on');
+  v._ht = setTimeout(() => { if (!v.classList.contains('on')) v.hidden = true; }, 200 * T);
+  if (bookFrom) bookFrom.focus({ preventScroll: true });
+}
+$('bclose').addEventListener('click', closeBook);
+/* ---- account screenshots: enlarge ---- */
+let shotFrom = null;
+function openShot(from, src, alt, ac, url, label) {
+  shotFrom = from; $('shotimg').src = src; $('shotimg').alt = alt;
+  $('shotbox').style.setProperty('--ac', ac);
+  $('shotgo').hidden = !url; if (url) { $('shotgo').href = url; $('shotgo').textContent = label; }
+  $('shotv').hidden = false; $('shotclose').focus({ preventScroll: true });
+}
+$('pr').addEventListener('click', e => {
+  const b = e.target.closest('.shotb');
+  if (b) { const a = ACCTS[+b.dataset.i]; openShot(b, 'assets/' + a.img, a.p + '主页截图', a.ac, a.url, '去' + a.p + '主页 →'); return; }
+  const q = e.target.closest('.pola2, .frm');
+  if (q) openShot(q, 'assets/' + q.dataset.src + '.webp', q.classList.contains('frm') ? '舞台直拍截图' : '照片', '#f2a7ba');
+});
+function closeShot() { $('shotv').hidden = true; if (shotFrom) shotFrom.focus({ preventScroll: true }); }
+$('shotclose').addEventListener('click', closeShot);
+$('shotv').addEventListener('click', e => { if (e.target === $('shotv')) closeShot(); });
+addEventListener('keydown', e => { if (!$('shotv').hidden && e.key === 'Escape') { e.stopImmediatePropagation(); closeShot(); } }, true);
+/* ---- ID card: AI self-media ---- */
+let idFrom = null;
+const idv = $('idv'), idflip = $('idflip');
+function flipId() { idflip.classList.toggle('back'); idflip.setAttribute('aria-pressed', idflip.classList.contains('back')); }
+function openId(from) {
+  idFrom = from; idflip.classList.remove('back'); idflip.setAttribute('aria-pressed', 'false');
+  clearTimeout(idv._ht); idv.hidden = false; requestAnimationFrame(() => idv.classList.add('on'));
+  idflip.focus({ preventScroll: true });
+}
+function closeId() {
+  idv.classList.remove('on'); idv._ht = setTimeout(() => { if (!idv.classList.contains('on')) idv.hidden = true; }, 200 * T);
+  if (idFrom) idFrom.focus({ preventScroll: true });
+}
+idflip.addEventListener('click', e => { const t = e.target.closest('.sbt'); if (t) { openShot(t, 'assets/' + t.dataset.src + '.webp', '代表作截图', '#f2a7ba'); return; } if (!e.target.closest('a, button')) flipId(); });
+idflip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === idflip) { e.preventDefault(); flipId(); } });
+$('idclose').addEventListener('click', closeId);
+/* ---- CD: AI projects tracklist ---- */
+let cdFrom = null;
+function openCd(from) { cdFrom = from; const v = $('cdv'); clearTimeout(v._ht); v.hidden = false; requestAnimationFrame(() => v.classList.add('on')); $('cdclose').focus({ preventScroll: true }); }
+function closeCd() { const v = $('cdv'); v.classList.remove('on'); v._ht = setTimeout(() => { if (!v.classList.contains('on')) v.hidden = true; }, 200 * T); if (cdFrom) cdFrom.focus({ preventScroll: true }); }
+$('cdclose').addEventListener('click', closeCd);
+/* ---- postcard: contact ---- */
+let pcFrom = null;
+const pcflip = $('pcflip');
+function flipPc() { pcflip.classList.toggle('back'); pcflip.setAttribute('aria-pressed', pcflip.classList.contains('back')); }
+function openPc(from) { pcFrom = from; pcflip.classList.remove('back'); pcflip.setAttribute('aria-pressed', 'false'); const v = $('pcv'); clearTimeout(v._ht); v.hidden = false; requestAnimationFrame(() => v.classList.add('on')); pcflip.focus({ preventScroll: true }); }
+function closePc() { const v = $('pcv'); v.classList.remove('on'); v._ht = setTimeout(() => { if (!v.classList.contains('on')) v.hidden = true; }, 200 * T); if (pcFrom) pcFrom.focus({ preventScroll: true }); }
+pcflip.addEventListener('click', e => { if (!e.target.closest('a')) flipPc(); });
+pcflip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === pcflip) { e.preventDefault(); flipPc(); } });
+$('pcclose').addEventListener('click', closePc);
+$('pcv').addEventListener('click', e => { if (e.target === $('pcv')) closePc(); });
+addEventListener('keydown', e => { if (!$('pcv').hidden && e.key === 'Escape') closePc(); });
+$('cdv').addEventListener('click', e => { if (e.target === $('cdv')) closeCd(); });
+addEventListener('keydown', e => { if (!$('cdv').hidden && e.key === 'Escape') closeCd(); });
+idv.addEventListener('click', e => { if (e.target === idv) closeId(); });
+addEventListener('keydown', e => { if (!idv.hidden && e.key === 'Escape') closeId(); });
+$('bookv').addEventListener('click', e => { if (e.target === $('bookv')) closeBook(); });
+addEventListener('keydown', e => {
+  if ($('bookv').hidden || !$('shotv').hidden) return;
+  if (e.key === 'Escape') closeBook();
+  else if (e.key === 'ArrowRight') goChap(Math.min(2, chap + 1));
+  else if (e.key === 'ArrowLeft') goChap(Math.max(0, chap - 1));
+});
+/* ---- poster: about Lily ---- */
+let psFrom = null;
+function openPoster(from) { psFrom = from; const v = $('psv'); clearTimeout(v._ht); clearTimeout(v._st); v.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('on'))); v._st = setTimeout(() => v.classList.contains('on') && v.classList.add('settled'), 800 * T); $('psclose').focus({ preventScroll: true }); }
+function closePoster() { const v = $('psv'); clearTimeout(v._st); v.classList.remove('on', 'settled'); v._ht = setTimeout(() => { if (!v.classList.contains('on')) v.hidden = true; }, 200 * T); if (psFrom) psFrom.focus({ preventScroll: true }); }
+$('psclose').addEventListener('click', closePoster);
+$('psv').addEventListener('click', e => { if (e.target === $('psv')) closePoster(); });
+addEventListener('keydown', e => { if (!$('psv').hidden && e.key === 'Escape') closePoster(); });
+
+/* ---- photocard detail: internships ---- */
+const INTERN = [
+  { co: '美团', dept: '点评事业部 · 酒旅产品', role: '产品运营', time: '2026.01 – 2026.04', frame: 'frame-a', img: 'i2', op: '40% 50%', tint: '#f9ecbf', cap: ['51.59%', '89.11%'], win: [18.76, 19.52, 17.95, 21.06],
+    ov: '以意向 UV 和 GTV 为核心指标，通过营销 + 用增策略，持续透传「上点评买门票」的用户心智，提升点评景点渗透。',
+    pts: ['营销节点大促', '头部景点运营', '用户增长', 'AI 提效'] },
+  { co: '小红书', dept: '商业部 · 营销实验室', role: 'AI 产品', time: '2026.06 – 2026.09', frame: 'frame-b', img: 'i3', op: '44% 40%', tint: '#f8d3dd', cap: ['50.11%', '88.97%'], win: [17.81, 19.55, 18.02, 20.97],
+    ov: '围绕「看见用户」，帮助品牌识别有效种草路径，并通过数据分析与 AI 产品化，把用户信号转化为可复用的洞察工具。',
+    pts: ['评论区洞察产品化', 'TGI 视觉偏好分析'] },
+  { co: '得物', dept: '社区部 · 美妆品类', role: '垂类运营', time: '2025.06 – 2025.09', frame: 'frame-c', img: 'i1', op: '56% 50%', tint: '#d5e9df', cap: ['48.64%', '88.75%'], win: [18.15, 19.40, 18.15, 21.06],
+    ov: '以有效阅读 PV 和可分发内容数为核心指标，围绕美妆品类内容供需错配问题，提升社区优质内容供给与有效阅读效率。',
+    pts: ['内容生态构建', '创作者分层运营', '营销节点操盘'] }
+];
+const inflip = $('inflip'), inwrap = $('inwrap');
+let inIdx = 0, inFrom = null, inBusy = false, inCloseAfter = false;
+function renderIntern(i) {
+  inIdx = i; const d = INTERN[i], tk = 'Track 0' + (i + 1);
+  const w = $('inwin'); [['--l', 0], ['--t', 1], ['--r', 2], ['--b', 3]].forEach(([k, j]) => w.style.setProperty(k, d.win[j] + '%'));
+  w.style.setProperty('--op', d.op);
+  const f = inflip.querySelector('.inf'); f.style.setProperty('--cx', d.cap[0]); f.style.setProperty('--cy', d.cap[1]);
+  $('inimg').src = 'assets/' + d.img + '.webp'; $('inimg').alt = '在' + d.co + '实习的照片';
+  $('inframe').src = 'assets/' + d.frame + '.webp';
+  $('intk').textContent = tk; $('inco2').textContent = d.co;
+  $('inb').style.setProperty('--tint', d.tint);
+  $('ink').textContent = tk + ' · Internship'; $('inco').textContent = d.co; $('inrole').textContent = d.role;
+  $('indept').textContent = d.dept; $('intime').textContent = d.time; $('inov').textContent = d.ov;
+  $('inpts').innerHTML = d.pts.map(p => Array.isArray(p) ? `<a href="${p[1]}" target="_blank" rel="noopener">${p[0]}</a>` : `<span>${p}</span>`).join('');
+  $('inv').setAttribute('aria-label', '实习小卡：' + d.co);
+}
+function setInFace(back) {
+  inflip.classList.toggle('back', back); inflip.setAttribute('aria-pressed', back ? 'true' : 'false');
+  $('inhintb').textContent = back ? '点击小卡翻回正面' : '点击小卡看实习内容';
+}
+// jump to a face without the CSS flip transition firing
+function snapInFace(back) { inflip.style.transition = 'none'; setInFace(back); void inflip.offsetWidth; requestAnimationFrame(() => { inflip.style.transition = ''; }); }
+// where the small card sits, in the enlarged card's own coordinates
+function fromPose(from, i) {
+  const t = inwrap.getBoundingClientRect(), r = from.getBoundingClientRect(), k = t.width / inwrap.offsetWidth;
+  const kFrom = MOBILE ? 1 : k;   // desktop cards share the stage scale; phone cards are unscaled
+  const dx = (r.left + r.width / 2 - (t.left + t.width / 2)) / k, dy = (r.top + r.height / 2 - (t.top + t.height / 2)) / k;
+  const rot = from.dataset.rot != null ? +from.dataset.rot : FAN[i][2];
+  return `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${from.offsetWidth * kFrom / (inwrap.offsetWidth * k)})`;
+}
+async function openIntern(i, from) {
+  if (inBusy) return; inBusy = true; inFrom = from; inCloseAfter = false;
+  renderIntern(i); snapInFace(false);
+  const v = $('inv'); v.hidden = false; void v.offsetWidth; v.classList.add('on');
+  if (reduce || !from) { snapInFace(true); v.classList.add('settled'); inBusy = false; inflip.focus({ preventScroll: true }); return; }
+  const pose = fromPose(from, i); from.style.visibility = 'hidden';
+  const fly = inwrap.animate([{ transform: pose }, { transform: 'translateY(-26px) scale(1.04)', offset: .62 }, { transform: 'none' }], { duration: 820 * T, easing: 'cubic-bezier(.3,.8,.3,1)' });
+  const turn = inflip.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }], { duration: 820 * T, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+  await fly.finished; snapInFace(true); turn.cancel();
+  inBusy = false;
+  if (inCloseAfter) { closeIntern(); return; }   // Esc / outside click during the flight
+  v.classList.add('settled'); inflip.focus({ preventScroll: true });
+}
+async function closeIntern() {
+  if (inBusy) { if ($('inv').classList.contains('on')) inCloseAfter = true; return; }
+  inBusy = true;
+  const v = $('inv'), from = inFrom; v.classList.remove('on', 'settled');
+  if (!reduce && from) {
+    const pose = fromPose(from, inIdx), wasBack = inflip.classList.contains('back');
+    const fly = inwrap.animate([{ transform: 'none' }, { transform: pose }], { duration: 560 * T, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+    let turn = null;
+    if (wasBack) { inflip.style.transition = 'none'; turn = inflip.animate([{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(0deg)' }], { duration: 560 * T, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }); }
+    await fly.finished;
+    v.hidden = true; from.style.visibility = ''; fly.cancel(); if (turn) turn.cancel(); snapInFace(false);
+  } else { await sleep(250); v.hidden = true; if (from) from.style.visibility = ''; }
+  inBusy = false; if (from) from.focus({ preventScroll: true });
+}
+inflip.addEventListener('click', e => { if (!inBusy && !e.target.closest('a')) setInFace(!inflip.classList.contains('back')); });
+inflip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === inflip && !inBusy) { e.preventDefault(); setInFace(!inflip.classList.contains('back')); } });
+$('inclose').addEventListener('click', closeIntern);
+$('inv').addEventListener('click', e => { if (e.target === $('inv')) closeIntern(); });
+addEventListener('keydown', e => { if (!$('inv').hidden && e.key === 'Escape') closeIntern(); });
+/* ---- keep body.modal in sync with whichever view is open ---- */
+const VIEWS = ['bookv', 'idv', 'cdv', 'pcv', 'psv', 'inv', 'shotv'].map($).filter(Boolean);
+const syncModal = () => document.body.classList.toggle('modal', VIEWS.some(v => !v.hidden));
+new MutationObserver(syncModal).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+/* ---- decode the big images of every view ahead of time, so the first open does not stutter ---- */
+function predecode() {
+  const list = ['poster-l', 'inner', 'post-front2', 'post-back2', 'idcard3', 'obs-cover', 'cover', 'i1', 'i2', 'i3', 'frame-a', 'frame-b', 'frame-c', 'c1', 'm4', 'd5', 'sticker'];
+  let k = 0; const next = () => { if (k >= list.length) return; const im = new Image(); im.src = 'assets/' + list[k++] + '.webp'; (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 30)); };
+  (window.requestIdleCallback || (f => setTimeout(f, 300)))(next);
+}
+/* ---- background music: starts with the first unboxing click (browsers block sound before any click) ---- */
+const bgm = $('bgm'), bgmBtn = $('bgmBtn'), BGM_VOL = .42;
+let bgmOn = false, bgmFade = 0;
+const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+function fadeTo(target, ms, done) {
+  cancelAnimationFrame(bgmFade); const from = bgm.volume, t0 = performance.now();
+  const step = n => { const k = Math.min(1, (n - t0) / ms); bgm.volume = Math.min(1, Math.max(0, from + (target - from) * k)); if (k < 1) bgmFade = requestAnimationFrame(step); else if (done) done(); };
+  bgmFade = requestAnimationFrame(step);
+}
+function setBgmUi(on) { bgmOn = on; bgmBtn.classList.toggle('playing', on); bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); bgmBtn.setAttribute('aria-label', '背景音乐《Wonderland Waltz》：点击' + (on ? '暂停' : '播放')); }
+function playBgm() {
+  if (bgmBtn.hidden) return;
+  const t = parseFloat(ss.get('bgmT')); if (t && !bgm.currentTime) { try { bgm.currentTime = t; } catch (e) {} }
+  bgm.volume = 0; const p = bgm.play();
+  if (p) p.then(() => { setBgmUi(true); fadeTo(BGM_VOL, 1600); }).catch(() => setBgmUi(false)); else { setBgmUi(true); fadeTo(BGM_VOL, 1600); }
+}
+function pauseBgm() { setBgmUi(false); fadeTo(0, 500, () => bgm.pause()); }
+function autoBgm() { if (!bgmOn && ss.get('bgmMuted') !== '1') playBgm(); }
+bgmBtn.addEventListener('click', () => { if (bgmOn) { ss.set('bgmMuted', '1'); pauseBgm(); } else { ss.set('bgmMuted', '0'); playBgm(); } });
+// only show the button when the track is actually there
+bgm.addEventListener('loadedmetadata', () => { bgmBtn.hidden = false; });
+if (bgm.readyState >= 1) bgmBtn.hidden = false;   // metadata may already be in before this script runs
+bgm.addEventListener('error', () => { bgmBtn.hidden = true; setBgmUi(false); });
+box.addEventListener('click', autoBgm, true); $('skip').addEventListener('click', autoBgm, true);
+let bgmWasOn = false;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { bgmWasOn = bgmOn; if (bgmOn) { bgm.pause(); setBgmUi(false); } } else if (bgmWasOn) playBgm(); });
+addEventListener('pagehide', () => ss.set('bgmT', String(bgm.currentTime || 0)));
+/* ---- phone booklet ---- */
+if (MOBILE) {
+  const root = document.documentElement.style;
+  const fitViews = () => {
+    const w = innerWidth, h = innerHeight;
+    root.setProperty('--mzi', Math.min(1, (w - 24) / 650).toFixed(3));
+    root.setProperty('--mzp', Math.min(1, (w - 24) / 720).toFixed(3));
+    root.setProperty('--msi', Math.min(1, (w - 40) / 400, (h - 170) / 635).toFixed(3));
+  };
+  fitViews(); addEventListener('resize', fitViews);
+  // the three photocards, built from the same data as the big cards
+  const ROT = [-6, 0, 6];
+  $('mcards').innerHTML = INTERN.map((d, i) => `<button class="mpc" type="button" data-i="${i}" data-rot="${ROT[i]}" style="--r:${ROT[i]}deg" aria-label="小卡：${d.co}，点开翻面看实习">` +
+    `<span class="win" style="--l:${d.win[0]}%;--t:${d.win[1]}%;--r2:${d.win[2]}%;--b:${d.win[3]}%;--op:${d.op}"><img src="assets/${d.img}t.webp" alt=""></span>` +
+    `<img src="assets/${d.frame}.webp" alt=""><span class="cap" style="--cx:${d.cap[0]};--cy:${d.cap[1]}"><em>Track 0${i + 1}</em>${d.co}</span></button>`).join('');
+  const OPEN = { cover: el => openShot(el, 'assets/cover.webp', '专辑封面：Wonderland · Lily', '#f2a7ba'), poster: openPoster, cd: openCd, id: openId, book: openBook, post: openPc };
+  $('mob').addEventListener('click', e => {
+    autoBgm();
+    const c = e.target.closest('.mpc'); if (c) { openIntern(+c.dataset.i, c); return; }
+    const o = e.target.closest('[data-open]'); if (o && OPEN[o.dataset.open]) OPEN[o.dataset.open](o);
+  });
+  // sections drift in as they scroll into view
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('vis'); io.unobserve(en.target); } }), { threshold: .18 });
+  document.querySelectorAll('.msec').forEach(sec => reduce ? sec.classList.add('vis') : io.observe(sec));
+  // one close button serves every view (each view already closes on Escape)
+  $('mclose').addEventListener('click', () => dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })));
+  predecode();
+}
+document.querySelectorAll('.ctl').forEach(b => b.addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(0) + '%'); }));
+$('skip').addEventListener('click', () => { if (document.body.classList.contains('done')) location.reload(); else skipAll(); });
+}
+</script>
+</body>
+</html>

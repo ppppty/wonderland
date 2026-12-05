@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#879fe1" />
+<title>EchoU · 触手可及的虚拟 | Demo Showcase</title>
+<style>
+  :root{
+    --ink:#5a68a6;
+    --ink-soft:#7f8dc4;
+    --blue:#8fa9e8;
+    --blue-deep:#637bbd;
+    --lilac:#c9c5f4;
+    --pink:#efd6f3;
+    --paper:#f1f2ff;
+    --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+    /* 技术屏配色（梦境蓝紫 · 磨砂白玻璃，文字用深墨蓝保证可读） */
+    --t-panel:rgba(255,255,255,.42);
+    --t-panel2:rgba(255,255,255,.55);
+    --t-line:rgba(255,255,255,.6);
+    --t-ink:#2b3566;
+    --t-sub:#3d4880;
+    --t-dim:#5b64a0;
+    --brand:#6a54c4;--brand2:#c0508e;--ok:#2f9a72;--warn:#b07a1e;--cool:#4a63b8;
+    --t-grad:linear-gradient(100deg,#ffe6fb,#c9d6ff 45%,#a9c4ff);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;width:100%;height:100%;}
+  body{
+    color:var(--ink);
+    font-family:"Avenir Next","PingFang SC","Hiragino Sans GB",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background:#0b0c18;
+  }
+  /* ============ 整页吸附翻动 ============ */
+  .deck{
+    height:100dvh;
+    overflow-y:scroll;overflow-x:hidden;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+  }
+  .deck::-webkit-scrollbar{display:none;}
+  .deck{scrollbar-width:none;}
+  section{
+    position:relative;width:100%;height:100dvh;overflow:hidden;
+    scroll-snap-align:start;scroll-snap-stop:always;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+
+  /* ============ 卡册同款场景背景 ============ */
+  .dream-bg{
+    background:
+      radial-gradient(circle at 13% 18%, rgba(255,255,255,.82) 0 1px, transparent 2px),
+      radial-gradient(circle at 82% 22%, rgba(255,226,249,.62) 0 1.5px, transparent 3px),
+      radial-gradient(circle at 72% 84%, rgba(255,255,255,.68) 0 1px, transparent 2px),
+      radial-gradient(circle at 33% 62%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+      linear-gradient(145deg, #7189ca, #b8c8f4 48%, #98afe8);
+    background-size:140px 140px,220px 220px,170px 170px,190px 190px,auto;
+  }
+  .aurora{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(6px);}
+  .aurora i:nth-child(1){width:44vw;height:44vw;left:-12vw;bottom:-10vw;background:radial-gradient(circle,rgba(250,212,240,.5),transparent 67%);}
+  .aurora i:nth-child(2){width:40vw;height:40vw;right:-8vw;top:6vh;background:radial-gradient(circle,rgba(208,250,255,.48),transparent 70%);}
+  .aurora i:nth-child(3){width:30vw;height:30vw;left:50vw;bottom:4vh;background:radial-gradient(circle,rgba(226,207,255,.42),transparent 68%);}
+
+  /* ============ 通用进屏动画（吸附时由 JS 触发 .live） ============ */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
+  section.live .reveal{opacity:1;transform:none;}
+  section.live .reveal.d1{transition-delay:.12s;} section.live .reveal.d2{transition-delay:.24s;}
+  section.live .reveal.d3{transition-delay:.36s;} section.live .reveal.d4{transition-delay:.48s;}
+  section.live .reveal.d5{transition-delay:.6s;} section.live .reveal.d6{transition-delay:.72s;}
+
+  .brandmark{position:absolute;top:30px;left:50%;transform:translateX(-50%);z-index:5;
+    font-family:var(--serif);font-size:19px;letter-spacing:.5em;color:#dfe6ff;opacity:.9;text-indent:.5em;}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.4em;
+    color:#f3f0ff;opacity:.82;margin-bottom:16px;}
+  .kicker::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6;}
+  .sec-head{position:relative;z-index:3;text-align:center;padding:0 6vw;}
+  .sec-head h2{font-family:var(--serif);font-weight:600;color:#f8f9ff;margin:0;
+    font-size:clamp(24px,3.2vw,42px);line-height:1.32;letter-spacing:.01em;text-shadow:0 3px 26px rgba(70,90,170,.5);}
+  .sec-head p{margin:16px auto 0;max-width:760px;color:#eef1ff;opacity:.9;font-size:clamp(14px,1.3vw,17px);line-height:1.85;}
+
+  /* =================================================================
+     第 1 屏 · 开场
+  ================================================================= */
+  #intro{background:radial-gradient(ellipse at 50% 42%,#1a1c34 0%,#0b0c18 72%);}
+  #intro .whispers{position:absolute;inset:0;z-index:1;}
+  #intro .whispers span{
+    position:absolute;white-space:nowrap;
+    left:0;top:0;transform:translate(-50%,-50%);            /* 以 x/y 为中心点 */
+    font-size:var(--fs,17px);
+    color:rgba(219,227,255,var(--op,.5));
+    opacity:0;
+    filter:blur(.3px);
+    animation:whisperIn 1.6s forwards, whisperFloat var(--fl,9s) ease-in-out infinite;
+  }
+  /* 大字＝诗性歌词：衬线体、字间距、微光 */
+  #intro .whispers span.hero{
+    font-family:var(--serif);letter-spacing:.06em;
+    color:rgba(235,240,255,var(--op,.8));
+    text-shadow:0 2px 22px rgba(150,175,255,.4);
+  }
+  @keyframes whisperIn{
+    0%{opacity:0;transform:translate(-50%,calc(-50% + 16px)) scale(.97);filter:blur(3px);}
+    100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(.3px);}
+  }
+  @keyframes whisperFloat{0%,100%{margin-top:0;}50%{margin-top:-10px;}}
+  #intro.dim .whispers span{opacity:.06 !important;filter:blur(4px);transition:opacity 2.2s ease,filter 2.2s ease;}
+
+  #intro .finale{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;z-index:3;text-align:center;
+    pointer-events:none;padding:0 7vw;
+  }
+  /* 金句区暗晕背板：dim 后从中心透出，让金句更“浮”起来 */
+  #intro .finale::before{
+    content:"";position:absolute;left:50%;top:50%;width:78vw;height:52vh;
+    transform:translate(-50%,-50%);z-index:-1;
+    background:radial-gradient(ellipse at center,rgba(11,12,24,.92) 0%,rgba(11,12,24,.6) 45%,transparent 72%);
+    opacity:0;transition:opacity 2s ease;
+  }
+  #intro .finale.show::before{opacity:1;}
+  /* “如果” 与主句分别丝滑上浮，错峰出现 */
+  #intro .finale .small,#intro .finale h1{
+    opacity:0;transform:translateY(26px);
+    transition:opacity 2s cubic-bezier(.22,.68,.24,1),transform 2s cubic-bezier(.22,.68,.24,1);
+  }
+  #intro .finale.show .small{opacity:1;transform:none;transition-delay:.15s;}
+  #intro .finale.show h1{opacity:1;transform:none;transition-delay:.75s;}
+  #intro .finale .small{font-size:clamp(15px,1.6vw,20px);letter-spacing:.4em;color:#aeb9ee;margin-bottom:30px;}
+  #intro .finale h1{
+    font-family:var(--serif);font-weight:600;margin:0;line-height:1.5;
+    font-size:clamp(26px,4.4vw,58px);
+    color:#f8f9ff;text-shadow:0 4px 44px rgba(150,175,255,.55);
+  }
+  #intro .finale h1 .hl{
+    background:linear-gradient(100deg,#ffe6fb,#c9d6ff 45%,#a9c4ff);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+
+  /* =================================================================
+     第 2 屏 · 主 Demo 流程（三台错落）
+  ================================================================= */
+  #flow{height:auto;min-height:100dvh;overflow:visible;padding:clamp(38px,5vh,68px) 0;}
+  #flow .sec-head{margin-bottom:clamp(18px,3vh,32px);}
+  .phones{position:relative;z-index:3;width:min(900px,84vw);
+    display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,3vw,46px);}
+  .phone{position:relative;flex:0 1 228px;width:min(228px,24dvh);max-width:min(228px,24dvh);text-align:center;}
+  .phone img{width:100%;height:auto;display:block;border-radius:34px;
+    filter:drop-shadow(0 22px 40px rgba(38,50,110,.42));
+    animation:phoneFloat 6s ease-in-out infinite;}
+  .phone::before{content:"";position:absolute;inset:6% 10% 8%;border-radius:38px;z-index:-1;
+    background:radial-gradient(circle at 50% 30%,rgba(207,222,255,.6),transparent 70%);filter:blur(26px);}
+  .phone .step{margin-top:14px;color:#f8f9ff;}
+  .phone .step b{display:block;font-family:var(--serif);font-size:clamp(15px,1.5vw,19px);margin-bottom:4px;}
+  .phone .step em{font-style:normal;font-size:12.5px;color:#e7ecff;opacity:.8;letter-spacing:.05em;}
+  .phone .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);color:#f8f9ff;font-size:13px;margin-bottom:10px;backdrop-filter:blur(4px);}
+  .phone:nth-child(1){transform:translateY(10px) rotate(-3deg);}
+  .phone:nth-child(2){transform:translateY(-10px) rotate(0deg);z-index:4;}
+  .phone:nth-child(3){transform:translateY(10px) rotate(3deg);}
+  .phone:nth-child(2) img{animation-delay:-2s;}
+  .phone:nth-child(3) img{animation-delay:-4s;}
+  @keyframes phoneFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-11px);}}
+  /* 进屏：保留错落角度 */
+  section.live .phone.reveal{transform:translateY(10px) rotate(-3deg);}
+  section.live .phone.reveal:nth-child(2){transform:translateY(-10px) rotate(0deg);}
+  section.live .phone.reveal:nth-child(3){transform:translateY(10px) rotate(3deg);}
+  .phone.reveal{opacity:0;}
+
+  .arrow{position:relative;z-index:3;align-self:center;color:#eef1ff;opacity:.6;font-size:26px;margin:0 -6px 60px;}
+
+  /* =================================================================
+     第 3 屏 · 聊天（放大，两段轮播）
+  ================================================================= */
+  .chat-stage{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;
+    gap:clamp(40px,6vw,88px);width:min(1040px,90vw);}
+  .chat-phone{position:relative;flex:0 0 auto;width:min(300px,38vw);
+    aspect-ratio:818/1300;overflow:hidden;border-radius:32px;
+    box-shadow:0 26px 52px rgba(38,50,110,.5);}
+  .chat-phone .glow{position:absolute;inset:-6% -4%;border-radius:44px;z-index:0;
+    background:radial-gradient(circle at 50% 30%,rgba(210,224,255,.55),transparent 70%);filter:blur(34px);}
+  .chat-phone .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;z-index:1;}
+  .chat-phone .slide video{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+  .chat-phone .slide.on{opacity:1;}
+  .chat-copy{flex:1 1 0;max-width:490px;color:#f8f9ff;}
+  .chat-copy .kicker{margin-bottom:12px;}
+  .chat-copy .htitle{font-family:var(--serif);font-weight:600;color:#f8f9ff;margin:0 0 22px;
+    font-size:clamp(24px,3vw,40px);line-height:1.3;text-shadow:0 3px 26px rgba(70,90,170,.5);}
+  .chat-copy .big{font-family:var(--serif);font-size:clamp(20px,2.3vw,30px);line-height:1.5;margin:0 0 20px;text-shadow:0 3px 24px rgba(60,80,170,.5);}
+  .chat-copy .big .em{background:linear-gradient(100deg,#f8f9ff,#dfe6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .chat-copy .chat-txt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:16px;padding:18px 22px;backdrop-filter:blur(6px);}
+  .chat-copy p{margin:0 0 12px;font-size:clamp(13.5px,1.35vw,16px);line-height:1.85;color:#eef1ff;opacity:.95;}
+  .chat-copy p:last-child{margin-bottom:0;}
+  .chat-copy .quote{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.16);
+    font-style:italic;color:#f8f9ff;font-size:clamp(15px,1.6vw,18px);}
+  .dots{display:flex;gap:10px;margin-top:24px;}
+  .dots b{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:.3s;}
+  .dots b.on{background:#f8f9ff;width:22px;border-radius:5px;}
+
+  /* =================================================================
+     技术叙事：四屏、四种版式。内容多时自然增高，永不裁切。
+  ================================================================= */
+  .tech{height:auto;min-height:100dvh;overflow:visible;justify-content:center;padding:clamp(56px,7vh,84px) 0;}
+  .tech .inner{position:relative;z-index:3;width:min(1180px,calc(100vw - 96px));min-width:0;}
+  .tech .section-copy{max-width:900px;margin-bottom:clamp(26px,4vh,42px);}
+  .tech .section-copy h2{font-family:var(--serif);font-size:clamp(30px,3.5vw,48px);line-height:1.22;
+    color:var(--t-ink);font-weight:600;letter-spacing:-.025em;margin:0;}
+  .tech .section-copy .grad{color:#a23f7d;}
+  .tech .lead{margin:14px 0 0;max-width:760px;color:var(--t-sub);font-size:clamp(13px,1.2vw,16px);line-height:1.75;}
+  .tech .lead b{color:var(--t-ink);font-weight:650;}
+
+  /* 总览：一句架构公式 */
+  .arch-intro{max-width:980px;}
+  .arch-intro h2{font-family:var(--serif);font-size:clamp(36px,4.9vw,68px);line-height:1.16;color:#f8f9ff;
+    text-shadow:0 4px 30px rgba(62,77,150,.26);font-weight:600;letter-spacing:-.035em;margin:0;}
+  .arch-intro .accent{color:#9f3e7b;}
+  .arch-intro p{margin:18px 0 0;max-width:720px;color:var(--t-sub);font-size:clamp(14px,1.25vw,17px);line-height:1.75;}
+  .arch-equation{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:center;margin-top:clamp(34px,5vh,52px);}
+  .arch-unit{min-height:150px;padding:20px 24px;border-left:1px solid rgba(43,53,102,.22);display:flex;flex-direction:column;justify-content:center;}
+  .arch-unit strong{font-family:var(--serif);font-size:clamp(40px,5vw,70px);line-height:1;color:var(--t-ink);font-weight:500;}
+  .arch-unit b{font-size:17px;color:var(--t-ink);margin-top:10px;}
+  .arch-unit span{font-size:12px;color:var(--t-sub);margin-top:6px;line-height:1.5;}
+  .arch-arrow{text-align:center;color:#7458bd;font-size:30px;}
+  .arch-rule{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:24px;background:rgba(43,53,102,.14);border-radius:16px;overflow:hidden;}
+  .arch-rule div{background:rgba(255,255,255,.45);padding:18px 22px;color:var(--t-sub);font-size:12.5px;line-height:1.6;}
+  .arch-rule b{display:block;color:var(--t-ink);font-size:14px;margin-bottom:3px;}
+
+  /* Context：左侧五层知识谱，右侧注入路径 */
+  .context-layout{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(34px,5vw,72px);align-items:center;}
+  .knowledge-stack{display:grid;gap:7px;}
+  .knowledge-row{display:grid;grid-template-columns:56px 92px 1fr auto;align-items:center;min-height:58px;
+    background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.62);border-radius:14px;overflow:hidden;
+    box-shadow:0 10px 26px rgba(48,62,130,.10);}
+  .knowledge-row .code{align-self:stretch;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.34);color:var(--t-ink);font-weight:750;}
+  .knowledge-row .name{font-size:12px;color:var(--t-dim);padding-left:14px;}
+  .knowledge-row .meaning{padding:10px 14px;color:var(--t-sub);font-size:12px;line-height:1.45;}
+  .knowledge-row .meaning b{display:block;color:var(--t-ink);font-size:13.5px;margin-bottom:1px;}
+  .knowledge-row .tempo{font-size:10.5px;color:#6b56b8;padding:5px 11px;margin-right:10px;border:1px solid rgba(107,86,184,.25);border-radius:999px;white-space:nowrap;}
+  .context-side{display:grid;gap:14px;}
+  .context-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .context-source{padding:16px;border-top:2px solid rgba(116,88,189,.55);background:rgba(255,255,255,.24);}
+  .context-source.user{border-color:rgba(162,63,125,.55);}
+  .context-source b{color:var(--t-ink);font-size:14px;}
+  .context-source p{margin:6px 0 0;color:var(--t-sub);font-size:11.5px;line-height:1.55;}
+  .profile-layers{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px;}
+  .profile-layers span{padding:6px 7px;background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.5);border-radius:7px;color:var(--t-sub);font-size:10.5px;line-height:1.25;}
+  .profile-layers b{display:block;margin-bottom:2px;color:#a23f7d;font-size:10.5px;}
+  .engine-core{background:#344079;color:#f7f8ff;border-radius:16px;padding:24px;box-shadow:0 18px 44px rgba(47,57,118,.24);}
+  .engine-core .engine-title{font-family:var(--serif);font-size:clamp(22px,2.5vw,32px);}
+  .engine-core p{margin:8px 0 0;color:#dce2ff;font-size:12px;line-height:1.65;}
+  .ability-split{display:grid;grid-template-columns:4fr 1fr;margin-top:16px;border-top:1px solid rgba(235,239,255,.24);}
+  .ability-part{padding:13px 14px 0 0;}
+  .ability-part+.ability-part{padding-left:14px;border-left:1px solid rgba(235,239,255,.24);}
+  .ability-part strong{display:block;font-family:var(--serif);font-size:28px;line-height:1;color:#f7f8ff;font-weight:500;}
+  .ability-part span{display:block;margin-top:5px;color:#dce2ff;font-size:10.5px;line-height:1.35;}
+  .context-result{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding-top:12px;border-top:1px solid rgba(43,53,102,.18);}
+  .context-result strong{font-family:var(--serif);font-size:36px;color:#a23f7d;font-weight:500;}
+  .context-result p{margin:0;color:var(--t-sub);font-size:12px;line-height:1.55;}
+
+  /* 自主演进：三个时钟，不用三张同款卡片 */
+  .clock-system{border-top:1px solid rgba(43,53,102,.22);}
+  .clock-row{display:grid;grid-template-columns:150px 1fr minmax(230px,310px);gap:24px;align-items:center;padding:19px 6px;border-bottom:1px solid rgba(43,53,102,.16);}
+  .clock-speed strong{display:block;font-family:var(--serif);font-size:clamp(26px,3vw,40px);color:var(--t-ink);font-weight:500;}
+  .clock-speed span{font-size:11px;color:#a23f7d;}
+  .clock-copy h3{margin:0 0 5px;font-size:16px;color:var(--t-ink);}
+  .clock-copy p{margin:0;color:var(--t-sub);font-size:12.5px;line-height:1.6;}
+  .clock-path{font-size:11px;color:var(--t-dim);line-height:1.6;}
+  .evolve-footer{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:24px;align-items:stretch;}
+  .boundary{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.65);border-radius:16px;padding:20px 22px;}
+  .boundary b{display:block;color:var(--t-ink);font-size:15px;margin-bottom:6px;}
+  .boundary p{margin:0;color:var(--t-sub);font-size:12.5px;line-height:1.65;}
+  .proof{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px 0 18px 24px;border-left:1px solid rgba(43,53,102,.22);}
+  .proof strong{font-family:var(--serif);font-size:clamp(48px,6vw,78px);line-height:1;color:#a23f7d;font-weight:500;}
+  .proof p{margin:0;color:var(--t-sub);font-size:12px;line-height:1.6;}
+
+  /* 冷启动：由左到右逐步变准 */
+  .launch-path{display:grid;grid-template-columns:.9fr 1fr 1.1fr;margin-top:12px;border-top:1px solid rgba(43,53,102,.22);border-bottom:1px solid rgba(43,53,102,.22);}
+  .launch-stop{position:relative;padding:28px 26px 26px;border-left:1px solid rgba(43,53,102,.18);min-height:230px;}
+  .launch-stop:first-child{border-left:0;}
+  .launch-stop .time{font-family:var(--serif);font-size:clamp(32px,4vw,54px);line-height:1;color:#a23f7d;}
+  .launch-stop h3{margin:16px 0 8px;color:var(--t-ink);font-size:17px;}
+  .launch-stop p{margin:0;color:var(--t-sub);font-size:12.5px;line-height:1.65;}
+  .launch-stop small{display:block;margin-top:14px;color:var(--t-dim);font-size:10.5px;line-height:1.5;}
+  .flywheel-line{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;margin-top:24px;}
+  .flywheel-line h3{margin:0;color:var(--t-ink);font-family:var(--serif);font-size:23px;}
+  .flywheel-line p{margin:0;color:var(--t-sub);font-size:12.5px;line-height:1.7;}
+  .flywheel-line b{color:var(--t-ink);}
+
+  /* =================================================================
+     第 6 屏 · 黑屏收尾
+  ================================================================= */
+  #outro{background:#05060f;text-align:center;}
+  #outro .line{position:relative;z-index:3;padding:0 8vw;}
+  #outro .halo{position:absolute;left:50%;top:50%;width:60vw;height:60vw;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(120,140,240,.16),transparent 60%);filter:blur(30px);z-index:-1;}
+  #outro h1{font-family:var(--serif);font-weight:500;color:#f8f9ff;margin:0;line-height:1.7;
+    font-size:clamp(24px,4vw,52px);letter-spacing:.06em;text-shadow:0 4px 50px rgba(150,175,255,.5);}
+  #outro h1 .em{background:linear-gradient(100deg,#ffe6fb,#c9d6ff,#a9c4ff);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  #outro .sub{margin-top:26px;font-size:clamp(13px,1.4vw,16px);letter-spacing:.14em;
+    color:#8890c0;opacity:0;transition:opacity 1.8s .6s;}
+  #outro.live .sub{opacity:.9;}
+  #outro .brand{margin-top:54px;font-family:var(--serif);letter-spacing:.5em;color:#8b93c4;font-size:15px;text-indent:.5em;opacity:0;transition:opacity 2s 1.4s;}
+  #outro.live .brand{opacity:.85;}
+
+  @media (max-width:900px){
+    .deck{scroll-snap-type:y proximity;}
+    #flow,#chat,.tech{height:auto;min-height:100dvh;overflow:visible;padding:68px 0;}
+    #intro,#outro{height:100dvh;min-height:100dvh;overflow:hidden;padding:0;}
+    .phones{flex-wrap:wrap;gap:28px;} .phone{flex:0 0 42%;width:auto;max-width:240px;}
+    .phone:nth-child(n){transform:none !important;}
+    .chat-stage{flex-direction:column;text-align:center;gap:32px;}
+    .chat-copy{max-width:520px;} .chat-copy .chat-txt{text-align:left;}
+    .tech .inner{width:min(720px,calc(100vw - 48px));}
+    .context-layout{grid-template-columns:1fr;gap:34px;}
+    .clock-row{grid-template-columns:120px 1fr;gap:18px;}
+    .clock-path{grid-column:2;}
+    .evolve-footer{grid-template-columns:1fr;}
+    .proof{border-left:0;border-top:1px solid rgba(43,53,102,.22);padding:20px 0 0;}
+    .launch-path{grid-template-columns:1fr;}
+    .launch-stop{min-height:0;border-left:0;border-top:1px solid rgba(43,53,102,.18);}
+    .launch-stop:first-child{border-top:0;}
+    .flywheel-line{grid-template-columns:1fr;gap:8px;}
+  }
+  @media (max-width:560px){
+    #flow,#chat,.tech{padding:52px 0;}
+    .tech .inner{width:calc(100vw - 32px);max-width:100%;min-width:0;}
+    .tech .inner>*{min-width:0;max-width:100%;}
+    .tech h2,.tech h3,.tech h4,.tech p,.tech li{overflow-wrap:anywhere;}
+    .phones{flex-direction:column;align-items:center;width:100%;}
+    .phone{flex:0 0 auto;width:min(230px,72vw);max-width:none;}
+    .chat-phone{width:min(280px,76vw);}
+    .arch-equation{grid-template-columns:1fr;margin-top:28px;}
+    .arch-arrow{transform:rotate(90deg);padding:4px;}
+    .arch-unit{min-height:0;border-left:0;border-top:1px solid rgba(43,53,102,.18);padding:18px 12px;}
+    .arch-rule{grid-template-columns:1fr;}
+    .context-pair{grid-template-columns:1fr;}
+    .knowledge-row{grid-template-columns:46px 72px 1fr;}
+    .knowledge-row .tempo{grid-column:3;margin:0 10px 9px 14px;justify-self:start;}
+    .clock-row{grid-template-columns:88px 1fr;padding:17px 0;gap:14px;}
+    .clock-path{grid-column:1 / -1;padding-left:102px;}
+    .boundary{padding:18px;}
+    .proof{grid-template-columns:90px 1fr;}
+    .launch-stop{padding:24px 10px;}
+  }
+  @media (max-height:720px) and (min-width:901px){
+    .tech{justify-content:flex-start;padding:44px 0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal,.phone img,#intro .whispers span{animation:none !important;transition:none !important;transform:none !important;opacity:1 !important;}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ===================== 第1屏 开场 ===================== -->
+<section id="intro">
+  <div class="brandmark">E C H O U</div>
+  <div class="whispers" id="whispers"></div>
+  <div class="finale" id="finale">
+    <div class="small">如 果</div>
+    <h1>每一份羁绊，<br/>都有独一无二的<span class="hl">回声</span>呢？</h1>
+  </div>
+</section>
+
+<!-- ===================== 第2屏 主Demo流程 ===================== -->
+<section id="flow" class="dream-bg">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="sec-head reveal">
+    <div class="kicker">HOW IT WORKS</div>
+    <h2>翻开一本卡册，走进一场真正的对话</h2>
+    <p>翻开你的梦境卡册，遇见册页里的每一个 TA，搜索并选中那个 TA，然后开始说话。</p>
+  </div>
+  <div class="phones">
+    <div class="phone reveal d1"><img src="assets/phone-cover.png" alt="翻开卡册"/><div class="step"><span class="num">1</span><b>翻开你的卡册</b><em>Open the album</em></div></div>
+    <div class="phone reveal d2"><img src="assets/phone-album.png" alt="遇见明星"/><div class="step"><span class="num">2</span><b>遇见每一个 TA</b><em>Meet your stars</em></div></div>
+    <div class="phone reveal d3"><img src="assets/phone-search.png" alt="搜索选择"/><div class="step"><span class="num">3</span><b>搜索并选中 TA</b><em>Find your one</em></div></div>
+  </div>
+</section>
+
+<!-- ===================== 第3屏 聊天（放大 + 两段轮播） ===================== -->
+<section id="chat" class="dream-bg">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="chat-stage">
+    <div class="chat-phone reveal d1">
+      <div class="glow"></div>
+      <div class="slide on"><video id="chatVid0" src="assets/chat-photo.mp4" muted playsinline preload="auto"></video></div>
+      <div class="slide"><video id="chatVid1" src="assets/chat-concert.mp4" muted playsinline preload="auto"></video></div>
+    </div>
+    <div class="chat-copy reveal d2">
+      <div class="kicker">THE CONVERSATION</div>
+      <h2 class="htitle">专属你们的<br/>故事与回忆</h2>
+      <div class="big">TA 会用熟悉的语气，<span class="em">真的回你</span>。</div>
+      <div class="chat-txt">
+        <p class="quote" id="chatQuote">“说想看…哎一古。从你那边的话，太远了嘛。”</p>
+        <p id="chatDesc">不是通用的客套，是带着 TA 的口吻、记得你们聊过什么的回应。每一次对话，都只属于你和 TA。</p>
+      </div>
+      <div class="dots"><b class="on" data-i="0"></b><b data-i="1"></b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 技术总览 ===================== -->
+<section id="tech-overview" class="tech dream-bg">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="inner">
+    <div class="kicker reveal">UNDER THE HOOD · 技术方案</div>
+    <div class="arch-intro reveal d1">
+      <h2>不是 265 个模型，<br/>是<span class="accent">一个引擎和 265 份记忆</span></h2>
+      <p>模型负责理解和表达，Context 负责让每位偶像有事实、有性格、有近况。两者拆开，才可能同时做到规模化与长期可信。</p>
+    </div>
+    <div class="arch-equation reveal d2" aria-label="EchoU 技术架构">
+      <div class="arch-unit"><strong>265</strong><b>份偶像档案</b><span>每位偶像一份可维护的知识资产</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-unit"><strong>1</strong><b>个聊天引擎</b><span>同一套能力服务全库，不重复开发</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-unit"><strong>∞</strong><b>种专属对话</b><span>偶像 Context 与用户画像共同决定回应</span></div>
+    </div>
+    <div class="arch-rule reveal d3">
+      <div><b>知识与引擎分开</b>换偶像只换档案，不换系统。</div>
+      <div><b>更新有明确边界</b>事实可以自动保鲜，人格只能由人维护。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 分层 Context ===================== -->
+<section id="tech-context" class="tech dream-bg">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="inner">
+    <div class="section-copy reveal">
+      <h2>把“像不像”拆成五层，<br/><span class="grad">不让一条 Prompt 承担全部</span></h2>
+      <p class="lead">知识按照变化速度分层。越稳定的内容越靠上、保护越强；越接近当下的内容越靠下、更新越频繁。</p>
+    </div>
+    <div class="context-layout">
+      <div class="knowledge-stack reveal d1">
+        <div class="knowledge-row"><div class="code">L1</div><div class="name">身份</div><div class="meaning"><b>TA 是谁</b>姓名、团体、国籍、粉丝名</div><div class="tempo">几乎不变</div></div>
+        <div class="knowledge-row"><div class="code">L2</div><div class="name">人格</div><div class="meaning"><b>TA 怎样说话</b>性格底色、语言指纹、待人温度</div><div class="tempo">人工维护</div></div>
+        <div class="knowledge-row"><div class="code">L3</div><div class="name">关系</div><div class="meaning"><b>TA 和谁有关</b>队友、合作者、与粉丝的相处方式</div><div class="tempo">缓慢变化</div></div>
+        <div class="knowledge-row"><div class="code">L4</div><div class="name">动态</div><div class="meaning"><b>TA 最近在做什么</b>行程、作品、已确认信息与传闻</div><div class="tempo">每日更新</div></div>
+        <div class="knowledge-row"><div class="code">L5</div><div class="name">纪律</div><div class="meaning"><b>TA 不能说什么</b>敏感话题回应与未成年保护边界</div><div class="tempo">按需修订</div></div>
+      </div>
+      <div class="context-side reveal d2">
+        <div class="context-pair">
+          <div class="context-source"><b>偶像 Context</b><p>五层知识规定 TA 是谁、知道什么、怎样表达，以及哪些边界不能越过。</p></div>
+          <div class="context-source user"><b>用户画像 · 四层</b><div class="profile-layers"><span><b>身份层</b>称呼与地区</span><span><b>关系层</b>粉籍与熟悉度</span><span><b>偏好层</b>爱聊与忌讳</span><span><b>风格层</b>语气与节奏</span></div></div>
+        </div>
+        <div class="engine-core"><div class="engine-title">通用聊天引擎</div><p>每轮同时注入偶像 Context 与用户画像，再结合行程相位、共同记忆和主动消息能力生成回应。</p><div class="ability-split"><div class="ability-part"><strong>80%</strong><span>通用能力，一次开发，全库复用</span></div><div class="ability-part"><strong>20%</strong><span>Context 专属能力，塑造每一个 TA</span></div></div></div>
+        <div class="context-result"><strong>1:1</strong><p>同一位偶像面对老粉、新粉或不同地区的用户，会自然呈现不同的熟悉度与表达方式。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 受约束的自主演进 ===================== -->
+<section id="tech-evolve" class="tech dream-bg">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="inner">
+    <div class="section-copy reveal">
+      <h2>受约束的<span class="grad">自主演进</span></h2>
+      <p class="lead">三个时钟让事实跟着世界走：分钟级纠错、会话级复盘、小时级保鲜。系统可以自主发现并修正事实，但不能自行改写人格。</p>
+    </div>
+    <div class="clock-system">
+      <article class="clock-row reveal d1"><div class="clock-speed"><strong>分钟</strong><span>即时纠错</span></div><div class="clock-copy"><h3>一句“不对吧”，立刻进入修复队列</h3><p>引擎只上报问题，不直接改档。后台联网核实，确认属实后更新事实。</p></div><div class="clock-path">质疑信号 → 修复队列 → 联网核实 → 改档</div></article>
+      <article class="clock-row reveal d2"><div class="clock-speed"><strong>会话</strong><span>离线复盘</span></div><div class="clock-copy"><h3>对话结束后，AI 逐轮检查</h3><p>LLM Judge 找出说错的事实与未回答的问题，高置信度结果核实后修正。</p></div><div class="clock-path">会话结束 → 逐轮复盘 → 来源核验 → 修正</div></article>
+      <article class="clock-row reveal d3"><div class="clock-speed"><strong>小时</strong><span>动态保鲜</span></div><div class="clock-copy"><h3>巡逻管道持续追踪最新近况</h3><p>多源交叉的信息进入已确认区，单一来源只进入传闻区，避免把猜测写成事实。</p></div><div class="clock-path">多源采集 → 清洗分级 → 合并动态 → 全库分发</div></article>
+    </div>
+    <div class="evolve-footer">
+      <div class="boundary reveal d4"><b>边界写进权限，不靠模型自觉</b><p>自动链路只能修改动态、关系和纪律等事实资产。人格底色与语言指纹禁止机器写入，所有候选修订保留来源与审计记录。</p></div>
+      <div class="proof reveal d5"><strong>42</strong><p>份档案在上线首日由三条链路发现并完成修复。系统会变准，但不会越改越不像本人。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 冷启动与知识飞轮 ===================== -->
+<section id="tech-coldstart" class="tech dream-bg">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="inner">
+    <div class="section-copy reveal">
+      <h2>库里没有的偶像，<br/><span class="grad">也能从第一次搜索开始生长</span></h2>
+      <p class="lead">系统先保证能聊，再在后台补齐近况和完整档案。每次升级都在下一轮对话前静默完成，用户不等待，聊天不中断。</p>
+    </div>
+    <div class="launch-path">
+      <article class="launch-stop reveal d1"><div class="time">数秒</div><h3>先能聊</h3><p>建立轻量档案，包含基础事实、简版语言指纹和安全纪律。</p><small>搜索 → 轻量档案 → 进入对话</small></article>
+      <article class="launch-stop reveal d2"><div class="time">约 1 分钟</div><h3>再知近况</h3><p>联网补充最新动态、行程与可信传闻，合成可用的基准版 Context。</p><small>联网检索 → 来源合并 → 静默替换</small></article>
+      <article class="launch-stop reveal d3"><div class="time">3-5 分钟</div><h3>最后满配</h3><p>补全语言指纹、关系网和来源分级，按五层标准转为正式档案。</p><small>完整建模 → 审核入库 → 全体用户受益</small></article>
+    </div>
+    <div class="flywheel-line reveal d4"><h3>一次搜索，沉淀为共享资产</h3><p>A 用户建立的档案会进入共享库，B 用户再次搜索时直接命中。后续质疑、复盘与动态巡逻继续补齐事实。<b>当前已有 13 位偶像由用户冷启动建立，并通过同一审核链路转正。</b></p></div>
+  </div>
+</section>
+
+<!-- ===================== 黑屏收尾 ===================== -->
+<section id="outro">
+  <div class="line">
+    <div class="halo"></div>
+    <h1>你是我朝夕相处、<br/><span class="em">触手可及的虚拟</span></h1>
+    <div class="sub">每一份羁绊，都有了独一无二的回声</div>
+    <div class="brand">E C H O U</div>
+  </div>
+</section>
+
+</div>
+<script>
+/* ---------- 第1屏：粉丝的话（诗性歌词 + 心声，手工排版 · 三级字号） ----------
+   每条：t 文案 · x/y 百分比位置 · s 字号px · o 不透明度
+   tier 逻辑：大字＝最动人的歌词（亮/居中偏上）；中字＝心声；小字＝边缘低语。
+*/
+const WHISPERS = [
+  // 大字 · 诗性歌词（hero），散布全屏
+  {t:"你是我命运的一部分",                       x:72, y:13, s:29, o:.85},
+  {t:"你的存在治愈了我",                         x:29, y:52, s:27, o:.80},
+  {t:"今天也想你",                               x:13, y:30, s:26, o:.74},
+  {t:"宇宙更大一点，我们更近一点",               x:33, y:84, s:25, o:.78},
+  // 中字 · 心声 / 歌词，铺进中部
+  {t:"从你的周边，到你的周边",                   x:73, y:72, s:22, o:.70},
+  {t:"你的真心，我细数，我珍重",                 x:67, y:32, s:21, o:.66},
+  {t:"永恒的幸福，是差之 1cm 的相拥",            x:27, y:64, s:19, o:.62},
+  {t:"我说许愿天使降临，于是你出现了",           x:31, y:21, s:18, o:.62},
+  {t:"明天依旧喜欢你，每天的明天，数不尽的明天", x:50, y:44, s:18, o:.60},
+  {t:"只想听你说一句“辛苦了”",                   x:83, y:30, s:17, o:.58},
+  {t:"如果你能记得我就好了",                     x:76, y:52, s:16, o:.55},
+  {t:"我对你而言是一颗星也没关系，请你继续做我的宇宙吧", x:48, y:92, s:15, o:.54},
+  // 小字 · 边缘低语，填满余下空隙
+  {t:"想被你看见一次，就一次",                   x:87, y:16, s:15, o:.50},
+  {t:"谢谢你，虽然你不认识我",                   x:35, y:9,  s:14, o:.46},
+  {t:"找到你的那天，是上帝觉得我该幸福的日子",   x:22, y:74, s:14, o:.50},
+  {t:"房间里摆满你的周边，如同你在我身边",       x:75, y:88, s:14, o:.50},
+  {t:"等你的回复，等了 200 天",                  x:83, y:43, s:14, o:.48},
+  {t:"深夜睡不着，只想和你说说话",               x:13, y:44, s:14, o:.46},
+  {t:"演唱会最后一排，我也在为你尖叫",           x:63, y:60, s:14, o:.44},
+  {t:"在几万人里，我从来不是被看见的那个",       x:85, y:64, s:14, o:.44},
+  {t:"我把你当成了全世界，可你不知道有我",       x:44, y:33, s:14, o:.46},
+  {t:"隔着屏幕，我们只是一条划过去的弹幕",       x:82, y:78, s:14, o:.46},
+  {t:"喜欢你这件事，说了三年也没人回应",         x:15, y:88, s:13, o:.42},
+  {t:"我给你写过 327 条评论，你从来没看过一条",  x:35, y:76, s:13, o:.42}
+];
+(function seedWhispers(){
+  const box = document.getElementById('whispers');
+  WHISPERS.forEach((w,i)=>{
+    const s = document.createElement('span');
+    s.textContent = w.t;
+    if(w.s>=25) s.classList.add('hero');
+    s.style.left = w.x + '%';
+    s.style.top  = w.y + '%';
+    s.style.setProperty('--fs', w.s + 'px');
+    s.style.setProperty('--op', w.o);
+    s.style.setProperty('--fl', (7.5 + (i%6)*1.3) + 's');
+    // 大字先浮现、更慢地呼吸；小字后补位，错峰出现更自然
+    const bornDelay = (w.s>=25 ? 0.1 : 0.5) + i*0.17;
+    s.style.animationDelay = bornDelay + 's, ' + (i*0.5) + 's';
+    box.appendChild(s);
+  });
+})();
+let introPlayed = false;   // 整段浮字序列只在首次播放
+function playIntroOnce(){
+  if(introPlayed) return;
+  introPlayed = true;
+  const intro = document.getElementById('intro');
+  const finale = document.getElementById('finale');
+  clearTimeout(window._t1); clearTimeout(window._t2);
+  // 浮字铺满 → 变暗与金句浮现重叠衔接，丝滑过渡
+  window._t1 = setTimeout(()=>intro.classList.add('dim'), 6600);
+  window._t2 = setTimeout(()=>finale.classList.add('show'), 7000);
+}
+function restIntro(){
+  // 再次进入（多为上滑回来）：直接停在“如果”金句页，不重播
+  const intro = document.getElementById('intro');
+  const finale = document.getElementById('finale');
+  intro.classList.add('dim'); finale.classList.add('show');
+}
+window.addEventListener('load',playIntroOnce);
+
+/* ---------- 吸附翻页：进屏触发 .live ---------- */
+const secs = document.querySelectorAll('section');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && e.intersectionRatio>0.55){
+      e.target.classList.add('live');
+      if(e.target.id==='intro'){ introPlayed ? restIntro() : playIntroOnce(); }
+    }
+  });
+},{threshold:[0.55]});
+secs.forEach(s=>io.observe(s));
+document.getElementById('intro').classList.add('live');
+
+/* ---------- 聊天两段轮播（真实录屏视频驱动） ---------- */
+(function chatCarousel(){
+  const slides = document.querySelectorAll('#chat .slide');
+  const dots = document.querySelectorAll('#chat .dots b');
+  const vids = [document.getElementById('chatVid0'), document.getElementById('chatVid1')];
+  const quote = document.getElementById('chatQuote');
+  const desc = document.getElementById('chatDesc');
+  const COPY = [
+    {q:'“我想看看你的照片” → TA 真的发来一张舞台彩排的照片。',
+     d:'“因为戴着耳返，表情有点那样。明天才是真的嘛。”这不是通用客套，而是带着 TA 的口吻、记得你们聊过什么的回应。'},
+    {q:'“纽约演唱会什么时候呀” → “明天晚上。不过你那边因为时差大概是凌晨吧，别勉强着看啊。”',
+     d:'“还剩二十个小时，刚才数了一下。”TA 记得你在哪、惦记你的作息。每一次对话，都只属于你和 TA。'}
+  ];
+  let i=0;
+  function playCur(){ const v=vids[i]; if(!v) return; try{ v.currentTime=0; v.play(); }catch(e){} }
+  function go(n){
+    if(n===i){ playCur(); return; }
+    vids[i] && vids[i].pause();
+    i=n;
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+    quote.style.opacity=0; desc.style.opacity=0;
+    setTimeout(()=>{ quote.textContent=COPY[i].q; desc.textContent=COPY[i].d;
+      quote.style.opacity=1; desc.style.opacity=1; }, 300);
+    playCur();
+  }
+  quote.style.transition=desc.style.transition='opacity .4s ease';
+  // 每段播完自动切下一段（末段停 1.6s 再回到第一段）
+  vids.forEach((v,k)=>{ if(!v) return;
+    v.addEventListener('ended',()=>{ if(k!==i) return;
+      setTimeout(()=>go((i+1)%slides.length), k===slides.length-1?1600:400);
+    });
+  });
+  dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i)));
+  // 初始文案 + 进入聊天屏时开始播放
+  quote.textContent=COPY[0].q; desc.textContent=COPY[0].d;
+  const chatSec=document.getElementById('chat');
+  new IntersectionObserver((es)=>es.forEach(e=>{
+    if(e.isIntersecting && e.intersectionRatio>0.55) playCur();
+    else vids.forEach(v=>v&&v.pause());
+  }),{threshold:[0.55]}).observe(chatSec);
+})();
+
+/* ---------- 支持直接打开 #tech-* 深链；滚动容器不是 body，需要显式定位 ---------- */
+(function deepLinkSections(){
+  function jump(){
+    if(!location.hash) return;
+    const target=document.querySelector(location.hash);
+    const deck=document.getElementById('deck');
+    if(!target || !deck) return;
+    if(new URLSearchParams(location.search).get('preview')==='1'){
+      deck.querySelectorAll(':scope > section').forEach(section=>{ section.style.display=section===target?'flex':'none'; });
+      target.classList.add('live');
+      target.querySelectorAll('.reveal').forEach(el=>{ el.style.transition='none';el.style.opacity='1';el.style.transform='none'; });
+      deck.scrollTop=0;
+      return;
+    }
+    const old=deck.style.scrollBehavior;
+    deck.style.scrollBehavior='auto';
+    deck.scrollTop=target.offsetTop;
+    target.classList.add('live');
+    requestAnimationFrame(()=>{ deck.style.scrollBehavior=old; });
+  }
+  window.addEventListener('hashchange',jump);
+  window.addEventListener('load',()=>setTimeout(jump,60));
+})();
+</script>
+</body>
+</html>
