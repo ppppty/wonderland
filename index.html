@@ -230,10 +230,10 @@ a.shotb::after{content:"↗";position:absolute;right:7px;bottom:7px;display:grid
  box-shadow:inset 0 0 0 2.4cqw #fffaf7,inset 0 0 0 calc(2.4cqw + 1px) rgba(214,170,120,.7),inset 0 0 0 calc(2.9cqw + 1px) #fffaf7,inset 0 0 0 calc(2.9cqw + 2px) rgba(224,86,111,.35),0 0 0 1px rgba(255,255,255,.8),0 36px 56px -8px rgba(120,60,80,.42)}
 .sbk{margin:0;text-align:center;font:600 5.4cqw/1 "Cormorant Garamond",serif;letter-spacing:.34em;text-indent:.34em;color:var(--cap)}
 .sbk span{display:block;margin-top:1.3cqw;font:italic 600 2.5cqw/1.2 "Cormorant Garamond",serif;letter-spacing:.12em;text-indent:0;color:#a0587a}
-.sbh{display:flex;align-items:center;justify-content:center;gap:2cqw;margin:3.4cqw 0 2.6cqw;font:500 2.8cqw "Noto Serif SC",serif;letter-spacing:.24em;color:var(--ink)}
-.sbh i{font:italic 600 3.2cqw "Cormorant Garamond",serif;letter-spacing:.08em;color:var(--cap)}
-.sbh::before,.sbh::after{content:"";width:9cqw;height:1px;background:linear-gradient(90deg,transparent,#d9a3b4)}
-.sbh::after{transform:scaleX(-1)}
+.sbhd{display:flex;align-items:center;justify-content:center;gap:2cqw;margin:3.4cqw 0 2.6cqw;font:500 2.8cqw "Noto Serif SC",serif;letter-spacing:.24em;color:var(--ink)}
+.sbhd i{font:italic 600 3.2cqw "Cormorant Garamond",serif;letter-spacing:.08em;color:var(--cap)}
+.sbhd::before,.sbhd::after{content:"";width:9cqw;height:1px;background:linear-gradient(90deg,transparent,#d9a3b4)}
+.sbhd::after{transform:scaleX(-1)}
 .sbg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:2.4cqw 2cqw;margin:0;padding:0;list-style:none}
 .spi{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.5cqw;width:100%;height:100%;padding:1.2cqw .8cqw 1.4cqw;border:0;border-radius:2.4cqw;background:none;color:inherit;cursor:pointer;transition:background .2s,transform .2s}
 .spi:hover,.spi:focus-visible{background:rgba(253,226,234,.7);outline:none;transform:translateY(-.5cqw)}
@@ -726,7 +726,7 @@ body.modal .mus.playing .eq b{animation-play-state:running}
 <div class="spflip" id="spflip" role="button" tabindex="0" aria-pressed="false" aria-label="专辑，点击翻面看专辑配置">
 <div class="spf"><img src="assets/cover.webp" alt="专辑封面：Wonderland · Lily"></div>
 <div class="spb"><p class="sbk">WONDERLAND<span>Lily · The 1st Mini Album · Rose ver.</span></p>
-<p class="sbh"><i>Components</i>专辑配置</p><ol class="sbg" id="splist"></ol>
+<p class="sbhd"><i>Components</i>专辑配置</p><ol class="sbg" id="splist"></ol>
 <div class="sbf"><span class="bar" aria-hidden="true"></span><span>LILY · WONDERLAND · 2026</span><span class="hint">点任意一项打开</span></div></div>
 </div></div>
 <p class="idhint" id="sphint">tap to flip<b>点封面背面看专辑配置 · 点任意一项打开</b></p>
